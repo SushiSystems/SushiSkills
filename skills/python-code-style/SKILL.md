@@ -27,4 +27,4 @@ parse, delegate. Layouts: [rules](references/rules.md).
 - Logging (`logging`): `K_LOGGER = logging.getLogger("<project>.<module>")` per module; `%s`
   placeholders, never f-strings.
 - Tests: `pytest`, `test_<name>.py` per source file at the `TESTS.md` path of `repository-layout`; `test_<behaviour>_<condition>`. `tools/` checkers: standard library only, tests in `tools/tests/` with `unittest`.
-- `uv`, `pytest` run only through the repository's CLI (`sushiskills`).
+- The package tool and `pytest` run only through the repository's CLI (`sushiskills`).

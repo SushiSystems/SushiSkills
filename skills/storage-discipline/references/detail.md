@@ -19,7 +19,7 @@ once, carefully, so that each of the thousand later runs is cheap.
 - "I need a baseline build to compare." → ask the owner; never a second tree.
 - "I'll redirect the whole test log to a file and grep it later." → pipe the command through `grep` or `tail`; the log is never written.
 - "The installer is needed once." → ask the owner; a download of any size waits, and an installer is never kept in scratch.
-- "A notes file helps the next session." → write the finding in the report or with `backlog add`; no notes file.
+- "A notes file helps the next session." → write the finding in the report or in a backlog entry; no notes file.
 - "Python caches make reruns faster." → run Python with `PYTHONDONTWRITEBYTECODE=1` and pytest with `-p no:cacheprovider`; no cache stays in a tree.
 - "The scratchpad is the harness's, so it cleans itself." → it does not; empty it before reporting finished.
 

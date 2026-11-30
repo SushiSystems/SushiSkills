@@ -5,7 +5,7 @@ description: Use when adding, reviewing or removing a log call, a log category, 
 
 # Logging
 
-Checked by `tools/logs/check_logging.py`.
+
 
 ## Shape
 

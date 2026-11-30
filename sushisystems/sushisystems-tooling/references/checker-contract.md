@@ -1,6 +1,6 @@
 # Project tools: the set, sharing, hooks and schedule
 
-Detail for the sections that `../SKILL.md` states as rules. `SKILL.md` holds the rules; read this
+Detail for the rules of the `project-tools` skill; read this
 when setting up or running the tools.
 
 ## The set
@@ -57,3 +57,9 @@ The file `known_findings.toml` is beside `settings.py`; only the repository chan
 | Before a backlog migration, and on request | The backlog fact check, `fact-check.md` |
 
 The `Backlog:` line of a commit message is in `commits`.
+
+## Sushi checker options and moments
+
+- Every checker takes `--report`, which counts and exits 0, and `--rule NAME`.
+- Before a commit touching `docs/`: `check_docs_layout`, `check_changelog`, `check_docs_truth`.
+- After a public name, header path or CLI command changes: `check_docs_truth`.

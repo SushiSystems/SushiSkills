@@ -1,0 +1,20 @@
+[[step]]
+name = "ruff-format"
+command = ["python", "-m", "ruff", "format", "--check", ".", "--extend-exclude", "tools,skills"]
+requires = ["pyproject.toml", "modules/*/*/pyproject.toml"]
+
+[[step]]
+name = "ruff-lint"
+command = ["python", "-m", "ruff", "check", ".", "--extend-exclude", "tools,skills"]
+requires = ["pyproject.toml", "modules/*/*/pyproject.toml"]
+
+[[step]]
+name = "mypy"
+command = ["python", "-m", "mypy", ".", "--exclude", "^tools/"]
+requires = ["pyproject.toml", "modules/*/*/pyproject.toml"]
+
+[[step]]
+name = "pytest"
+command = ["python", "-m", "pytest", "-q", "tests"]
+requires = "tests"
+test = true

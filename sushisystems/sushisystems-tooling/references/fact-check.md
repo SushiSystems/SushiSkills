@@ -1,7 +1,6 @@
 # Project tools: the backlog fact check
 
-Read this before a backlog migration, or when the owner asks for a fact check. The rules are in
-`../SKILL.md`.
+Read this before a backlog migration, or when the owner asks for a fact check. The rules are in the `project-tools` skill.
 
 `check_backlog.py` sees the shape of an entry, not whether it is still true. The fact check
 reads every entry of `docs/backlog/`, with its detail file, and every design document whose

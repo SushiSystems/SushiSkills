@@ -15,7 +15,7 @@ wires and delegates. Layouts, manifests, examples: [rules](references/rules.md).
 - Names: `snake_case` crates, folders, files, functions (verb first), variables; `PascalCase`
   types, traits, variants; `K_UPPER_SNAKE` constants. A bool query reads as a question.
 - Files: one primary type or trait per file, named for it; no `utils.rs`, `helpers.rs`,
-  `common.rs`, `prelude.rs`; headers and doc comments per `source-comments`.
+  `common.rs`, `prelude.rs`; headers and doc comments below.
 - Types: private by default, then `pub(crate)`; `pub` only for the crate's surface. Fields are
   private unless the type is plain data. A distinct meaning gets a newtype, never a bare
   `String` or `u64`. A closed set is an `enum` matched without `_`.
@@ -30,6 +30,10 @@ wires and delegates. Layouts, manifests, examples: [rules](references/rules.md).
   lock guard across `.await`; every spawned task is joined or its handle kept.
 - Logging (`logging`): the one crate the repository chose; values as fields, never formatted
   into the message.
-- Tests: the built-in harness, one `test_<name>.rs` per source file at the `TESTS.md` path of
-  `repository-layout`; no `#[cfg(test)]` module in `source/`; names read as behaviour.
+- Tests: the built-in harness, one `test_<name>.rs` per source file, `source/<area>/<name>.rs`
+  tested by `tests/<area>/test_<name>.rs` (`repository-layout`); no `#[cfg(test)]` module in `source/`; names read as behaviour.
+- Comments (`source-comments`): the license block is five `//` lines; `//!` holds the file's
+  sentence and author, at most six lines; `///` on every item, one summary sentence starting with
+  its verb; `# Errors`, `# Panics`, `# Safety` only for a rule; no `/** */`. `lib.rs`, `main.rs`
+  and a file that only declares modules have no test file.
 - `cargo` runs only through the repository's CLI or scripts (`sushiskills`, default 2).

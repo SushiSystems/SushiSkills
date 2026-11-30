@@ -47,7 +47,7 @@ report the difference and stop.
 ## The agent
 
 List the promises first; take the smallest size; name the oracle; run the module's tests through
-the project's test command; report each test added (`tools/testing/added_tests.py`); never run the
+the project's test command; report each test added; never run the
 whole `large` tier. A bug fix writes the regression test, named for the defect, before the fix; it
-runs once, in the single run after the single build (`build-throughput`, boundary 8).
+runs once, in the single run after the single build.
 `references/workflow.md`, `references/programs.md`.

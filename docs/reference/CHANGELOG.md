@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-11-30 — repository: Added a script that initialises a repository from a template and the generic skills (`tools/repository/init_repository.py`, `template/`).
+- 2026-11-30 — skills: Added a check that the copied skills cite nothing a new repository lacks (`tools/skills/check_core_closed.py`).
+- 2026-11-30 — skills: Made the core skills cite no tool command, company checker or optional skill, and moved the tool pages to `sushisystems-tooling` (`skills/`, `sushisystems/sushisystems-tooling/references/`).
 - 2026-11-30 — rust-code-style: Added the Rust style skill, with its comment forms in `source-comments` and its test paths in `repository-layout/TESTS.md` (`skills/rust-code-style/SKILL.md`).
 - 2026-11-28 — checkers: Moved 26 checker entries to SushiCore, where the checkers live, as its RW-179 to RW-203; RW-31 joined RW-20 there as RW-189 (`docs/backlog/`).
 - 2026-11-28 — skills: Described the shared checkers as modules of the tooling library run at its release, and dropped the sync, the lock and every `python tools/...` command (RW-77, `project-tools/SKILL.md`).

@@ -28,7 +28,7 @@ deprecated surface forwards to its replacement; it never keeps a second implemen
 
 ## Export boundary
 
-Exported symbols carry `<PREFIX>_API`; default visibility is hidden (`platform-portability`). A
+Exported symbols carry `<PREFIX>_API`; default visibility is hidden. A
 change to an exported type's layout or an exported function's signature is breaking.
 
 ## Across repositories

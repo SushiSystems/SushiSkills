@@ -23,3 +23,18 @@ The doctrine's tooling skills name roles; this page says which tool serves each 
 reference. A repository's `CLAUDE.md` carries the block in `CLAUDE_TEMPLATE.md`. A repository
 that adopted the `Backlog:` commit line sets `K_TRAILER_SINCE` to the commit after which it
 applies, and its setup command runs `python -m sushicore.tools install-hooks .`.
+
+## What this layer adds to the doctrine skills
+
+The doctrine says "as `AGENTS.md` says" for the backlog, the design and the checks. At Sushi
+Systems these pages say how. Read the one your task touches.
+
+| Page | Adds |
+| --- | --- |
+| `references/backlog-commands.md` | The backlog commands and the `Backlog:` line forms |
+| `references/backlog-store.md` | The store under `docs/backlog/`, its columns, states and areas |
+| `references/design-commands.md` | The design commands |
+| `references/documentation-tools.md` | Generated views, fact markers, archive and documentation checkers |
+| `references/checkers.md` | Which checker enforces which doctrine rule |
+| `references/checker-contract.md` | The checker contract, hooks and known findings |
+| `references/fact-check.md` | The backlog fact check |

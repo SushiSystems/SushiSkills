@@ -34,7 +34,7 @@ The module count decides. One module: `include/<Project>/<area>/`, `source/<area
    `generated/<Project>/<module>/`, with no `include/`.
 3. A module depends on modules of lower tiers in the order in `cmake/`, or on a listed module of
    its own tier; never on a higher tier or on another module's `source/`. Domain tiers never include
-   each other; `umbrella` needs no listed edges. `tools/layering/check_layering.py` enforces this.
+   each other; `umbrella` needs no listed edges. A check enforces this where one exists.
 4. A module is added by its folder and one line in its tier's list; needing an edit in another
    module means the boundary is wrong.
 5. Every module has `README.md`: owns, depends on, entry points.

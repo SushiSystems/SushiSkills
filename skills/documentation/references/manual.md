@@ -1,6 +1,6 @@
 # Keeping the manual true: detail
 
-Read this when a documentation checker reports a finding you do not understand, when a page passes
+Read this when a documentation check reports a finding you do not understand, when a page passes
 its maximum length, when writing a source example, a `Describes:` line or a fact marker, or when
 about to leave a page unchanged after a change to what it describes.
 
@@ -11,17 +11,11 @@ and the changelog, and every `.md` page under the source folders: each `README.m
 named after the file it describes (`test_tensor.md` beside `test_tensor.cpp`), which its folder's
 README links.
 
-## What the truth checker checks
+## Names and examples
 
-`tools/documentation/check_docs_truth.py` checks what a tool can: every name and path a page
-writes in code exists in the source, and every example comes from a file. A sentence that
-describes behaviour the code does not have is found only by a reader. A design document states
-intent, so its names are not looked up.
-
-A name the source cannot hold, such as a third-party type or a target the build generates, goes in
-`docs/.docs_truth_allow`: one regular expression per line, ` # reason` after it. An entry is a
-finding when it is not a valid regular expression, when it has no reason, or when it matches
-neither a name written in code in any page nor a path cited in code in any page.
+Every name and path a page writes in code exists in the source, and every example comes from a
+file. A sentence that describes behaviour the code does not have is found only by a reader. A
+design document states intent, so its names are not looked up.
 
 ## Edit by replacing the text
 
@@ -45,8 +39,7 @@ affects a reader is a known issue in the backlog.
 - A source example in a manual page is taken from a file the build compiles, and a line within
   three lines after it cites that file: ``Source: `applications/examples/quickstart.cpp` ``.
   Every line of the example is a line of that file; `// ...` marks an omission.
-- An example no file can back carries `Source: not compiled`. `--report` counts those; reduce the
-  count.
+- An example no file can back carries `Source: not compiled`. Reduce their number.
 - No em dash in the prose of a page; `humanizer` gives the repair. The changelog entry and the
   design status line keep theirs.
 
@@ -57,28 +50,21 @@ affects a reader is a known issue in the backlog.
   folder, or removes one whole, needs the README in the same commit. Editing a file inside an entry
   does not.
 - `Docs: none (<reason>)` waives every page of the commit. A reason of no words is a refusal.
-- `docs/agent/`, `docs/design/`, `docs/backlog/` and `docs/archive/` are not followed; they are
-  written by their own commands or end with the work.
-- `tools/documentation/check_docs_follow.py` checks the commits after `K_DOCS_FOLLOW_SINCE` in
-  `tools/settings.py`, and the `commit-msg` hook of `commits` refuses the commit before it exists.
+- `docs/agent/`, `docs/design/` and the backlog are not followed; they have their own rules or
+  end with the work.
 
 ## Facts with one location
 
 - An id is lower-case words joined by `-`, and unique in the repository. The id identifies the
   fact; a line number or a heading does not.
-- Nobody types a quote's text: `python -m <library>.tools.documentation.facts_cli apply` rewrites it from the
-  fact's location, and the checker fails a quote that differs by one character.
+- A quote holds its fact's text exactly; one that differs by a character is a finding.
 - A paraphrase's `<!-- follows: ID -->` line is indented when it is in a list item.
-- `facts_cli.py cited-by ID` lists every quote and follow of a fact, `where ID` names its location and
-  `list` shows them all. The map is computed from the markers on every run and is never stored.
-- `tools/documentation/check_docs_facts.py` checks the markers, the ids and the quotes.
 
 ## Excuses
 
 - "I will write a quick note in a new file so the next agent sees it." → the work folder.
 - "This review deserves its own file." → replace `REPORT.md`.
-- "I will read the backlog or the design map to see what is left or designed." → ask the
-  repository's commands, as `backlog` and `design` say.
+- "I will read the backlog or the design map to see what is left or designed." → read them as `backlog` and `design` say.
 - "I will update the changelog at the end of the week." → it is part of the commit.
 - "`docs/` is outside my write list, so I reported it." → `AGENT_WORK.md`, on a reported page.
 - "The manual is a later stage of the plan." → the page is part of the change that made it false.
@@ -99,8 +85,7 @@ affects a reader is a known issue in the backlog.
 - Which format to read: opening or extending a design document, or opening or closing a work
   folder under `docs/agent/`, is `AGENT_WORK.md`; writing or reshaping a design document
   (sections, status line, phase table) is `DESIGN_FORMAT.md`; a changelog entry or moving a release
-  section is `CHANGELOG_FORMAT.md`; reading, writing or closing a backlog entry in `docs/backlog/`
-  is `BACKLOG_FORMAT.md`. What is left or next, what a module is meant to be or who owns it, a
+  section is `CHANGELOG_FORMAT.md`; a backlog entry is the `backlog` skill. What is left or next, what a module is meant to be or who owns it, a
   defect found, work finished, a decision made: the `backlog` and `design` skills.
 - Architecture and guide pages are never a stage at the end of a plan.
 - A page is written for a reader who knows nothing of the project: what the thing is, how to use

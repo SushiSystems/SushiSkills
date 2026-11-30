@@ -79,53 +79,13 @@ Under the status line, one field to a line, a design document carries:
 
 **A module belongs to one topic.** A module path is named on the `**Modules:**` line of at most
 one topic, and a path inside a module belongs to the topic that names the deepest module holding
-it; `design owner <path>` says which. A topic of no module, such as a release, writes `none` and
+it. A topic of no module, such as a release, writes `none` and
 carries `**About:**` to say why.
-
-The repository's `design` commands write the document's fixed parts: the title, the status line, the metadata
-lines, the five headings and the phase table. `design new <TOPIC> --modules <paths> --about
-<text>` is the only way to open a topic; it refuses a module another topic owns, or one inside or
-around it, and names that topic. `design page` and `design phase` add a page or a phase to a topic, and `design
-phase-state` moves a phase and ships the topic when the last one is built. Two topics on one
-subject are found with `design overlap` and joined with `design merge <INTO> <FROM>`, which makes
-`FROM` a page of `INTO`, joins the phases and the modules, and rewrites every citation. The prose
-inside the sections is the author's. The commands are in the design tool's own reference.
-
-A repository that sets `K_DESIGN_TOPICS` in `tools/settings.py` also requires a term in
-`docs/reference/GLOSSARY.md` for each topic name, and the topic map.
-
-Three views are generated from this metadata and the phase tables, each between a begin and an end
-marker (`<!-- topics:begin -->` and `<!-- topics:end -->`, and the same for `designs` and `work`):
-the topic map in `docs/design/README.md`, a list of the topics that govern a module at the end of
-its README, and the open work that names a topic's phases, at the end of its `Phases` section.
-Nobody edits text between markers. `tools/documentation/generate_design_views.py` writes the views,
-`--init` adds the markers, and `check_design_topics.py` fails a block that is out of date.
 
 Work refers to a topic through its phase ids; see `AGENT_WORK.md`.
 
-When a topic becomes a folder, or a folder a file, `tools/documentation/repair_design_citations.py
---apply` rewrites every citation of it in the manual and the source and reports the ones it cannot
-place. A repair is never done by hand.
-
-## A topic under revision
-
-When an audit grades a topic insufficient and the owner keeps it to be revised, its folder moves
-whole to `docs/design/_REVISION/<TOPIC>/` and its text is not changed; the audit's report says
-what is wrong with it. The topic map lists it with the state `Revision`. Nothing new is written
-into it and no work carries out its phases. It leaves in one of two ways: rewritten into
-`docs/design/<TOPIC>/` in the format above, or deleted. After either move, and after the move in,
-`repair_design_citations.py --apply` relinks it, reading each link inside it from its former place.
-
 ## Size
 
-A design document, the `README.md` of a topic folder, has at most 400 lines. Above that, the detail
-that the Design section would hold moves into one page per phase in the same folder. The pages carry
-no status and no fixed sections. `fold_design_topics.py --apply` gives a loose document its folder.
-
-`tools/documentation/check_design_topics.py` enforces the metadata, the ownership rule and the
-generated views; `tools/documentation/check_design_format.py` enforces the sections, the status
-length, the phase table, the hash rule and the dated-work rule; both run the design tool's `design
-check`. `check_docs_layout.py` enforces the size. The two
-content rules read form only: a hash anywhere in prose, and a line outside the status that sets a
-verb such as built, merged or reviewed beside an ISO date. A narrative with no date and no hash
-passes them; only a person reading the document finds it.
+A design document, the `README.md` of a topic folder, has at most 400 lines. Above that, the
+detail that the Design section would hold moves into one page per phase in the same folder.
+The pages carry no status and no fixed sections.

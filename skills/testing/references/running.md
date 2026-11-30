@@ -56,8 +56,7 @@ registers the cases of a program in shards, each shard one process running its s
 
 - **Mutation testing of the diff** on host-compiled code: changed lines only, one mutant per line,
   logging and capacity hints skipped. A surviving mutant on a changed line is a review finding.
-  Device code is reached through its host-callable functions. For Python,
-  `tools/testing/mutate_diff.py --base <commit>` runs it on the diff.
+  Device code is reached through its host-callable functions. Python runs it on the diff as well.
 - **Coverage** of the diff is printed and measured nightly. It never gates: a coverage gate is met by
   tests that run code without asserting.
 - **Sanitizers** are oracles too: AddressSanitizer and UndefinedBehaviorSanitizer on `small` and

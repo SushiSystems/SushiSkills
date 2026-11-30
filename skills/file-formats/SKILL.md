@@ -20,7 +20,7 @@ excuses: `references/detail.md`.
 5. **Readers reject an unknown version.** A newer version is rejected with a status naming both versions,
    never read as the newest known.
 6. **Writers write only the current version.**
-7. **A format change is breaking** for `versioning-and-release` and bumps `format_version`.
+7. **A format change is breaking** for the release version and bumps `format_version`.
 
 ## Binary formats
 

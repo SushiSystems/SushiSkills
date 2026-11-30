@@ -41,8 +41,8 @@ module. Other files name these rules "SOLID" or "the unit rules of `sushiskills`
 
 A unit has one reason to change.
 
-Correct: `check_skill_budget.py` counts words in `rule_word_budget`; reading files is
-`read_files` in `checking/source_file.py`.
+Correct: in a checker, one `rule_<what>` function checks one item; finding the files and
+reading them are other functions.
 
 Violation, and its fix:
 
@@ -120,16 +120,12 @@ passes a `MemorySink`.
 ## Units of one kind have the same shape
 
 Units that do the same kind of job are built the same way, so a reader who has read one checker
-can find the rule table of any other. In this repository every checker under `tools/` has one
-`rule_<what>` function per rule, each taking one collected item and yielding `Issue` values, and
-one row per rule in the `rules` table of its `Checker`. `tools/skills/check_skill_budget.py`:
+can find the rule table of any other. Every checker has one `rule_<what>` function per rule,
+each taking one collected item and yielding findings, and one entry per rule in one
+table:
 
 ```python
-K_CHECKER = Checker(
-    description="Checks that every SKILL.md stays within the skill word budget.",
-    collect=collect,
-    rules={"rule_word_budget": rule_word_budget, "rule_ceiling_follows": rule_ceiling_follows},
-)
+K_RULES = (rule_backlog, rule_skill, rule_links)
 ```
 
 A checker that prints its findings from a `main()` loop instead has a different shape and is a

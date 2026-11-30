@@ -31,14 +31,17 @@ of a plan's job is described in `AGENT_WORK.md` in `documentation`.
 
 The line, last in the message, takes one of these forms:
 
-<!-- quote:begin backlog-line -->
 ```
 Backlog: RW-123
 Backlog: RW-123, KI-4
 Backlog: SushiSkills RW-38
 Backlog: none (typo in a comment)
 ```
-<!-- quote:end backlog-line -->
+
+A sibling's entry is `<repository> <ID>`, the repository being its folder name. The `commit-msg`
+hook asks a sibling checked out beside this one about its entry, and accepts it unchecked when
+it is not there. With `K_TESTS_LINE` set it refuses a `fix` or `feat` commit with no test and
+no `Tests:` line.
 
 ## Work or issue
 
@@ -49,9 +52,8 @@ Backlog: none (typo in a comment)
 | A fault of a dependency, a toolchain or a sibling that is not the repository's to close | `backlog add issue`, with its origin |
 | Something only the owner can rule on | `backlog add work --decision` |
 
-The columns and the rule for a known issue are in `BACKLOG_FORMAT.md`.
+The columns and the rule for a known issue are in `backlog-store.md`.
 
 ## Choosing a priority
 
-The priorities and their limits are in `SKILL.md`, section "Priority", the one location of the
-limits.
+The priorities and their limits are in the `backlog` skill, section "Priority", the one location of the limits.

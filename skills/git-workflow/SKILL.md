@@ -13,7 +13,7 @@ without the owner. Commit messages follow `commits`. Why: `references/rationale.
 Everyday work goes directly on `main`. Risky or multi-day work goes on
 `feature/<snake_case_name>`, merged back within days, rebased onto `main` first and deleted
 after. A release fix for an old version is no branch; it is the next PATCH on `main`
-(`versioning-and-release`).
+(the owner decides the release).
 
 ## Forbidden
 

@@ -9,7 +9,7 @@ to check a thought against the full list of excuses. The rules are in `../SKILL.
 | --- | --- |
 | `fix` | The smallest reproduction of the defect |
 | `feat` | One test per promise it adds, at the smallest size that can check it, and the seam that makes that size possible |
-| `perf` | The existing tests unchanged and green, plus the measurement from `performance` |
+| `perf` | The existing tests unchanged and green, plus a measurement |
 | `refactor` | No new test; every existing test green before and after |
 | A reader of a file format or of untrusted input | A fuzz target, as "Proof of value" in `running.md` gives |
 | An invariant over a range, such as a round trip or a conservation law | One property test with a fixed seed and a bounded case count, in place of many rows |
@@ -20,7 +20,7 @@ The steps are in `../SKILL.md`, "The agent". Added to them:
 
 - Use the tolerance helper; use rows for one promise over many inputs.
 - Read the time and mutation lines the test command prints.
-- `tools/testing/added_tests.py` prints the added tests; check it rather than write the list from
+- List the added tests from the diff, never from
   memory.
 - The `large` suites to run are those of the module you changed, with a filter.
 

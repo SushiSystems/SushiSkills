@@ -1,0 +1,15 @@
+[[step]]
+name = "cargo-fmt"
+command = ["cargo", "fmt", "--all", "--check"]
+requires = "Cargo.toml"
+
+[[step]]
+name = "cargo-clippy"
+command = ["cargo", "clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]
+requires = "Cargo.toml"
+
+[[step]]
+name = "cargo-test"
+command = ["cargo", "test", "--workspace"]
+requires = "Cargo.toml"
+test = true

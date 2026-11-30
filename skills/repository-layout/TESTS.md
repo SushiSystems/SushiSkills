@@ -5,11 +5,11 @@ Read from the `repository-layout` skill before adding a test, a test folder or a
 `tests/` has the same folder structure as the source: a test's path follows from the path of what
 it tests, and the path of what it tests follows from the test's path. For
 `include/Acme/vision/detector.hpp` the test is `tests/vision/test_detector.cpp`.
-`tools/testing/check_test_mirror.py` enforces this structure, called the mirror.
+This structure is called the mirror.
 
 ## The mirror
 
-A unit is a public C++ header, or a Python, TypeScript or Rust source file. Each unit has one test file,
+A unit is a public C++ header, or a Python or TypeScript source file. Each unit has one test file,
 at the path its owner's folders give it under `tests/`. No unit is exempt, and no checker keeps a
 list of units it skips; `testing` says how a hard unit is tested.
 
@@ -20,7 +20,6 @@ list of units it skips; `testing` says how a hard unit is tested.
 | Application | `applications/<app>/<path>/<name>.hpp` | `tests/applications/<app>/<path>/test_<name>.cpp` |
 | Python | `source/<package>/<area>/<name>.py` | `tests/<area>/test_<name>.py` |
 | TypeScript | `source/<area>/<name>.ts` | `tests/<area>/<name>.test.ts` |
-| Rust | `source/<area>/<name>.rs` | `tests/<area>/test_<name>.rs` |
 
 A header under `include/<Project>/<tier>/<module>/` (see Names in `SKILL.md`) mirrors to the same
 `tests/<tier>/<module>/test_<name>.cpp`.
@@ -41,8 +40,7 @@ directly under the owner's folder: `tests/<tier>/umbrella/test_Acme.cpp` for `Ac
 
 - A package's entry, `__main__.py`, is tested by `test_main.py`.
 - A private header under `source/`, any other Python file whose name starts with `_`, `__init__.py`
-  `index.ts`, `lib.rs`, `main.rs` and a
-  Rust file that only declares modules have no test file of their own. They are tested through the public unit that uses
+  and `index.ts` have no test file of their own. They are tested through the public unit that uses
   them, and no test includes a header under `source/`.
 - A test that crosses modules belongs to the highest-tier module it uses, in the test file of the
   unit whose behaviour it checks. A module never depends on a higher tier, so every such test
@@ -56,7 +54,7 @@ directly under the owner's folder: `tests/<tier>/umbrella/test_Acme.cpp` for `Ac
 | --- | --- |
 | `tests/<owner>/fixtures/<name>/` | Input data of the tests in `<name>`'s test file |
 | `tests/<owner>/goldens/<name>/` | Reference outputs those tests compare against; see `testing` |
-| `tests/<owner>/benchmark_<name>.cpp` | The benchmark of a unit, built into the module's benchmark program; see `performance` |
+| `tests/<owner>/benchmark_<name>.cpp` | The benchmark of a unit, built into the module's benchmark program |
 | `tests/<owner>/compile_<name>.cpp` | The compile-only check of a header with no runtime promise, in place of its test file; see `testing` |
 | `tests/package/` | An out-of-tree consumer that builds against the installed package |
 | `tests/support/` | The helpers every test program shares, such as `tolerance.hpp` and the fixture base, in a target only the tests link; see `testing` |

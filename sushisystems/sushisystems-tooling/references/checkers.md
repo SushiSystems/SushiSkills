@@ -1,8 +1,7 @@
 # Project tools: the checkers and the shared copy
 
 Read this when you need to know what one checker enforces, when you write or change a checker,
-or when you copy the shared tools into a repository or set up its known findings. The rules are
-in `../SKILL.md`.
+or when you copy the shared tools into a repository or set up its known findings. The rules are in the `project-tools` skill.
 
 ## What each checker enforces
 
@@ -11,7 +10,7 @@ in `../SKILL.md`.
 | `tools/documentation/check_source_comments.py` | Every rule in `source-comments` |
 | `tools/documentation/check_docs_layout.py` | The tree, required documents, names, work folder contents, status lines, broken links and anchors, reachability from the index, closed work past its grace and the forbidden kinds of file from `documentation` |
 | `tools/documentation/check_changelog.py` | One line, 240 characters, one sentence, no nesting |
-| `tools/documentation/check_backlog.py` | `BACKLOG_FORMAT.md` in `documentation`, through the backlog tool's `backlog check`: the store's shape, values, IDs, paths, references, pins, the index, and a backlog entry for every open design topic |
+| `tools/documentation/check_backlog.py` | `backlog-store.md` of `sushisystems-tooling`, through the backlog tool's `backlog check`: the store's shape, values, IDs, paths, references, pins, the index, and a backlog entry for every open design topic |
 | `tools/documentation/check_design_format.py` | `DESIGN_FORMAT.md` in `documentation`, through the design tool's `design check`: the five sections in order, the status length, the phase table and its states, no commit hash, no dated record of work |
 | `tools/documentation/check_design_topics.py` | `DESIGN_FORMAT.md` and `AGENT_WORK.md` in `documentation`: through the design tool's `design check`, the `Modules` line on every topic, the modules exist, each module owned by one topic, no loose document, and the topics and phases a work folder names exist; then the generated views and the opt-in rules for a glossary entry per topic and the folder maximum |
 | `tools/documentation/check_module_install.py` | `module-install`: the elements of a module, both install headings, no machine path, no workspace tool in code |

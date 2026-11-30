@@ -1,6 +1,6 @@
 ---
 name: source-comments
-description: Use when writing or reviewing a comment, a Doxygen block, a file header, a docstring or a license block in C++, GLSL, TypeScript, Python or Rust source in a repository.
+description: Use when writing or reviewing a comment, a Doxygen block, a file header, a docstring or a license block in C++, GLSL, TypeScript or Python source in a repository.
 ---
 
 # Source Comments
@@ -13,7 +13,7 @@ writing a file opening.
 - File opening: license block, blank line, `@file` block of at most six lines with exactly
   `@file` (the file name), `@brief` (one sentence, starts with a verb), `@author` (a person). No
   `@date`, version or history.
-- Nobody types the license box; `tools/licensing/write_license_block.py` writes it. A ported
+- Nobody types the license box; the repository's tool writes it where it has one. A ported
   third-party file keeps the upstream copyright inside it (`dependencies`).
 - Every symbol carries a block, private ones included, at most eight lines. `@brief` always, one
   sentence starting with its verb. `@param` only for a rule the caller keeps, `@tparam` only for
@@ -22,14 +22,10 @@ writing a file opening.
 - A `//` comment in a body is one line, alone, stating an invariant the code relies on. Two in a
   row are a paragraph, which belongs in a document.
 - Forbidden in source: why a design was chosen (to `docs/design/<TOPIC>/README.md`); history
-  (the commit message); `TODO`, `FIXME`, `HACK`, `XXX` (`backlog add work`); separator lines
+  (the commit message); `TODO`, `FIXME`, `HACK`, `XXX` (a backlog entry); separator lines
   outside the license block (split the file); commented-out code (delete it); `@date`.
 - Python: a module docstring of at most six lines after the license block, which is five `#`
   lines without a box; a shebang comes first; shell and CMake carry the same lines. Docstrings
   are Google-style: one summary sentence starting with its verb, `Args:`, `Returns:`, `Raises:`
   only when they state a rule. `#` follows the `//` rule.
-- Rust: the license block is five `//` lines with the content of the Python header; `//!` holds
-  the file's sentence and author, at most six lines; `///` on every item, one summary sentence
-  starting with its verb, `# Errors`, `# Panics`, `# Safety` only when they state a rule. No
-  `/** */`. No checker reads Rust yet.
-- `tools/documentation/check_source_comments.py` enforces all of it for the other languages; see `project-tools`.
+- The check command enforces what it can of this (`project-tools`).

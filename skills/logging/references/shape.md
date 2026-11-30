@@ -57,4 +57,4 @@ Examples of what the rules in `../SKILL.md` ask for:
 ## Python
 
 Python keeps the same seven levels. A library adds no handler. The entry point configures levels
-as well as handlers. Command output comes from the command layer `tools/settings.py` names.
+as well as handlers. Command output comes from the repository's command layer.

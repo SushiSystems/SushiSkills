@@ -51,4 +51,4 @@ moves `tests/<area>/` to `tests/<tier>/<module>/`, and changes nothing else.
 - The project's umbrella header keeps the project folder's spelling (`Acme/Acme.hpp`), the one
   file name not in `snake_case`; a tier's is `<Project>/<tier>.hpp` (`Acme/vision.hpp`). It
   includes every public header of its scope and saves a consumer many includes.
-- `check_docs_layout.py` enforces the names under `docs/`.
+- The names under `docs/` are in `documentation`.

@@ -16,9 +16,7 @@ money and in energy; a hack that saves one is a larger one.
 ## Default 1: add a kind without editing existing code
 
 A new kind then adds a file and edits none. A switch over kinds is the code every new kind must
-edit: a new checker rule added through such a switch would change the switch, while
-`tools/skills/check_skill_budget.py` adds a `rule_<what>` function and one row in its `rules`
-table.
+edit: a new checker rule added through such a switch would change the switch, while a checker with a rule table adds a `rule_<what>` function and one row.
 
 In the "not when" case, a closed and small set such as the states of one machine or a
 `std::variant` visited in one place, a switch is clearer and faster, and an interface with a

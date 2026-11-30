@@ -1,7 +1,7 @@
 # Testing: tests, benchmarks, probes and programs
 
 Read this when adding a program that is not a test, or when unsure which of the four kinds one is.
-The rules are in `../SKILL.md`; `tools/testing/check_probes.py` enforces where each one goes.
+The rules are in `../SKILL.md`.
 
 ## Tests, benchmarks, probes and programs
 
@@ -9,13 +9,13 @@ Every program a repository runs on purpose is one of four kinds, told apart by w
 
 | Kind | Answers | Ends with | Located in | Runs through |
 | --- | --- | --- | --- | --- |
-| Test | Does the code keep its promise? | Pass or fail | `tests/`, with a size | `<cli> test`, by size |
-| Benchmark | How fast or how light? | A measurement, no verdict | Beside the unit's tests, or a scenario under `applications/benchmarks/`, from `performance` | `<cli> bench` |
-| Probe | What does this device, driver or simulation do? | Numbers or files a person reads, no verdict | `applications/probes/<name>/` | `<cli> probe <name>` |
-| Program | How is the library used? | Whatever the program does | `applications/` | `<cli> run` |
+| Test | Does the code keep its promise? | Pass or fail | `tests/`, with a size | The test command, by size |
+| Benchmark | How fast or how light? | A measurement, no verdict | Beside the unit's tests, or a scenario under `applications/benchmarks/` | The benchmark command |
+| Probe | What does this device, driver or simulation do? | Numbers or files a person reads, no verdict | `applications/probes/<name>/` | The probe command |
+| Program | How is the library used? | Whatever the program does | `applications/` | The run command |
 
 A program that decides pass or fail is a test, whatever it measures, written at the size its
-hardware needs. A command that only runs tests of one size is `<cli> test --label <size>`, never a
+hardware needs. A command that only runs tests of one size is a labelled run of the test command, never a
 probe.
 
 A probe:

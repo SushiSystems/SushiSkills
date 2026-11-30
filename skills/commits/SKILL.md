@@ -11,7 +11,7 @@ Readers use the commit history to see what changed and why. Examples, hook detai
 
 `type(scope): sentence` in lower case, present tense, no trailing period, a full clause under 72
 characters. `type(scope)!:` marks a break of a public interface, file format or CLI; without
-the `!` the MAJOR version bump is missed (`versioning-and-release`).
+the `!` the MAJOR version bump is missed.
 
 Types: `feat` new behaviour; `fix` wrong behaviour made right; `refactor` same behaviour,
 different shape; `perf` fewer resources; `test` tests only; `docs` documentation only; `build`
@@ -32,23 +32,20 @@ line). A change without them is not finished (`documentation`).
 
 Every commit ends with one line, last in the message, naming the entry it serves.
 
-<!-- fact:begin backlog-line -->
 ```
-Backlog: RW-123
-Backlog: RW-123, KI-4
-Backlog: SushiSkills RW-38
+Backlog: <ID>
+Backlog: <ID>, <ID>
+
 Backlog: none (typo in a comment)
 ```
-<!-- fact:end backlog-line -->
 
 - The ID is an entry open in the parent commit or in this one, so the commit that closes an
   entry still names it. An open entry on a changed file is closed or named. An amend is judged
   against the parent of the commit it replaces.
-- A sibling's entry is `<repository> <ID>`, the repository being its folder name.
+
 - `none` carries a reason in brackets; no words is a refusal. A release closes no entry and says
   so. A plan's job is no reason: it serves the work folder's entry.
-- Never skip a hook with `--no-verify`. A repository installs the hooks with the tooling library's `install-hooks` command
-  once per clone.
+- Never skip a hook with `--no-verify`. The hooks are installed once per clone, as the repository's `AGENTS.md` says.
 - A commit that changes what a page describes carries the pages, or a `Docs: <page> unchanged
   (<reason>)` line after the `Backlog:` line.
 - A `fix` or `feat` commit stages a test, or carries `Tests: none (<reason>)`.
