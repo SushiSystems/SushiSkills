@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-11-30 — repository: Kept the link check of a new repository inside that repository (`template/base/tools/check_repository.py`).
+- 2026-11-30 — skills: Left one Python logger rule and made test selection and timeouts apply where a repository wires them (`logging/SKILL.md`, `testing/`).
 - 2026-11-30 — repository: Added a script that initialises a repository from a template and the generic skills (`tools/repository/init_repository.py`, `template/`).
 - 2026-11-30 — skills: Added a check that the copied skills cite nothing a new repository lacks (`tools/skills/check_core_closed.py`).
 - 2026-11-30 — skills: Made the core skills cite no tool command, company checker or optional skill, and moved the tool pages to `sushisystems-tooling` (`skills/`, `sushisystems/sushisystems-tooling/references/`).
