@@ -1,6 +1,6 @@
 ---
 name: source-comments
-description: Use when writing or reviewing a comment, a Doxygen block, a file header, a docstring or a license block in C++, GLSL, TypeScript or Python source in a repository.
+description: Use when writing or reviewing a comment, a Doxygen block, a file header, a docstring or a license block in C++, GLSL, TypeScript, Python or Rust source in a repository.
 ---
 
 # Source Comments
@@ -28,4 +28,8 @@ writing a file opening.
   lines without a box; a shebang comes first; shell and CMake carry the same lines. Docstrings
   are Google-style: one summary sentence starting with its verb, `Args:`, `Returns:`, `Raises:`
   only when they state a rule. `#` follows the `//` rule.
-- `tools/documentation/check_source_comments.py` enforces all of it; see `project-tools`.
+- Rust: the license block is five `//` lines with the content of the Python header; `//!` holds
+  the file's sentence and author, at most six lines; `///` on every item, one summary sentence
+  starting with its verb, `# Errors`, `# Panics`, `# Safety` only when they state a rule. No
+  `/** */`. No checker reads Rust yet.
+- `tools/documentation/check_source_comments.py` enforces all of it for the other languages; see `project-tools`.

@@ -166,6 +166,7 @@ Read this when a skill's description leaves unclear which one your task touches.
 | C++ formatting, naming, class shape, errors | `cpp-code-style` |
 | Python layout, formatting, naming, class shape | `python-code-style` |
 | TypeScript layout, brace symmetry, naming, class shape | `typescript-code-style` |
+| Rust layout, formatting, naming, type shape | `rust-code-style` |
 | Doxygen headers and comments in source | `source-comments` |
 | Log calls, categories, levels | `logging` |
 | Any file under `docs/` or a module README, or a name, path or command a page describes | `documentation` |

@@ -9,7 +9,7 @@ it tests, and the path of what it tests follows from the test's path. For
 
 ## The mirror
 
-A unit is a public C++ header, or a Python or TypeScript source file. Each unit has one test file,
+A unit is a public C++ header, or a Python, TypeScript or Rust source file. Each unit has one test file,
 at the path its owner's folders give it under `tests/`. No unit is exempt, and no checker keeps a
 list of units it skips; `testing` says how a hard unit is tested.
 
@@ -20,6 +20,7 @@ list of units it skips; `testing` says how a hard unit is tested.
 | Application | `applications/<app>/<path>/<name>.hpp` | `tests/applications/<app>/<path>/test_<name>.cpp` |
 | Python | `source/<package>/<area>/<name>.py` | `tests/<area>/test_<name>.py` |
 | TypeScript | `source/<area>/<name>.ts` | `tests/<area>/<name>.test.ts` |
+| Rust | `source/<area>/<name>.rs` | `tests/<area>/test_<name>.rs` |
 
 A header under `include/<Project>/<tier>/<module>/` (see Names in `SKILL.md`) mirrors to the same
 `tests/<tier>/<module>/test_<name>.cpp`.
@@ -40,7 +41,8 @@ directly under the owner's folder: `tests/<tier>/umbrella/test_Acme.cpp` for `Ac
 
 - A package's entry, `__main__.py`, is tested by `test_main.py`.
 - A private header under `source/`, any other Python file whose name starts with `_`, `__init__.py`
-  and `index.ts` have no test file of their own. They are tested through the public unit that uses
+  `index.ts`, `lib.rs`, `main.rs` and a
+  Rust file that only declares modules have no test file of their own. They are tested through the public unit that uses
   them, and no test includes a header under `source/`.
 - A test that crosses modules belongs to the highest-tier module it uses, in the test file of the
   unit whose behaviour it checks. A module never depends on a higher tier, so every such test

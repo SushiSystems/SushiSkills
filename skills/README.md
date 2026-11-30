@@ -13,6 +13,7 @@ agent reads the descriptions first and loads a skill only when its task matches.
 | `cpp-code-style` | C++ formatting, naming, files, includes, class shape, errors |
 | `python-code-style` | Python layout, formatting, naming, class shape, errors, logging, tests |
 | `typescript-code-style` | TypeScript layout, brace symmetry, naming, class shape, errors, tests |
+| `rust-code-style` | Rust layout, formatting, naming, type shape, errors, async, tests |
 | `source-comments` | License block, Doxygen file and symbol blocks, docstrings, what is forbidden |
 | `logging` | Categories, levels, what is and is not logged, silent failures |
 | `documentation` | The `docs/` tree, placement, design documents, agent work lifecycle, archive |
