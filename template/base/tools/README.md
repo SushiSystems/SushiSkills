@@ -4,7 +4,7 @@ Python 3.11 or newer, standard library only. Run from the repository root.
 
 | Command | Does |
 | --- | --- |
-| `python -m tools check` | Backlog table, skill front matter, links, then every step of `steps.toml` |
+| `python -m tools check` | Backlog table, changelog, skill front matter, links, then every step of `steps.toml` |
 | `python -m tools test` | The steps marked `test = true` |
 | `git config core.hooksPath tools/hooks` | Installs the hooks, once per clone |
 

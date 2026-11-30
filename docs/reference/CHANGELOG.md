@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-11-30 — repository: Made the check of a new repository refuse a changelog entry outside the documented shape (`template/base/tools/check_repository.py`, `CHANGELOG_FORMAT.md`).
 - 2026-11-30 — repository: Kept the link check of a new repository inside that repository (`template/base/tools/check_repository.py`).
 - 2026-11-30 — skills: Left one Python logger rule and made test selection and timeouts apply where a repository wires them (`logging/SKILL.md`, `testing/`).
 - 2026-11-30 — repository: Added a script that initialises a repository from a template and the generic skills (`tools/repository/init_repository.py`, `template/`).
