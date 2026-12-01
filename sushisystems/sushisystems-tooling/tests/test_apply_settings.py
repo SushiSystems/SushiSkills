@@ -28,8 +28,18 @@ class MissingSettingsTest(unittest.TestCase):
     K_TEST_SIZE = "small"
 
     def test_a_text_that_holds_every_missing_constant_lacks_none(self) -> None:
-        body = "".join(f"{name} = {value!r}\n" for name, value in apply_settings.missing_settings(K_SETTINGS, True))
-        self.assertEqual(apply_settings.missing_settings(K_SETTINGS + body, True), [])
+        body = "".join(f"{name} = {value!r}\n" for name, value in apply_settings.missing_settings(K_SETTINGS, "x"))
+        self.assertEqual(apply_settings.missing_settings(K_SETTINGS + body, "x"), [])
+
+    def test_sushilog_lacks_no_logger_constant(self) -> None:
+        names = {name for name, _ in apply_settings.missing_settings(K_SETTINGS, "sushilog")}
+        self.assertFalse(names & set(apply_settings.K_LOGGER_NAMES))
+
+    def test_every_other_repository_lacks_the_three_logger_constants(self) -> None:
+        for module in ("x", None):
+            with self.subTest(module=module):
+                names = {name for name, _ in apply_settings.missing_settings(K_SETTINGS, module)}
+                self.assertLessEqual(set(apply_settings.K_LOGGER_NAMES), names)
 
 
 class ApplySettingsTest(unittest.TestCase):
@@ -129,6 +139,9 @@ class ApplySettingsTest(unittest.TestCase):
 
     def test_the_alias_comes_from_the_manifest(self) -> None:
         self.assertEqual(apply_settings.alias_of(self.root), "sx")
+
+    def test_the_module_name_comes_from_the_manifest(self) -> None:
+        self.assertEqual(apply_settings.module_name_of(self.root), "x")
 
     def test_no_manifest_gives_no_alias(self) -> None:
         (self.root / "sushi-module.toml").unlink()

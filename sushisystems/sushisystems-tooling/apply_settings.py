@@ -20,8 +20,9 @@ K_SHARED_NAMES = (
     "K_TOOLING_PACKAGE", "K_TOOLING_MINIMUM_VERSION", "K_TOOLING_SIBLING_SOURCE",
     "K_LICENSE_HOLDER", "K_LICENSE_COMPANY", "K_LICENSE_SITE", "K_LICENSE_OPEN_LINES",
     "K_LICENSE_CLOSED_LINES", "K_LICENSE_OPEN_BOX_LINES", "K_LICENSE_CLOSED_BOX_LINES",
-    "K_LOGGER_MACRO_PREFIX", "K_LOGGER_NAMESPACE", "K_LOGGER_C_PREFIX",
 )
+K_LOGGER_NAMES = ("K_LOGGER_MACRO_PREFIX", "K_LOGGER_NAMESPACE", "K_LOGGER_C_PREFIX")
+K_LOGGER_MODULE = "sushilog"
 K_MANIFEST = "sushi-module.toml"
 K_MODULE_SETTINGS = (
     ("K_MODULE_DEPENDENCY_FILE", "cli/sushistack.deps.toml"),
@@ -37,25 +38,29 @@ K_UNMARKED = re.compile(r"^## Backlog and design\n.*?(?=^## |\Z)", re.DOTALL | r
 K_HEADING = re.compile(r"^## .+$", re.MULTILINE)
 K_AGENTS_LINE = "@AGENTS.md"
 K_ALIAS = re.compile(r'^alias\s*=\s*"([^"]+)"', re.MULTILINE)
+K_NAME = re.compile(r'^name\s*=\s*"([^"]+)"', re.MULTILINE)
 K_EXIT_DONE = 0
 K_EXIT_USAGE = 2
 
 
-def _upstream_values() -> dict[str, object]:
-    """Returns the values the SushiSkills settings give to the shared Sushi constants."""
+def _upstream_values(names: tuple[str, ...]) -> dict[str, object]:
+    """Returns the values the SushiSkills settings give to the named shared Sushi constants."""
     sys.path.insert(0, str(K_UPSTREAM / "tools"))
     import settings  # noqa: PLC0415
 
-    return {name: getattr(settings, name) for name in K_SHARED_NAMES}
+    return {name: getattr(settings, name) for name in names}
 
 
-def missing_settings(text: str, module: bool) -> list[tuple[str, object]]:
+def missing_settings(text: str, module: str | None) -> list[tuple[str, object]]:
     """Returns the Sushi constants a settings file does not define yet, with their values.
 
-    ``K_MODULE_MANIFEST`` is wanted only when *module* says the repository holds a module manifest.
+    *module* is the name the repository's module manifest gives, or None without a manifest.
+    ``K_MODULE_MANIFEST`` is wanted only with a manifest, and the ``K_LOGGER_*`` constants in every
+    repository but SushiLog, which defines the names they point to.
     """
-    manifest = [("K_MODULE_MANIFEST", K_MANIFEST)] if module else []
-    wanted = [*_upstream_values().items(), *manifest, *K_MODULE_SETTINGS]
+    logger = () if module == K_LOGGER_MODULE else K_LOGGER_NAMES
+    manifest = [("K_MODULE_MANIFEST", K_MANIFEST)] if module is not None else []
+    wanted = [*_upstream_values((*K_SHARED_NAMES, *logger)).items(), *manifest, *K_MODULE_SETTINGS]
     return [(name, value) for name, value in wanted if not re.search(rf"^{name}\b", text, re.MULTILINE)]
 
 
@@ -63,7 +68,7 @@ def apply_to_settings(root: Path) -> list[str]:
     """Appends the missing Sushi constants to a repository's settings file and returns their names."""
     path = root / "tools" / "settings.py"
     text = path.read_text(encoding="utf-8")
-    added = missing_settings(text, (root / K_MANIFEST).is_file())
+    added = missing_settings(text, module_name_of(root))
     if added:
         body = "".join(f"{name} = {value!r}\n" for name, value in added)
         path.write_text(text.rstrip("\n") + "\n" + body, encoding="utf-8", newline="\n")
@@ -150,11 +155,21 @@ def apply_to_claude(root: Path) -> bool:
     return True
 
 
+def _manifest_value(root: Path, key: re.Pattern[str]) -> str | None:
+    """Returns the value *key* finds in the module manifest of a repository, or None."""
+    manifest = root / K_MANIFEST
+    found = key.search(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
+    return found.group(1) if found else None
+
+
 def alias_of(root: Path) -> str | None:
     """Returns the CLI alias the module manifest of a repository names, or None."""
-    manifest = root / K_MANIFEST
-    found = K_ALIAS.search(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
-    return found.group(1) if found else None
+    return _manifest_value(root, K_ALIAS)
+
+
+def module_name_of(root: Path) -> str | None:
+    """Returns the module name the manifest of a repository gives, or None without a manifest."""
+    return _manifest_value(root, K_NAME)
 
 
 def main(argv: list[str] | None = None) -> int:
