@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-01 — testing: Named the 1 s, 10 s and 120 s per size as timeouts that end a hung case, apart from the 100 ms, 5 s and 30 s budgets, and made the budget reader SushiCore's (RW-81, `testing/SKILL.md`).
 - 2026-12-01 — backlog: Made the backlog one table of `B-<n>` entries with an optional `Origin`, in place of remaining work and known issues, and documented `backlog close --commit` (RW-80, `backlog-store.md`).
 - 2026-12-01 — skills: Made the doctrine skills name roles, not checker paths, counts or loggers, and made the agnostic check refuse them (RW-79, `sushisystems-specific/terms.txt`).
 - 2026-12-01 — claude: Made the global rules hold where `AGENTS.md` declares the standard and name roles, not tools (RW-83, `claude/CLAUDE.md`, `claude/DISPATCH.md`).

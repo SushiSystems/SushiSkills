@@ -21,17 +21,18 @@ Forbidden kinds, with examples: `references/test-shape.md`.
 
 ## Sizes
 
-Every test writes its size. `small`: own memory, one thread, injected clock and seed; 1 s; every
-build. `medium`: one machine; 10 s; pre-merge. `large`: anything; 120 s; nightly. Test at the
+Every test writes its size. `small`: own memory, one thread, injected clock and seed; timeout 1 s;
+every build. `medium`: one machine; timeout 10 s; pre-merge. `large`: anything; timeout 120 s;
+nightly. A timeout ends a hung test case; it is not a speed limit. Test at the
 smallest size that can check the promise; logic only a medium test can check lacks a seam, built first.
 `references/sizes.md`.
 
-## Time
+## Budgets
 
-Where the repository's test command measures time, it fails a run over one; elsewhere the
-reviewer does.
+A budget is the speed a passing test is held to, well under its timeout. Where the repository's
+test command measures time, it fails a test over its budget; elsewhere the reviewer does.
 
-| Limit | Value |
+| Budget | Value |
 | --- | --- |
 | A `small` test | 100 ms |
 | A `medium` test after the shared fixture | 5 s |

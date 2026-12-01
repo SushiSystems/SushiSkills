@@ -30,9 +30,9 @@ register and run them.
 6. **Python and TypeScript** run in parallel workers. A small test takes no `tmp_path` and starts no
    subprocess.
 
-## Time
+## Budgets
 
-The test command measures and prints the limits of `../SKILL.md`, "Time". An agent reads them
+The test command measures and prints the budgets of `../SKILL.md`, "Budgets". An agent reads them
 and times nothing itself. A test over its limit is run again alone, and only its time alone is judged,
 so the load of a parallel run does not fail it. A run of a tree older than its sources is reported and
 never fails, since its times are not the code's.

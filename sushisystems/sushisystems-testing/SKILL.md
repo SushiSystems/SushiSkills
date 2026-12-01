@@ -10,9 +10,9 @@ file or command that fills each role at Sushi Systems.
 
 | Role | At Sushi Systems |
 | --- | --- |
-| Test command | `<cli> test`; the shared version is in `sushicore`, each project CLI switches to it one at a time, SushiTrack first |
+| Test command | `<cli> test`, built on the shared test command of `sushicore`; it sets each size's timeout |
 | CTest call | `CMakeDriver.ctest_run` of `sushicore`: writes JUnit when given a path, passes `--parallel` with the command's job count (bounded by its memory limit when none is given) |
-| Time reader | `tools/testing/test_budget.py`, called by the test command |
+| Time reader | the budget reader of the `sushicore` package, called by the test command; no repository holds a copy |
 | Exemption file | `tests/budget_exemptions.toml` of the project |
 | C++ tolerance helper | `sushicore/tools/testing/support/tolerance.hpp` in the sushicore package |
 | `large` tier and time calibration | the owner's machine (Ryzen 7600X, RTX 3080 Ti); no agent runs the whole tier |

@@ -2,7 +2,7 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Tests that the Time table of the testing skill and K_TEST_TIMES in settings.py agree."""
+"""Tests that the Budgets table of the testing skill and K_TEST_TIMES in settings.py agree."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from sushicore.tools import repo_settings as settings
 
 K_ROOT = Path(__file__).resolve().parents[2]
 K_SKILL = K_ROOT / "skills" / "testing" / "SKILL.md"
-K_HEADING = "## Time"
+K_HEADING = "## Budgets"
 K_ROW = re.compile(r"^\|\s*(?P<label>[^|]+?)\s*\|\s*(?P<value>[^|]+?)\s*\|$")
 K_VALUE = re.compile(r"(?P<number>\d+(?: \d{3})*)\s*(?P<unit>ms|s)\b")
 K_LABELS = {
@@ -29,7 +29,7 @@ K_TEST_SIZE = "medium"
 
 
 def read_times(text: str) -> dict[str, float]:
-    """Returns the settings key and the value in seconds of each row in the Time table of a skill's text."""
+    """Returns the settings key and the value in seconds of each row in the Budgets table of a skill's text."""
     values: dict[str, float] = {}
     inside = False
     for line in text.splitlines():
@@ -66,11 +66,11 @@ class TestTimesSettingsTest(unittest.TestCase):
 
 
 class TimesTextTest(unittest.TestCase):
-    """Reads and compares the text and the values of the Time table in memory."""
+    """Reads and compares the text and the values of the Budgets table in memory."""
     K_TEST_SIZE = "small"
 
     def test_reads_milliseconds_seconds_and_a_thousands_space_only_under_the_heading(self) -> None:
-        text = ("## Time\n\n| Limit | Value |\n| --- | --- |\n"
+        text = ("## Budgets\n\n| Budget | Value |\n| --- | --- |\n"
                 "| A `small` test | 100 ms |\n"
                 "| A repository's pre-merge run (`small` and `medium`), wall | 1 200 s |\n"
                 "| A row no key names | 5 s |\n\n## Other\n\n| The `small` tests of one module | 99 s |\n")

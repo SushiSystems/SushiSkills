@@ -19,7 +19,7 @@ time, so no other test sees it. A death test is `medium`, since it starts a chil
 test that replaces a process-wide hook such as the global allocator, scoped by a guard.
 
 The timeouts detect hangs. Each holds for one test case, never for a run; a C++ shard's timeout is its
-size's timeout times the number of cases in it. "Time" in `running.md` holds the limits a test is
+size's timeout times the number of cases in it. "Budgets" in `../SKILL.md` holds the speed a test is
 held to.
 
 **A medium test checks a boundary:** that a kernel matches its host reference, that an adapter writes
