@@ -34,6 +34,7 @@ K_BLOCK_BEGIN = "<!-- agent-block:begin -->"
 K_BLOCK_END = "<!-- agent-block:end -->"
 K_MARKED = re.compile(re.escape(K_BLOCK_BEGIN) + r".*?" + re.escape(K_BLOCK_END), re.DOTALL)
 K_UNMARKED = re.compile(r"^## Backlog and design\n.*?(?=^## |\Z)", re.DOTALL | re.MULTILINE)
+K_HEADING = re.compile(r"^## .+$", re.MULTILINE)
 K_AGENTS_LINE = "@AGENTS.md"
 K_ALIAS = re.compile(r'^alias\s*=\s*"([^"]+)"', re.MULTILINE)
 K_EXIT_DONE = 0
@@ -95,6 +96,23 @@ def without_unmarked_block(text: str) -> str:
     return K_UNMARKED.sub("", text).rstrip("\n") + "\n"
 
 
+def block_headings() -> list[str]:
+    """Returns the ``##`` headings of the sections the template block owns, in their order."""
+    return K_HEADING.findall(claude_block(None))
+
+
+def without_block_sections(text: str) -> str:
+    """Returns the text without each section whose heading the template block owns.
+
+    A section runs from its heading to the next ``##`` heading or the end of the text.
+    """
+    kept = text
+    for heading in block_headings():
+        section = re.compile(rf"^{re.escape(heading)}\n.*?(?=^## |\Z)", re.DOTALL | re.MULTILINE)
+        kept = section.sub("", kept)
+    return text if kept == text else kept.rstrip("\n") + "\n"
+
+
 def apply_to_agents(root: Path, alias: str | None) -> bool:
     """Writes the marked block into a repository's AGENTS.md; returns whether the file changed.
 
@@ -118,12 +136,12 @@ def apply_to_agents(root: Path, alias: str | None) -> bool:
 def apply_to_claude(root: Path) -> bool:
     """Adds the line ``@AGENTS.md`` to a repository's CLAUDE.md when it lacks it; returns whether it wrote.
 
-    The unmarked block of an older run moves to AGENTS.md, so it is dropped here; every other line
-    is kept.
+    Each section the AGENTS.md block owns is dropped here, since the block holds it; every other
+    line is kept.
     """
     path = root / "CLAUDE.md"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    kept = without_unmarked_block(text)
+    kept = without_block_sections(text)
     if K_AGENTS_LINE not in (line.strip() for line in kept.splitlines()):
         kept = (kept.rstrip("\n") + "\n\n" if kept.strip() else "") + K_AGENTS_LINE + "\n"
     if kept == text:

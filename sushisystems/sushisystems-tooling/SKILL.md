@@ -23,7 +23,8 @@ The doctrine's tooling skills name roles; this page says which tool serves each 
 `tools/settings.py` sets the constants in `references/settings.md`; SushiSkills' own copy is the
 reference. A repository's `AGENTS.md` carries the block in `CLAUDE_TEMPLATE.md`, between
 `<!-- agent-block:begin -->` and `<!-- agent-block:end -->`, and the settings run rewrites it each
-time; `CLAUDE.md` holds the line `@AGENTS.md`. A repository
+time; `CLAUDE.md` holds the line `@AGENTS.md` and the repository's own lines, never a section of
+the block. A repository
 that adopted the `Backlog:` commit line sets `K_TRAILER_SINCE` to the commit after which it
 applies, and its setup command runs `python -m sushicore.tools install-hooks .`.
 

@@ -117,6 +117,12 @@ class ApplySettingsTest(unittest.TestCase):
         apply_settings.apply_to_claude(self.root)
         self.assertEqual(self._claude(), "# Project\n\n@AGENTS.md\n")
 
+    def test_claude_loses_every_section_the_block_owns_and_keeps_its_own(self) -> None:
+        owned = "".join(f"{heading}\n\nold\n\n" for heading in apply_settings.block_headings())
+        (self.root / "CLAUDE.md").write_text(f"@AGENTS.md\n\n{owned}## Local\n\nkept\n", encoding="utf-8")
+        apply_settings.apply_to_claude(self.root)
+        self.assertEqual(self._claude(), "@AGENTS.md\n\n## Local\n\nkept\n")
+
     def test_claude_that_holds_the_agents_line_is_not_written(self) -> None:
         (self.root / "CLAUDE.md").write_text("@AGENTS.md\n\n# Local\n", encoding="utf-8")
         self.assertFalse(apply_settings.apply_to_claude(self.root))
@@ -141,6 +147,9 @@ class ClaudeBlockTest(unittest.TestCase):
     """Covers the block read from the template for a CLI alias or for none."""
 
     K_TEST_SIZE = "medium"
+
+    def test_the_block_owns_the_backlog_and_the_skills_sections(self) -> None:
+        self.assertEqual(apply_settings.block_headings(), ["## Backlog and design", "## Skills"])
 
     def test_the_alias_replaces_every_placeholder(self) -> None:
         for alias, command in K_COMMANDS:
