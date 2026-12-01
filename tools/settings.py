@@ -34,6 +34,7 @@ K_MODULE_MANIFEST = ""
 K_LICENSE_HOLDER = "Mustafa Garip & Sushi Systems"
 K_LICENSE_COMPANY = "Sushi Systems"
 K_LICENSE_SITE = "https://sushisystems.io"
+K_LICENSE_PROJECT = "SushiSkills"
 K_LICENSE_OPEN_LINES: tuple[str, ...] = ("Licensed under the Apache License 2.0. See LICENSE.",)
 K_LICENSE_CLOSED_LINES: tuple[str, ...] = ("All rights reserved. No licence is granted.",)
 K_LICENSE_OPEN_BOX_LINES: tuple[str, ...] = (
