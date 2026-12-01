@@ -6,7 +6,7 @@ what each constant does.
 | Constant | Value |
 | --- | --- |
 | `K_TOOLING_PACKAGE` | `"sushicore"` |
-| `K_TOOLING_MINIMUM_VERSION` | the sushicore release the repository's CLI pins |
+| `K_TOOLING_MINIMUM_VERSION` | the sushicore release the repository's CLI pins; one value, compared by `check_sushicore_pin` |
 | `K_TOOLING_SIBLING_SOURCE` | `"sushicore/source"` |
 | `K_LICENSE_HOLDER` | `"Mustafa Garip & Sushi Systems"` |
 | `K_LICENSE_COMPANY` | `"Sushi Systems"` |

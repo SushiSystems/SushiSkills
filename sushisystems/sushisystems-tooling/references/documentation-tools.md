@@ -51,7 +51,7 @@ The manual is never deleted; each commit that changes the code updates the pages
 
 ## What the truth checker checks
 
-`tools/documentation/check_docs_truth.py` checks what a tool can: every name and path a page
+`python -m sushicore.tools.documentation.check_docs_truth` checks what a tool can: every name and path a page
 writes in code exists in the source, and every example comes from a file.
 
 A name the source cannot hold, such as a third-party type or a target the build generates, goes in
@@ -61,7 +61,7 @@ neither a name written in code in any page nor a path cited in code in any page.
 
 ## Following and facts
 
-- `tools/documentation/check_docs_follow.py` checks the commits after `K_DOCS_FOLLOW_SINCE`
+- `python -m sushicore.tools.documentation.check_docs_follow` checks the commits after `K_DOCS_FOLLOW_SINCE`
   in `tools/settings.py`, and the `commit-msg` hook refuses the commit before it exists.
 - `python -m sushicore.tools.documentation.facts_cli apply` rewrites each quote from its fact;
   `cited-by ID`, `where ID` and `list` read the map. `check_docs_facts.py` checks the markers.

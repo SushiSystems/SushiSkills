@@ -27,7 +27,7 @@ step. A subagent does the same, since its dispatch sends it to the repository's 
 ## The direction of the dependency
 
 The Sushi skills depend on the doctrine. The doctrine names none of them, and
-`tools/layering/check_agnostic.py` fails when a doctrine file does. A fact about Sushi Systems is
+`python -m sushicore.tools.layering.check_agnostic` fails when a doctrine file does. A fact about Sushi Systems is
 written once, in the Sushi skill of its subject. A rule that any organisation could follow is
 written in the doctrine. `terms.txt` beside this file lists the names the doctrine must not carry;
 the checker reads it.

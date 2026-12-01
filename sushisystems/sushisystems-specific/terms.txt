@@ -1,4 +1,4 @@
-# Terms the doctrine in skills/ must not name, read by tools/layering/check_agnostic.py.
+# Terms the doctrine in skills/ must not name, read by sushicore.tools.layering.check_agnostic.
 # One per line, '<category>: <pattern>', matched case-sensitively; an 'allow' line removes a
 # match it covers whole.
 product: Sushi[A-Z][A-Za-z]*

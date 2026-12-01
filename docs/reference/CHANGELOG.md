@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-01 — sushisystems-tooling: Mapped each conformance row to one SushiCore command, moved the agent block to `AGENTS.md`, set Python 3.11 and named every checker by its module (RW-84, `references/checkers.md`).
 - 2026-12-01 — skills: Allowed `@see` in the file block, moved root CMake guards to `cmake/`, added `bindings/`, named `SUSHISYSTEMS_HOME` and took SushiStack out of the manifest rule (RW-82, `repository-layout/references/root.md`).
 - 2026-12-01 — testing: Named the 1 s, 10 s and 120 s per size as timeouts that end a hung case, apart from the 100 ms, 5 s and 30 s budgets, and made the budget reader SushiCore's (RW-81, `testing/SKILL.md`).
 - 2026-12-01 — backlog: Made the backlog one table of `B-<n>` entries with an optional `Origin`, in place of remaining work and known issues, and documented `backlog close --commit` (RW-80, `backlog-store.md`).

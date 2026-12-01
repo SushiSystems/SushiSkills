@@ -99,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--alias", help="the CLI alias; read from sushi-module.toml when omitted, and none for a repository without a CLI")
     arguments = parser.parse_args(argv)
     if not (arguments.root / "tools" / "settings.py").is_file():
-        print("ROOT has no tools/settings.py; copy the shared tools first", file=sys.stderr)
+        print("ROOT has no tools/settings.py; create it from the template first", file=sys.stderr)
         return K_EXIT_USAGE
     alias = arguments.alias or alias_of(arguments.root)
     print("settings added: " + (", ".join(apply_to_settings(arguments.root)) or "none"))

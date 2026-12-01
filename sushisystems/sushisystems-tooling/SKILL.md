@@ -7,7 +7,8 @@ description: Use in a Sushi Systems repository together with the backlog, design
 
 The doctrine's tooling skills name roles; this page says which tool serves each role at Sushi Systems.
 
-- Shared tooling library: `sushicore`.
+- Shared tooling library: `sushicore`, on Python 3.11 or later with the standard library only
+  (`tomllib`, never `tomli`).
 - Backlog and design tools: `sushicore`'s commands, `<cli> backlog ...` and `<cli> design ...`
   in a repository with a module CLI, `python -m sushicore.backlog ...` (design the same way) in
   one without (a web application run by `npm`). References:
@@ -20,7 +21,8 @@ The doctrine's tooling skills name roles; this page says which tool serves each 
 - Documentation host: `docs.sushisystems.io`, named by `docs/publish.toml`.
 
 `tools/settings.py` sets the constants in `references/settings.md`; SushiSkills' own copy is the
-reference. A repository's `CLAUDE.md` carries the block in `CLAUDE_TEMPLATE.md`. A repository
+reference. A repository's `AGENTS.md` carries the block in `CLAUDE_TEMPLATE.md`, between its markers, and
+the settings run rewrites it each time; `CLAUDE.md` holds the line `@AGENTS.md`. A repository
 that adopted the `Backlog:` commit line sets `K_TRAILER_SINCE` to the commit after which it
 applies, and its setup command runs `python -m sushicore.tools install-hooks .`.
 
@@ -35,6 +37,6 @@ Systems these pages say how. Read the one your task touches.
 | `references/backlog-store.md` | The store under `docs/backlog/`, its columns, states and areas |
 | `references/design-commands.md` | The design commands |
 | `references/documentation-tools.md` | Generated views, fact markers, archive and documentation checkers |
-| `references/checkers.md` | Which checker enforces which doctrine rule |
+| `references/checkers.md` | The SushiCore command for each conformance row |
 | `references/checker-contract.md` | The checker contract, hooks and known findings |
 | `references/fact-check.md` | The backlog fact check |

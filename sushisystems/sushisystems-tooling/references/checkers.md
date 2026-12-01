@@ -1,33 +1,36 @@
-# Project tools: the checkers and the shared copy
+# Project tools: each conformance row at Sushi Systems
 
-Read this when you need to know what one checker enforces, when you write or change a checker,
-or when you copy the shared tools into a repository or set up its known findings. The rules are in the `project-tools` skill.
+Read this when you need to know which SushiCore command fills a role of the standard, when you
+write or change a checker, or when you set up a repository's known findings. The roles are in
+`references/conformance.md` of `project-tools`; one command fills each row. `<cli>` is the
+repository's module CLI, or `python -m sushicore.backlog` and `python -m sushicore.design` in one
+without.
 
-## What each checker enforces
-
-| Checker | Enforces |
-| --- | --- |
-| `tools/documentation/check_source_comments.py` | Every rule in `source-comments` |
-| `tools/documentation/check_docs_layout.py` | The tree, required documents, names, work folder contents, status lines, broken links and anchors, reachability from the index, closed work past its grace and the forbidden kinds of file from `documentation` |
-| `tools/documentation/check_changelog.py` | One line, 240 characters, one sentence, no nesting |
-| `tools/documentation/check_backlog.py` | `backlog-store.md` of `sushisystems-tooling`, through the backlog tool's `backlog check`: the store's shape, values, IDs, paths, references, pins, the index, and a backlog entry for every open design topic |
-| `tools/documentation/check_design_format.py` | `DESIGN_FORMAT.md` in `documentation`, through the design tool's `design check`: the five sections in order, the status length, the phase table and its states, no commit hash, no dated record of work |
-| `tools/documentation/check_design_topics.py` | `DESIGN_FORMAT.md` and `AGENT_WORK.md` in `documentation`: through the design tool's `design check`, the `Modules` line on every topic, the modules exist, each module owned by one topic, no loose document, and the topics and phases a work folder names exist; then the generated views and the opt-in rules for a glossary entry per topic and the folder maximum |
-| `tools/documentation/check_module_install.py` | `module-install`: the elements of a module, both install headings, no machine path, no workspace tool in code |
-| `tools/documentation/check_docs_truth.py` | The manual against the source, from `documentation`: every name and path a page writes in code exists, every example cites the file it is taken from, no history words, the page maximums, no paragraph in two pages, no em dash in prose, a reason on every allow-list entry |
-| `tools/layering/check_layering.py` | Module dependencies follow the declared tier order; no module includes or links against another module's private `source/` |
-| `tools/testing/check_test_mirror.py` | `tests/` mirrors the public headers, from `repository-layout` |
-| `tools/testing/check_test_sizes.py` | Every test writes its size in its source, from `testing` |
-| `tools/testing/check_test_value.py` | Every test case written after `K_TEST_VALUE_SINCE` is none of the forbidden kinds, from `testing` |
-| `tools/testing/check_test_odr.py` | C++ test sources define no type twice at namespace scope, use no suite name with and without a fixture, and name no test with a character outside `[A-Za-z0-9_]`, from `testing` |
-| `tools/testing/check_probes.py` | Probes and scenario benchmarks are in `applications/probes/` and `applications/benchmarks/`, use no test framework, stay out of the test runner, carry a name of their own and are listed, from `testing` and `performance` |
-| `tools/logs/check_logging.py` | Log calls carry their module's category, library code writes no console output and hides no failure, from `logging` |
-| `tools/commits/check_backlog_trailer.py` | The `Backlog:` line of `commits`: each commit after `K_TRAILER_SINCE` names an entry open in its parent or in itself, or says `none (<reason>)` |
-| `tools/hooks/commit_msg.py` | At commit time, beside that line: an open work entry whose `Source` the commit changes is closed or named, and the commit opens at most three entries on the files it changes, from `backlog` |
-| `tools/documentation/check_docs_facts.py` | "Facts with one location" in `documentation`: the markers pair, each id has one location, every quote and follow names a fact, and every quote holds its fact's text exactly |
-| `tools/documentation/check_docs_follow.py` | "Pages follow what they describe" in `documentation`: each commit after `K_DOCS_FOLLOW_SINCE` updates the pages that describe what it changes, or says why not with a `Docs:` line |
-| `tools/layering/check_agnostic.py` | The folders `K_AGNOSTIC_PATHS` names hold no product, company tool, identity, machine path or technology name that the terms file lists; it checks nothing in a repository that names no folder |
-| `tools/ci/check_workflows.py` | The workflow files GitHub would refuse before a job starts, from `continuous-integration` |
+| Row | Role | At Sushi Systems |
+| --- | --- | --- |
+| C1 | Check command | `python -m sushicore.tools check .` |
+| C2 | Hooks | `python -m sushicore.tools install-hooks .`; the pre-commit hook checks the staged copy, the commit-msg hook runs `tools.hooks.commit_msg` |
+| C3 | Backlog read | `<cli> backlog list`, `show`, `next`, `here` |
+| C4 | Backlog write | `<cli> backlog add`, `set`, `close` |
+| C5 | Backlog check | `python -m sushicore.tools.documentation.check_backlog`, which runs `backlog check` |
+| C6 | Commit trailer | `python -m sushicore.tools.commits.check_backlog_trailer` and the commit-msg hook |
+| C7 | Design read | `<cli> design list`, `show`, `owner` |
+| C8 | Design check | `python -m sushicore.tools.documentation.check_design_format` and `check_design_topics` |
+| C9 | Docs layout | `python -m sushicore.tools.documentation.check_docs_layout` |
+| C10 | Docs truth | `python -m sushicore.tools.documentation.check_docs_truth` and `check_docs_facts` |
+| C11 | Docs follow | `python -m sushicore.tools.documentation.check_docs_follow` |
+| C12 | Changelog | `python -m sushicore.tools.documentation.check_changelog` |
+| C13 | Source comments | `python -m sushicore.tools.documentation.check_source_comments` |
+| C14 | Layering | `python -m sushicore.tools.layering.check_layering`, and `check_agnostic` where `K_AGNOSTIC_PATHS` names folders |
+| C15 | Test command | `<cli> test`, built on `sushicore.testing` |
+| C16 | Test budget | the budget reader of `sushicore.testing`, called by the test command |
+| C17 | Test shape | `python -m sushicore.tools.testing.check_test_mirror`, `check_test_sizes`, `check_test_value`, `check_test_odr`, `check_probes` |
+| C18 | Tolerance helper | `sushicore/tools/testing/support/tolerance.hpp` in the package |
+| C19 | Logging | `python -m sushicore.tools.logs.check_logging` |
+| C20 | CI workflows | `python -m sushicore.tools.ci.check_workflows` |
+| C21 | Tooling pin | `python -m sushicore.tools.checking.check_sushicore_pin`: `K_TOOLING_MINIMUM_VERSION` equals the CLI's `sushicore` pin |
+| C22 | Module install | `python -m sushicore.tools.documentation.check_module_install` |
+| C23 | Known findings | `python -m sushicore.tools.checking.known_findings` over `tools/known_findings.toml` |
 
 ## A rule written out
 

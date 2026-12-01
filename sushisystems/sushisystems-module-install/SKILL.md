@@ -35,5 +35,5 @@ source it resolves from.
 
 A grep of a module's code, CMake, CLI, tests and CI for `hub`, `.sushistack` and `workspace.toml`
 finds only a comment or a page that names the workspace-tool route.
-`tools/documentation/check_module_install.py` checks the elements, both headings, machine paths
+`python -m sushicore.tools.documentation.check_module_install` checks the elements, both headings, machine paths
 and SushiHub in code.
