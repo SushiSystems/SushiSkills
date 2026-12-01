@@ -1,6 +1,6 @@
 # Doctrine split
 
-**Status:** Open — the standard is written; SushiCore, the template and the repositories follow it next (P12 to P15)
+**Status:** Open — SushiCore v0.21.0 carries one B-<n> backlog; its per-size timeouts, the template and the repositories follow (P13 to P15)
 **About:** The doctrine in skills/ names no product, company, person or machine; everything specific to Sushi Systems lives under sushisystems/.
 **Modules:** `skills`, `claude`
 
@@ -84,7 +84,7 @@ its primitive one; see [Standard and implementations](STANDARD_AND_IMPLEMENTATIO
 | P9 | Documentation cannot go stale: a change to a documented fact updates every page that links or cites it, enforced by a rule in the hook and in CI | built |
 | P10 | A fact quoted in more than one page has one location with a stable id, a verbatim quote is generated from it, and a command lists who cites it | built |
 | P11 | The standard names roles only and lists them in one conformance list; global CLAUDE.md and DISPATCH.md name no tool | built |
-| P12 | One backlog of B-<n> entries replaces the known-issue and remaining-work split | planned |
+| P12 | One backlog of B-<n> entries replaces the known-issue and remaining-work split | built |
 | P13 | SushiCore carries every conformance row, hardened, and tests itself against the list | planned |
 | P14 | The template carries every conformance row for a non-Sushi repository, and project-rehab runs it | planned |
 | P15 | Every in-scope Sushi repository passes check on the SushiCore release that carries P13 | planned |
