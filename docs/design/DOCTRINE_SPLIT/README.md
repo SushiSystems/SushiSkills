@@ -1,6 +1,6 @@
 # Doctrine split
 
-**Status:** Shipped — 2026-10-30
+**Status:** Open — phases P11 to be built
 **About:** The doctrine in skills/ names no product, company, person or machine; everything specific to Sushi Systems lives under sushisystems/.
 **Modules:** `skills`, `claude`
 
@@ -64,6 +64,11 @@ that enforces a company rule moves to `sushisystems/` with the rule.
 A change to a shared tool is made in SushiCore and reaches the other repositories through `python -m sushicore.shared_tools sync` at a release tag; a skill reaches them through the install.
 It must not erase a checker a repository changed for itself (backlog entry RW-29), so P8 follows it.
 
+### Standard and implementations
+
+From P11 on, the skills are the standard, SushiCore its hardened implementation and the template
+its primitive one; see [Standard and implementations](STANDARD_AND_IMPLEMENTATIONS.md).
+
 ## Phases
 
 | Id | Phase | State |
@@ -78,6 +83,11 @@ It must not erase a checker a repository changed for itself (backlog entry RW-29
 | P8 | The shared tools and skills reach the other repositories without erasing their local rules | built |
 | P9 | Documentation cannot go stale: a change to a documented fact updates every page that links or cites it, enforced by a rule in the hook and in CI | built |
 | P10 | A fact quoted in more than one page has one location with a stable id, a verbatim quote is generated from it, and a command lists who cites it | built |
+| P11 | The standard names roles only and lists them in one conformance list; global CLAUDE.md and DISPATCH.md name no tool | planned |
+| P12 | One backlog of B-<n> entries replaces the known-issue and remaining-work split | planned |
+| P13 | SushiCore carries every conformance row, hardened, and tests itself against the list | planned |
+| P14 | The template carries every conformance row for a non-Sushi repository, and project-rehab runs it | planned |
+| P15 | Every in-scope Sushi repository passes check on the SushiCore release that carries P13 | planned |
 
 ## Open questions
 
