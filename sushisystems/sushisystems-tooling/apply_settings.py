@@ -24,6 +24,7 @@ K_SHARED_NAMES = (
 K_LOGGER_NAMES = ("K_LOGGER_MACRO_PREFIX", "K_LOGGER_NAMESPACE", "K_LOGGER_C_PREFIX")
 K_LOGGER_MODULE = "sushilog"
 K_MANIFEST = "sushi-module.toml"
+K_PROJECT_NAME = "K_LICENSE_PROJECT"
 K_MODULE_SETTINGS = (
     ("K_MODULE_DEPENDENCY_FILE", "cli/sushistack.deps.toml"),
     ("K_MODULE_HEADINGS", ("## Standalone", "## With SushiHub")),
@@ -55,13 +56,29 @@ def missing_settings(text: str, module: str | None) -> list[tuple[str, object]]:
     """Returns the Sushi constants a settings file does not define yet, with their values.
 
     *module* is the name the repository's module manifest gives, or None without a manifest.
-    ``K_MODULE_MANIFEST`` is wanted only with a manifest, and the ``K_LOGGER_*`` constants in every
-    repository but SushiLog, which defines the names they point to.
+    ``K_MODULE_MANIFEST`` and ``K_LICENSE_PROJECT``, set to *module*, are wanted only with a
+    manifest, and the ``K_LOGGER_*`` constants in every repository but SushiLog, which defines the
+    names they point to.
     """
     logger = () if module == K_LOGGER_MODULE else K_LOGGER_NAMES
-    manifest = [("K_MODULE_MANIFEST", K_MANIFEST)] if module is not None else []
+    manifest = [("K_MODULE_MANIFEST", K_MANIFEST), (K_PROJECT_NAME, module)] if module is not None else []
     wanted = [*_upstream_values((*K_SHARED_NAMES, *logger)).items(), *manifest, *K_MODULE_SETTINGS]
-    return [(name, value) for name, value in wanted if not re.search(rf"^{name}\b", text, re.MULTILINE)]
+    return [(name, value) for name, value in wanted if not defines(text, name)]
+
+
+def defines(text: str, name: str) -> bool:
+    """Returns whether a settings text assigns the constant *name* at the start of a line."""
+    return re.search(rf"^{name}\b", text, re.MULTILINE) is not None
+
+
+def unwritten_settings(root: Path) -> list[str]:
+    """Returns the Sushi constants a repository's settings file lacks and the run cannot write.
+
+    ``K_LICENSE_PROJECT`` is one when no module manifest names the project.
+    """
+    text = (root / "tools" / "settings.py").read_text(encoding="utf-8")
+    unknown = module_name_of(root) is None and not defines(text, K_PROJECT_NAME)
+    return [K_PROJECT_NAME] if unknown else []
 
 
 def apply_to_settings(root: Path) -> list[str]:
@@ -183,6 +200,8 @@ def main(argv: list[str] | None = None) -> int:
         return K_EXIT_USAGE
     alias = arguments.alias or alias_of(arguments.root)
     print("settings added: " + (", ".join(apply_to_settings(arguments.root)) or "none"))
+    for name in unwritten_settings(arguments.root):
+        print(f"{name} not written: no {K_MANIFEST} names the project; set it by hand")
     print("AGENTS.md block: " + ("written" if apply_to_agents(arguments.root, alias) else "current"))
     print("CLAUDE.md line: " + ("added" if apply_to_claude(arguments.root) else "already there"))
     return K_EXIT_DONE

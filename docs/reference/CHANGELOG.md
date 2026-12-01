@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-02 — sushisystems-tooling: Made the settings run write a missing `K_LICENSE_PROJECT` from the manifest's `name`, and report it unwritten in a repository without a manifest (B-91, `apply_settings.py`).
 - 2026-12-02 — sushisystems-tooling: Made the settings run leave the three `K_LOGGER_*` constants out of SushiLog, known by `name = "sushilog"` in its manifest (B-90, `apply_settings.py`).
 - 2026-12-02 — sushisystems-tooling: Made the settings run drop from CLAUDE.md every section the AGENTS.md block owns, `## Skills` as well as `## Backlog and design` (B-89, `apply_settings.py`).
 - 2026-12-01 — template: Gave the template a backlog command, a budget reader, a tolerance helper and a checker for each conformance row it carries (B-85, `template/base/tools/`).

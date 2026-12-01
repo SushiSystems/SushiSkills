@@ -70,6 +70,26 @@ class ApplySettingsTest(unittest.TestCase):
         apply_settings.apply_to_settings(self.root)
         self.assertIn("K_MODULE_MANIFEST = 'sushi-module.toml'", self._settings())
 
+    def test_the_licence_project_is_the_manifest_name(self) -> None:
+        apply_settings.apply_to_settings(self.root)
+        self.assertIn("K_LICENSE_PROJECT = 'x'", self._settings())
+
+    def test_a_repository_without_a_manifest_gets_no_licence_project(self) -> None:
+        (self.root / "sushi-module.toml").unlink()
+        self.assertNotIn("K_LICENSE_PROJECT", apply_settings.apply_to_settings(self.root))
+
+    def test_a_licence_project_without_a_manifest_is_reported_unwritten(self) -> None:
+        (self.root / "sushi-module.toml").unlink()
+        self.assertEqual(apply_settings.unwritten_settings(self.root), ["K_LICENSE_PROJECT"])
+
+    def test_a_licence_project_from_the_manifest_is_not_reported(self) -> None:
+        self.assertEqual(apply_settings.unwritten_settings(self.root), [])
+
+    def test_a_defined_licence_project_is_not_reported(self) -> None:
+        (self.root / "sushi-module.toml").unlink()
+        (self.root / "tools" / "settings.py").write_text(K_SETTINGS + 'K_LICENSE_PROJECT = "X"\n', encoding="utf-8")
+        self.assertEqual(apply_settings.unwritten_settings(self.root), [])
+
     def test_the_existing_lines_stay_first(self) -> None:
         apply_settings.apply_to_settings(self.root)
         self.assertTrue(self._settings().startswith(K_SETTINGS))
@@ -154,6 +174,13 @@ class ApplySettingsTest(unittest.TestCase):
     def test_the_command_applies_to_a_root_with_settings(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(apply_settings.main([str(self.root)]), 0)
+
+    def test_the_command_reports_a_licence_project_it_cannot_write(self) -> None:
+        (self.root / "sushi-module.toml").unlink()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            apply_settings.main([str(self.root)])
+        self.assertIn("K_LICENSE_PROJECT not written", output.getvalue())
 
 
 class ClaudeBlockTest(unittest.TestCase):
