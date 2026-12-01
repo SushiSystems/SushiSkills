@@ -35,7 +35,6 @@ K_BLOCK = re.compile(r"```\n(## Backlog and design.*?)```", re.DOTALL)
 K_BLOCK_BEGIN = "<!-- agent-block:begin -->"
 K_BLOCK_END = "<!-- agent-block:end -->"
 K_MARKED = re.compile(re.escape(K_BLOCK_BEGIN) + r".*?" + re.escape(K_BLOCK_END), re.DOTALL)
-K_UNMARKED = re.compile(r"^## Backlog and design\n.*?(?=^## |\Z)", re.DOTALL | re.MULTILINE)
 K_HEADING = re.compile(r"^## .+$", re.MULTILINE)
 K_AGENTS_LINE = "@AGENTS.md"
 K_ALIAS = re.compile(r'^alias\s*=\s*"([^"]+)"', re.MULTILINE)
@@ -110,13 +109,6 @@ def marked_block(alias: str | None) -> str:
     return f"{K_BLOCK_BEGIN}\n{claude_block(alias).rstrip()}\n{K_BLOCK_END}"
 
 
-def without_unmarked_block(text: str) -> str:
-    """Returns the text without a ``## Backlog and design`` section written before the markers existed."""
-    if not K_UNMARKED.search(text):
-        return text
-    return K_UNMARKED.sub("", text).rstrip("\n") + "\n"
-
-
 def block_headings() -> list[str]:
     """Returns the ``##`` headings of the sections the template block owns, in their order."""
     return K_HEADING.findall(claude_block(None))
@@ -137,8 +129,8 @@ def without_block_sections(text: str) -> str:
 def apply_to_agents(root: Path, alias: str | None) -> bool:
     """Writes the marked block into a repository's AGENTS.md; returns whether the file changed.
 
-    A block already between the markers is replaced; a file without one loses the unmarked block of
-    an older run and gets the block appended.
+    A block already between the markers is replaced; a file without one loses each unmarked section
+    the block owns, left by an older run, and gets the block appended.
     """
     path = root / "AGENTS.md"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
@@ -146,7 +138,7 @@ def apply_to_agents(root: Path, alias: str | None) -> bool:
     if K_MARKED.search(text):
         written = K_MARKED.sub(lambda _: block, text, count=1)
     else:
-        kept = without_unmarked_block(text)
+        kept = without_block_sections(text)
         written = (kept.rstrip("\n") + "\n\n" if kept.strip() else "") + block + "\n"
     if written == text:
         return False

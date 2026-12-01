@@ -6,4 +6,3 @@
 | B-51 | P2 | open | Make apply_settings.py write K_TEST_TIMES into a repository's settings | a repository set up with apply_settings.py passes test_test_times_settings without a hand edit |  | `sushisystems/sushisystems-tooling/apply_settings.py` |  | 2026-11-05 |
 | B-87 | P2 | open | Make C++ a template language that copies tolerance.hpp | init_repository copies tolerance.hpp for a C++ project and check_core_closed passes |  | `template/support/cpp/tolerance.hpp` |  | 2026-12-01 |
 | B-88 | P2 | open | Give the Python and Rust template steps per-size test timeouts | a small test over 1 s fails in a Python and a Rust template repository |  | `template/languages` |  | 2026-12-01 |
-| B-93 | P2 | open | apply_settings.py leaves an unmarked ## Skills in AGENTS.md beside the block | apply_to_agents drops every section the block owns from an AGENTS.md without markers |  | `sushisystems/sushisystems-tooling/apply_settings.py` |  | 2026-12-02 |

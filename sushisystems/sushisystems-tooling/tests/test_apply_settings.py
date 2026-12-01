@@ -140,6 +140,12 @@ class ApplySettingsTest(unittest.TestCase):
         apply_settings.apply_to_agents(self.root, "sx")
         self.assertEqual(self._agents(), f"# Agents\n\n## Kept\n\n{apply_settings.marked_block('sx')}\n")
 
+    def test_an_unmarked_agents_loses_every_section_the_block_owns(self) -> None:
+        owned = "".join(f"{heading}\n\nold\n\n" for heading in apply_settings.block_headings())
+        (self.root / "AGENTS.md").write_text(f"# Agents\n\n{owned}## Kept\n", encoding="utf-8")
+        apply_settings.apply_to_agents(self.root, "sx")
+        self.assertEqual(self._agents(), f"# Agents\n\n## Kept\n\n{apply_settings.marked_block('sx')}\n")
+
     def test_claude_loses_the_unmarked_block_and_gets_the_agents_line(self) -> None:
         (self.root / "CLAUDE.md").write_text("# Project\n\n## Backlog and design\n\nold\n", encoding="utf-8")
         apply_settings.apply_to_claude(self.root)

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-02 — sushisystems-tooling: Made the settings run drop from an AGENTS.md without markers every section the block owns, `## Skills` as well as `## Backlog and design` (B-93, `apply_settings.py`).
 - 2026-12-02 — sushisystems-tooling: Stopped the settings run writing the lower-case manifest name as `K_LICENSE_PROJECT`; it reports the constant when missing, with or without a manifest (B-92, `apply_settings.py`).
 - 2026-12-02 — sushisystems-tooling: Made the settings run report a missing `K_LICENSE_PROJECT`, which the SushiCore 0.21.1 hook otherwise takes from its temporary folder (B-91, `apply_settings.py`).
 - 2026-12-02 — sushisystems-tooling: Made the settings run leave the three `K_LOGGER_*` constants out of SushiLog, known by `name = "sushilog"` in its manifest (B-90, `apply_settings.py`).
