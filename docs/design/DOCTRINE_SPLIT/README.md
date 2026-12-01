@@ -1,6 +1,6 @@
 # Doctrine split
 
-**Status:** Open — phases P11 to be built
+**Status:** Open — the standard is written; SushiCore, the template and the repositories follow it next (P12 to P15)
 **About:** The doctrine in skills/ names no product, company, person or machine; everything specific to Sushi Systems lives under sushisystems/.
 **Modules:** `skills`, `claude`
 
