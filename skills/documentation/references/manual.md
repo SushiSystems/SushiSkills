@@ -21,7 +21,7 @@ design document states intent, so its names are not looked up.
 
 A page does not say `previously`, `no longer`, `used to`, `was renamed`, `formerly`, `as of v`,
 `new in v`, `up to v` or `deprecated since`. What changed is in the changelog; a defect that still
-affects a reader is a known issue in the backlog.
+affects a reader is an entry in the backlog.
 
 ## Above the maximum length
 

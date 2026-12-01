@@ -10,7 +10,7 @@ an explanation seems to fit.
 
 ## Order
 
-1. **Check the known issues.** When a failure looks impossible given the code, read the backlog's known issues first; some failures belong to a toolchain, driver or vendor library.
+1. **Check the backlog.** When a failure looks impossible given the code, read the backlog's entries on that path first; some failures belong to a toolchain, driver or vendor library.
 2. **Reproduce** with the smallest input and steps.
 3. **Instrument** with one temporary readout of the values the next decision depends on, behind
    one flag or in one block. Hand the command to the owner when the program needs their machine
@@ -26,10 +26,9 @@ Writes to standard error with the prefix `[DIAG <topic>]`; prints values with un
 step numbers, one line per sample; is the only uncommitted change while it exists, or is in a
 commit that the fix removes.
 
-## Known issues
+## Defects that stay
 
 A failure that is not this repository's fault, or that it accepts and has a workaround for, is
-a known issue, one backlog entry per cause (`backlog`). A defect to fix with no workaround yet
-is a work entry.
+one backlog entry per cause (`backlog`), with its origin and workaround.
 
 Excuses (a theory with no data, repeated questions, stacked workarounds): `references/excuses.md`.

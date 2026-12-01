@@ -5,7 +5,8 @@ description: Use when asking what is left, what is next or what is open, when a 
 
 # Backlog
 
-The backlog is the only list of remaining work and known issues. The repository's `AGENTS.md`
+The backlog is the only list of what is to be done: work, and defects a reader can meet. It is
+one list; each entry has an ID `B-<n>`, never reused. The repository's `AGENTS.md`
 says where it is and how it is read and written: by commands or as a table. Follow that, never
 the git log or memory. Where commands write it, no row is edited by hand and no file of it is read
 for state, since it can be stale.
@@ -15,8 +16,8 @@ for state, since it can be stale.
 1. **Start.** The owner's task first; with none, take the next entry by priority and age. With a
    task, check whether an entry covers it; the commit names it.
 2. **Before changing a file**, read the open entries on it; they are yours to close.
-3. **A defect turns up.** Add an entry when found: a known issue (a condition a reader meets,
-   with its origin) or work (to build, fix or check). A change opens at most three on its own
+3. **A defect turns up.** Add an entry when found: work to build, fix or check, or a
+   condition a reader meets, with its origin and workaround. A change opens at most three on its own
    files; the rest is finished or kept in its work folder's entry. A decision entry is the
    owner's.
 4. **Finish.** Close the entry in the same commit, with its changelog line. An entry on a changed

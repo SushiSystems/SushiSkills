@@ -10,7 +10,7 @@ docs/
     getting_started/  architecture/  guides/
     reference/
         CHANGELOG.md  GLOSSARY.md
-    BACKLOG.md or backlog/        remaining work and known issues, in the form the repository uses
+    BACKLOG.md or backlog/        what is to be done, in the form the repository uses
     design/
         README.md                 topic -> design document map
         <TOPIC>/README.md         current intent of one topic, with a status line; pages beside it

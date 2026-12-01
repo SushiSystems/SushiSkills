@@ -24,7 +24,8 @@ A markdown file under `docs/backlog/` is a copy of the tool's output that can be
 command answers from the store.
 
 `backlog next` gives the owner's pins, then the ready entries by priority and age. The command
-`backlog close` takes no commit hash; the changelog line it prints names the ID. The work folder
+`backlog close` closes the entry in the commit being made; `--commit <hash>` names a commit that
+already did the work. The changelog line it prints names the ID. The work folder
 of a plan's job is described in `AGENT_WORK.md` in `documentation`.
 
 ## The Backlog line
@@ -32,9 +33,9 @@ of a plan's job is described in `AGENT_WORK.md` in `documentation`.
 The line, last in the message, takes one of these forms:
 
 ```
-Backlog: RW-123
-Backlog: RW-123, KI-4
-Backlog: SushiSkills RW-38
+Backlog: B-123
+Backlog: B-123, B-130
+Backlog: SushiSkills B-38
 Backlog: none (typo in a comment)
 ```
 
@@ -52,7 +53,7 @@ no `Tests:` line.
 | A fault of a dependency, a toolchain or a sibling that is not the repository's to close | `backlog add issue`, with its origin |
 | Something only the owner can rule on | `backlog add work --decision` |
 
-The columns and the rule for a known issue are in `backlog-store.md`.
+The columns and the rule for a defect a reader meets are in `backlog-store.md`.
 
 ## Choosing a priority
 

@@ -13,7 +13,7 @@ when a golden test fails. The rules are in `../SKILL.md`.
 3. No test depends on wall-clock time, test order, the network or a file outside the repository.
 4. A test that fails once and passes on the same commit is failing. The test command reruns a failed
    case once, alone, and reports a pass on rerun as flaky; gating never retries. A flaky test is
-   fixed the day it is seen or quarantined: it gains the `quarantined` label and a known issue whose
+   fixed the day it is seen or quarantined: it gains the `quarantined` label and a backlog entry whose
    detail file names the test, its owner and the date it is fixed by, as the backlog's format
    says. A quarantined test still runs in every stage, its result reported and
    never gating; on its fix-by date it is fixed, or deleted with the owner's ruling.

@@ -2,9 +2,10 @@
 
 Read from the `documentation` skill before reading, writing or closing an entry of the backlog.
 
-The backlog holds what is to be done: the remaining work, and the known issues, conditions a
-reader can meet and act on, such as a defect that has a workaround, a limitation chosen on
-purpose, or a fault of the toolchain, a dependency or a sibling. Neither holds finished work: the
+The backlog holds what is to be done, as one table of entries per area. An entry is work to
+build, fix or check, or a condition a reader can meet and act on: a defect that has a
+workaround, a limitation chosen on purpose, or a fault of the toolchain, a dependency or a
+sibling. It never holds finished work: the
 commit that closes an entry deletes it and writes its changelog line, and what works is in the
 root README's `## Status`.
 
@@ -14,8 +15,9 @@ root README's `## Status`.
 docs/backlog/
     README.md          generated: each area counted by state and priority, and the pins
     backlog.toml       the areas and the owner's pins
-    ids.toml           the next number of each kind and every number ever closed
-    <AREA>.md          one area, holding a table of remaining work and a table of known issues
+    ids.toml           the next number and every number ever closed
+    ID_MAP.md          once, after the move to one table: each old RW-<n> and KI-<n> and its B-<n>
+    <AREA>.md          one area, holding its table of entries
     detail/<ID>.md     the explanation of an entry that does not fit its row
 ```
 
@@ -26,15 +28,18 @@ prose the author writes, and `backlog close` deletes it with its entry.
 The columns, their values, the maximums and the commands are in the
 backlog tool's own reference. In short:
 
-| Kind | Columns |
+| Entry | Columns |
 | --- | --- |
-| Remaining work, `RW-<n>` | `ID`, `Pri`, `State`, `Title`, `Done when`, `Blocked by`, `Source`, `Opened` |
-| Known issue, `KI-<n>` | `ID`, `Origin`, `Symptom`, `Workaround`, `Fix`, `Source`, `Opened` |
+| `B-<n>` | `ID`, `Pri`, `State`, `Title`, `Done when`, `Blocked by`, `Source`, `Origin`, `Opened` |
+
+`Origin` is `own` when empty, or `toolchain`, `dependency` or `<repository> B-<n>`. An ID is never
+reused. An ID from before the move to one table, `RW-<n>` or `KI-<n>`, is found in `ID_MAP.md`;
+git history and old changelog lines keep it as written.
 
 ## Which repository owns an entry
 
 An entry is stored in the repository whose commit closes it. A repository that waits on it cites it
-by ID and does not copy its text, written `<repository> RW-<n>`, the repository being its folder
+by ID and does not copy its text, written `<repository> B-<n>`, the repository being its folder
 name. A programme that spans repositories is stored in the backlog of the repository that
 coordinates the others, and its entry lists the entries it waits on in `Blocked by`.
 
@@ -71,14 +76,12 @@ The order is computed, never kept by hand. `backlog next` gives an agent its wor
 pins first, then the ready entries by priority and age. The owner pins at most ten entries with
 `backlog pin`; `backlog decisions` lists what waits on the owner.
 
-## Remaining work or a known issue
+## A defect a reader meets
 
-A known issue of origin `own` carries a workaround, or a `Fix` of the form `none, <reason>` for a
-limitation chosen on purpose. A defect with a scheduled fix and no workaround is work: it is in
-the remaining work table only, with its symptom and cause in its detail file. Once a workaround exists it
-may become an issue with `Fix: RW-<n>`, and `backlog promote` opens the work of an issue. An
-origin that is not `own` is never the repository's to close, so it is not remaining work whatever
-its workaround.
+A defect a reader can meet is an entry like any other. Its detail file holds the symptom and the
+workaround, and a limitation chosen on purpose says so in its `Done when`. An entry whose `Origin`
+is not `own` is closed by taking the fix from where it came from; its `Done when` names that, and
+it is `blocked` until the fix exists.
 
 A design topic's phases are read with the `design` commands and are not copied into the backlog.
 A phase becomes a work entry when its work starts, one entry for the phase, whose `Source` cites
@@ -86,8 +89,8 @@ the topic.
 
 ## A quarantined test
 
-A quarantined test is a test taken out of the gating stages. It has a known issue whose detail file names the test, its
-owner and the date it is fixed by. The issue's `Fix` names the work that brings it back.
+A quarantined test is a test taken out of the gating stages. It has an entry whose detail file names the test, its
+owner and the date it is fixed by, and whose `Done when` is the test back in the gating stages.
 
 ## An agent and the backlog
 
@@ -109,6 +112,6 @@ open with a later commit to its `Source`. `backlog stale` lists the work opened 
 ago with those commits counted. The owner rules on that list as a whole: keep, reprioritise or
 drop. An agent may propose the rulings; it never drops an entry on its own.
 
-`tools/documentation/check_backlog.py` runs `backlog check`, so a repository's checkers enforce
+The repository's check command runs `backlog check`, so a repository's checkers enforce
 every rule above that a tool can see. Whether an entry is still true is the fact check in
 `project-tools`.
