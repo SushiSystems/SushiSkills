@@ -83,7 +83,7 @@ its primitive one; see [Standard and implementations](STANDARD_AND_IMPLEMENTATIO
 | P8 | The shared tools and skills reach the other repositories without erasing their local rules | built |
 | P9 | Documentation cannot go stale: a change to a documented fact updates every page that links or cites it, enforced by a rule in the hook and in CI | built |
 | P10 | A fact quoted in more than one page has one location with a stable id, a verbatim quote is generated from it, and a command lists who cites it | built |
-| P11 | The standard names roles only and lists them in one conformance list; global CLAUDE.md and DISPATCH.md name no tool | planned |
+| P11 | The standard names roles only and lists them in one conformance list; global CLAUDE.md and DISPATCH.md name no tool | built |
 | P12 | One backlog of B-<n> entries replaces the known-issue and remaining-work split | planned |
 | P13 | SushiCore carries every conformance row, hardened, and tests itself against the list | planned |
 | P14 | The template carries every conformance row for a non-Sushi repository, and project-rehab runs it | planned |
