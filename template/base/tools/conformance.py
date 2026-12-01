@@ -1,0 +1,55 @@
+# conformance.py
+# SushiSkills - https://github.com/SushiSystems/SushiSkills
+# Copyright (c) 2026-present Mustafa Garip & Sushi Systems
+# Licensed under the Apache License 2.0. See LICENSE.
+"""Names what fills each row of the standard's conformance list in this repository."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+K_CONFORMANCE = "skills/project-tools/references/conformance.md"
+K_ROW_ID = re.compile(r"^\| (C\d+) \|")
+K_NOT_APPLICABLE = "does not apply: "
+
+#: Each row and what fills it here; a row that does not apply says why.
+K_ROWS: dict[str, str] = {
+    "C1": "python -m tools check",
+    "C2": "tools/hooks/pre-commit (python -m tools pre-commit), tools/hooks/commit-msg",
+    "C3": "python -m tools backlog next|list|show|here",
+    "C4": "python -m tools backlog add|set|close [--commit]",
+    "C5": "python -m tools backlog check, run by the check command",
+    "C6": "python -m tools commit-msg (tools/check_commit_message.py)",
+    "C7": "python -m tools design list|show|owner",
+    "C8": "python -m tools design check, run by the check command",
+    "C9": "tools/check_docs_layout.py",
+    "C10": "rule_links and rule_describes of tools/check_repository.py",
+    "C11": "tools/docs_follow.py, run by the commit-msg hook",
+    "C12": "rule_changelog of tools/check_repository.py",
+    "C13": "tools/check_source_comments.py",
+    "C14": "tools/check_layering.py",
+    "C15": "python -m tools test, with python -m tools run-tests for unittest",
+    "C16": "python -m tools budget, also run by run-tests",
+    "C17": "tools/check_test_mirror.py",
+    "C18": "tests/support/tolerance.hpp, from the template's cpp language",
+    "C19": "tools/check_logging.py",
+    "C20": "tools/check_workflows.py",
+    "C21": K_NOT_APPLICABLE + "the tools are copied by init and recorded in init_manifest.json",
+    "C22": "tools/check_module_install.py, when steps.toml sets [module]",
+    "C23": "tools/known_findings.py over tools/known_findings.toml",
+}
+
+
+def find_conformance(start: Path) -> Path | None:
+    """Returns the conformance list in the nearest folder above start that holds one."""
+    for folder in (start, *start.parents):
+        path = folder / K_CONFORMANCE
+        if path.is_file():
+            return path
+    return None
+
+
+def listed_rows(text: str) -> list[str]:
+    """Returns the row IDs a conformance list holds, in order."""
+    return [match[1] for match in map(K_ROW_ID.match, text.splitlines()) if match]

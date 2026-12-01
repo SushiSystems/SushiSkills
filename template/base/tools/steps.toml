@@ -1,9 +1,39 @@
-# The steps of `python -m tools check` and `python -m tools test`.
+# The steps of `python -m tools check` and `python -m tools test`, and the settings of the checkers.
 
-# Folder names the Markdown checks skip, beside the usual tool folders.
+# Folder names the checks skip, beside the usual tool folders.
 exclude = []
+
+# The licence lines every source file of the project carries, once the owner chooses a licence.
+# [source_comments]
+# licence = ["Licensed under the Apache License 2.0. See LICENSE."]
+
+# A folder whose files may not import a prefix, one table per boundary.
+# [[layering]]
+# folder = "source/acme/core"
+# forbid = ["acme.app"]
+
+# Folders where writing output without the logger is allowed, beside tools, skills and tests.
+# [logging]
+# allow = ["source/acme/commands"]
+
+# The platforms every pull-request workflow runs on.
+# [ci]
+# platforms = ["windows-latest", "ubuntu-latest"]
+
+# Where each source folder's tests live, replacing the defaults of the repository-layout skill.
+# [[mirror]]
+# source = "source"
+# tests = "tests"
+# strip = 1
+
+# Set when the repository is a module: its manifest, its dependency declaration and the tool.
+# [module]
+# manifest = "module.toml"
+# declaration = "dependencies.toml"
+# workspace_tool = "<workspace tool>"
 
 [[step]]
 name = "tools-tests"
-command = ["python", "-m", "unittest", "discover", "-s", "tools/tests", "-t", "."]
+command = ["python", "-m", "tools", "run-tests", "tools/tests"]
 requires = "tools/tests"
+test = true

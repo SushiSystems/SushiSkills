@@ -2,37 +2,38 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Parses the repository command line: check or test."""
+"""Parses `python -m tools <command>` and hands the rest to the command's module."""
 
 from __future__ import annotations
 
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
-from tools.check_repository import check_repository
-from tools.run_steps import load_steps, run_steps
+from tools import budget, check_command, check_commit_message, pre_commit, run_steps, run_tests
+from tools.backlog import command as backlog_command
+from tools.design import command as design_command
 
 K_ROOT = Path(__file__).resolve().parents[1]
-K_USAGE = "usage: python -m tools check|test"
+#: One row per command; a new command is a new module and a new row.
+K_COMMANDS: dict[str, Callable[[Path, list[str]], int]] = {
+    "check": check_command.main,
+    "test": run_steps.main,
+    "pre-commit": pre_commit.main,
+    "commit-msg": check_commit_message.main,
+    "backlog": backlog_command.main,
+    "design": design_command.main,
+    "run-tests": run_tests.main,
+    "budget": budget.main,
+}
 
 
 def main(arguments: list[str]) -> int:
     """Runs one command and returns its exit code."""
-    if arguments not in (["check"], ["test"]):
-        print(K_USAGE, file=sys.stderr)
+    if not arguments or arguments[0] not in K_COMMANDS:
+        print(f"usage: python -m tools {'|'.join(K_COMMANDS)} ...", file=sys.stderr)
         return 2
-    steps = load_steps(K_ROOT / "tools" / "steps.toml")
-    failed: list[str] = []
-    if arguments == ["check"]:
-        issues = check_repository(K_ROOT)
-        for issue in issues:
-            print(issue)
-        failed += ["repository"] if issues else []
-    else:
-        steps = [step for step in steps if step.is_test]
-    failed += run_steps(K_ROOT, steps)
-    print(f"FAILED: {', '.join(failed)}" if failed else "OK")
-    return 1 if failed else 0
+    return K_COMMANDS[arguments[0]](K_ROOT, arguments[1:])
 
 
 if __name__ == "__main__":

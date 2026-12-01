@@ -17,8 +17,8 @@ configuration that names a tool this repository lacks does not apply.
 
 | The skills say | Here |
 | --- | --- |
-| The backlog | [`docs/BACKLOG.md`](docs/BACKLOG.md), edited by hand; its header holds the rules |
-| The design | `docs/design/`, edited by hand; see [the map](docs/design/README.md) |
+| The backlog | [`docs/BACKLOG.md`](docs/BACKLOG.md), read and written with `python -m tools backlog`; its header holds the rules |
+| The design | `docs/design/`, edited by hand and read with `python -m tools design`; see [the map](docs/design/README.md) |
 | The checks | `python -m tools check` |
 | The tests | `python -m tools test` |
 | The CLI, where a skill names one | `python -m tools` |

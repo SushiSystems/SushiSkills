@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-01 — template: Gave the template a backlog command, a budget reader, a tolerance helper and a checker for each conformance row it carries (B-85, `template/base/tools/`).
 - 2026-12-01 — sushisystems-tooling: Made the settings run keep the agent block current between markers in AGENTS.md, move an older unmarked block there and set the manifest key only in a module (`apply_settings.py`).
 - 2026-12-01 — sushisystems-tooling: Mapped each conformance row to one SushiCore command, moved the agent block to `AGENTS.md`, set Python 3.11 and named every checker by its module (RW-84, `references/checkers.md`).
 - 2026-12-01 — skills: Allowed `@see` in the file block, moved root CMake guards to `cmake/`, added `bindings/`, named `SUSHISYSTEMS_HOME` and took SushiStack out of the manifest rule (RW-82, `repository-layout/references/root.md`).
