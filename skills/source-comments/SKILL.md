@@ -11,8 +11,8 @@ license box and the Python header: [detail](references/detail.md); read it befor
 writing a file opening.
 
 - File opening: license block, blank line, `@file` block of at most six lines with exactly
-  `@file` (the file name), `@brief` (one sentence, starts with a verb), `@author` (a person). No
-  `@date`, version or history.
+  `@file` (the file name), `@brief` (one sentence, starts with a verb), `@author` (a person), and
+  optionally `@see` lines naming related files or pages. No `@date`, version or history.
 - Nobody types the license box; the repository's tool writes it where it has one. A ported
   third-party file keeps the upstream copyright inside it (`dependencies`).
 - Every symbol carries a block, private ones included, at most eight lines. `@brief` always, one

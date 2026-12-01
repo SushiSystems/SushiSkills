@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-01 — skills: Allowed `@see` in the file block, moved root CMake guards to `cmake/`, added `bindings/`, named `SUSHISYSTEMS_HOME` and took SushiStack out of the manifest rule (RW-82, `repository-layout/references/root.md`).
 - 2026-12-01 — testing: Named the 1 s, 10 s and 120 s per size as timeouts that end a hung case, apart from the 100 ms, 5 s and 30 s budgets, and made the budget reader SushiCore's (RW-81, `testing/SKILL.md`).
 - 2026-12-01 — backlog: Made the backlog one table of `B-<n>` entries with an optional `Origin`, in place of remaining work and known issues, and documented `backlog close --commit` (RW-80, `backlog-store.md`).
 - 2026-12-01 — skills: Made the doctrine skills name roles, not checker paths, counts or loggers, and made the agnostic check refuse them (RW-79, `sushisystems-specific/terms.txt`).

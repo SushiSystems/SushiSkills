@@ -13,13 +13,16 @@ is SushiHub; the shared tooling library is `sushicore`.
 | Role | At Sushi Systems |
 | --- | --- |
 | Workspace tool | SushiHub: `hub add` and `hub install` bring a module and its dependencies into a workspace, `hub link` adopts an existing checkout |
-| Marker files, variable | `.sushistack`, `workspace.toml`, `SUSHISTACK_HOME`, `~/.sushisystems` |
+| Marker files, variable | `.sushistack`, `workspace.toml`, `SUSHISTACK_HOME`, `~/.sushisystems`; `SUSHISYSTEMS_HOME` overrides where `sushicore` and the CLIs look for that folder |
 | Shared tooling library | `sushicore`, pinned in the module's `cli/pyproject.toml` |
 | Manifest | `sushi-module.toml` at the root: name (equal to its folder), alias, distribution, repository. Format: SushiStack `docs/reference/MODULE_MANIFEST.md` |
 | Dependency declaration | `cli/sushistack.deps.toml`: `[module] depends_on` and `cli`, each Sushi library's pin as `[sushisystems.<name>]`, the third-party ports. Search order: `sushisystems-dependencies` |
 | Module CLI | `cli/`, installable with `pip`, scripts `<alias>` and `<name>` |
 | Build path variables | `<NAME>_DIR`, `CMAKE_PREFIX_PATH` or `VCPKG_ROOT`, passed by the CLI |
 | Catalog | SushiStack `cli/sushihub/catalog.toml`: clone URL, directory and alias behind `hub add <module>` |
+
+SushiStack, which holds SushiHub, is not a module: it carries no manifest and no dependency
+declaration. It still carries the test command, like every repository.
 
 ## Pages
 

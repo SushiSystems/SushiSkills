@@ -14,7 +14,7 @@ docs/
 | `README.md` | The repository's first document; its shape is in `documentation`, section "The root README" |
 | `NOTICE.md` | Third-party components, ported files and redistributed binaries; see `dependencies` |
 | `COMMERCIAL.md` | How a company obtains a commercial licence; absent from a closed repository |
-| `CMakeLists.txt` | `project()`, options and `add_subdirectory`; no logic |
+| `CMakeLists.txt` | `project()`, options, `include()` of `cmake/` files and `add_subdirectory`; no `if`, `foreach` or guard, which go in a `cmake/` function |
 | `CMakePresets.json` | The configure presets, when the project has them; CMake reads them from the root only |
 | `AGENTS.md`, `CLAUDE.md` | Agent instructions and skill declarations; names the skills the repository follows |
 | the module manifest | The file a workspace tool reads from the root, where there is one |
@@ -25,6 +25,7 @@ docs/
 | `tools/` | Manual checkers; see `project-tools` |
 | `modules/` | Source, one tree per module |
 | `include/`, `source/` | Source of a one-module repository, in place of `modules/` |
+| `bindings/` | Bindings of a one-module repository to another language, one folder per language |
 | `tests/` | Every test, in a tree that mirrors the source; see `TESTS.md` |
 | `applications/` | Executables, one folder each; example programs under `applications/examples/`, probes under `applications/probes/`, scenario benchmarks under `applications/benchmarks/`; which kind a program is comes from `testing` |
 | `assets/` | Content an application loads at run time and the package ships; absent when there is none |
