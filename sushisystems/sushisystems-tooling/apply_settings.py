@@ -56,12 +56,11 @@ def missing_settings(text: str, module: str | None) -> list[tuple[str, object]]:
     """Returns the Sushi constants a settings file does not define yet, with their values.
 
     *module* is the name the repository's module manifest gives, or None without a manifest.
-    ``K_MODULE_MANIFEST`` and ``K_LICENSE_PROJECT``, set to *module*, are wanted only with a
-    manifest, and the ``K_LOGGER_*`` constants in every repository but SushiLog, which defines the
-    names they point to.
+    ``K_MODULE_MANIFEST`` is wanted only with a manifest, and the ``K_LOGGER_*`` constants in every
+    repository but SushiLog, which defines the names they point to.
     """
     logger = () if module == K_LOGGER_MODULE else K_LOGGER_NAMES
-    manifest = [("K_MODULE_MANIFEST", K_MANIFEST), (K_PROJECT_NAME, module)] if module is not None else []
+    manifest = [("K_MODULE_MANIFEST", K_MANIFEST)] if module is not None else []
     wanted = [*_upstream_values((*K_SHARED_NAMES, *logger)).items(), *manifest, *K_MODULE_SETTINGS]
     return [(name, value) for name, value in wanted if not defines(text, name)]
 
@@ -74,11 +73,11 @@ def defines(text: str, name: str) -> bool:
 def unwritten_settings(root: Path) -> list[str]:
     """Returns the Sushi constants a repository's settings file lacks and the run cannot write.
 
-    ``K_LICENSE_PROJECT`` is one when no module manifest names the project.
+    ``K_LICENSE_PROJECT`` is one whenever it is missing: it is the cased product name the licence
+    blocks use, which no file the run reads holds.
     """
     text = (root / "tools" / "settings.py").read_text(encoding="utf-8")
-    unknown = module_name_of(root) is None and not defines(text, K_PROJECT_NAME)
-    return [K_PROJECT_NAME] if unknown else []
+    return [] if defines(text, K_PROJECT_NAME) else [K_PROJECT_NAME]
 
 
 def apply_to_settings(root: Path) -> list[str]:
@@ -201,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     alias = arguments.alias or alias_of(arguments.root)
     print("settings added: " + (", ".join(apply_to_settings(arguments.root)) or "none"))
     for name in unwritten_settings(arguments.root):
-        print(f"{name} not written: no {K_MANIFEST} names the project; set it by hand")
+        print(f"{name} not written: set it to the product name the licence blocks use")
     print("AGENTS.md block: " + ("written" if apply_to_agents(arguments.root, alias) else "current"))
     print("CLAUDE.md line: " + ("added" if apply_to_claude(arguments.root) else "already there"))
     return K_EXIT_DONE

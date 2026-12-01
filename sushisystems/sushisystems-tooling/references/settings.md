@@ -11,7 +11,7 @@ what each constant does.
 | `K_LICENSE_HOLDER` | `"Mustafa Garip & Sushi Systems"` |
 | `K_LICENSE_COMPANY` | `"Sushi Systems"` |
 | `K_LICENSE_SITE` | `"https://sushisystems.io"` |
-| `K_LICENSE_PROJECT` | the product name the licence block's project row writes, such as `"SushiCore"`. Unset, the checker takes the repository's root folder name, and the SushiCore 0.21.1 hook its temporary folder. The settings run writes the manifest's `name` when the constant is missing, and in a repository without a manifest it reports the constant and writes nothing |
+| `K_LICENSE_PROJECT` | the product name the licence block's project row writes, such as `"SushiCore"`. Unset, the checker takes the repository's root folder name, and the SushiCore 0.21.1 hook its temporary folder. The settings run never writes it, since the manifest's `name` is lower case; when it is missing, the run reports it and you set it by hand |
 | `K_LICENSE_OPEN_LINES`, `K_LICENSE_CLOSED_LINES`, `K_LICENSE_OPEN_BOX_LINES`, `K_LICENSE_CLOSED_BOX_LINES` | the rows of the `sushisystems-licence` skill |
 | `K_MODULE_MANIFEST` | `"sushi-module.toml"` in a module; not written elsewhere |
 | `K_MODULE_DEPENDENCY_FILE` | `"cli/sushistack.deps.toml"` |
