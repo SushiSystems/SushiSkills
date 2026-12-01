@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-01 — project-tools: Listed the roles every implementation of the standard fills, one row each (RW-78, `project-tools/references/conformance.md`).
 - 2026-11-30 — repository: Made the check of a new repository refuse a changelog entry outside the documented shape (`template/base/tools/check_repository.py`, `CHANGELOG_FORMAT.md`).
 - 2026-11-30 — repository: Kept the link check of a new repository inside that repository (`template/base/tools/check_repository.py`).
 - 2026-11-30 — skills: Left one Python logger rule and made test selection and timeouts apply where a repository wires them (`logging/SKILL.md`, `testing/`).

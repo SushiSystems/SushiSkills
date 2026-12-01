@@ -11,6 +11,8 @@ A repository has one check command, named in its `AGENTS.md`. It reads and never
 rewrites the tree it checks, and prints only failures. A repository adds checkers; it never drops
 one to make a change pass.
 
+- The roles the tooling fills are listed in [conformance](references/conformance.md). An
+  implementation of this standard fills every row that applies and tests itself against the list.
 - A checker prints `path:line: rule_name: message` and exits 1 on a finding.
 - One `rule_<what>` function and one table row per rule; settings only as named constants or in
   one settings file; no side effects. A checker never reads a git-ignored file.
