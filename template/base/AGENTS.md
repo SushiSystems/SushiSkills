@@ -1,5 +1,8 @@
 # Agent instructions
 
+Standard: sushiskills
+Company layer: none
+
 {{name}}. Replace this paragraph with what the project is and who works on it.
 
 ## Skills

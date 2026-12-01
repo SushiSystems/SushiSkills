@@ -1,6 +1,10 @@
 # Global rules
 
-These hold in every repository, before any project CLAUDE.md.
+These hold in every repository whose `AGENTS.md` declares this standard, before any project
+CLAUDE.md. The declaration is one line, `Standard: sushiskills`, followed by
+`Company layer: <name>` or `Company layer: none`. A repository without the line is outside
+these rules unless I say otherwise. Until every in-scope repository carries the line, one whose
+`CLAUDE.md` or `AGENTS.md` already names a company layer counts as declared.
 
 ## Language
 
@@ -12,17 +16,16 @@ the `humanizer` skill in the language it is written in.
 
 The doctrine in the `sushiskills` skill holds the quality rules: its boundaries, SOLID first,
 hold without exception, and its defaults hold unless their "not when" line applies. Load it
-before any work. A repository whose `CLAUDE.md` or `AGENTS.md` names a company layer loads that
-layer's skills with it, each beside the doctrine skill it pairs with.
+before any work. A repository whose `AGENTS.md` names a company layer loads that layer's skills with it, each
+beside the doctrine skill it pairs with.
 
 ## Documentation architecture
 
-Every repository, whatever its size, carries the documentation tree the `documentation` skill
+Every such repository, whatever its size, carries the documentation tree the `documentation` skill
 defines, so that what exists, what is done, what is left and what is planned can be read from
 the tree. Load that skill before writing or moving anything under `docs/` or a module README.
-It holds the tree, the placement questions and the changelog entry shape;
-`tools/documentation/check_docs_layout.py`, `check_changelog.py` and `check_docs_truth.py`
-enforce it.
+It holds the tree, the placement questions and the changelog entry shape; the repository's
+check command enforces it.
 
 On first entering a repository that lacks this shape: measure it, report the gaps, and get
 approval before creating the initial layout. Creating it is its own task.
@@ -31,8 +34,8 @@ approval before creating the initial layout. Creating it is its own task.
 
 A comment says what a thing does, in Doxygen form, and nothing else. Load the `source-comments`
 skill before writing or reviewing a comment, a file header or a license block. It holds the
-license block, the `@file` block, the tag table and what is forbidden in source;
-`tools/documentation/check_source_comments.py` enforces it.
+license block, the `@file` block, the tag table and what is forbidden in source; the repository's check command
+enforces it.
 
 ## Memory
 
@@ -44,7 +47,7 @@ back.
 ## Backlog and design
 
 What is left, what is next, what is open and what is designed are read with the repository's
-`backlog` and `design` commands, never from a markdown file or the git log. Load the `backlog` and
+backlog and design commands, named in its `AGENTS.md`, never by reading their files or the git log. Load the `backlog` and
 `design` skills before answering such a question, when a defect turns up, and before finishing a
 piece of work. Every commit ends with its `Backlog:` line, and a commit hook is never skipped.
 

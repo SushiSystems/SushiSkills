@@ -6,7 +6,7 @@ are in `../SKILL.md`.
 
 ## Siblings and the checker
 
-`tools/documentation/check_module_install.py` checks a module against these rules.
+The repository's module install check (conformance row C22) checks a module against these rules.
 
 A sibling of a module is the repository of one of its dependencies, cloned beside the module's own.
 

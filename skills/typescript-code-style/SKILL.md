@@ -27,7 +27,7 @@ brace. Layout tree, examples: [rules](references/rules.md).
 - Errors: external failure returns a discriminated union with a status enum; `throw` only for
   programmer errors and framework-required boundaries; convert or log a caught error at its
   boundary; no empty `catch {}`.
-- Logging (`logging`): one `const K_LOGGER = Logger.forCategory("assets");` per module; values
+- Logging (`logging`): one module-level `K_LOGGER` per module, taken from the project's logger for the module's category; values
   as arguments, never template strings. Comments: `source-comments`.
 - Tests: `vitest`, one `<name>.test.ts` per source file at the path `TESTS.md` in
   `repository-layout` gives; names read as behaviour.

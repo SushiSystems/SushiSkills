@@ -1,5 +1,8 @@
 # Agent instructions
 
+Standard: sushiskills
+Company layer: sushisystems
+
 This repository holds the Sushi Systems skills. It follows them itself.
 
 Load `sushiskills` and `sushisystems-specific` before working here; they name the skill each task

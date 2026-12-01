@@ -15,3 +15,6 @@ identity: sushisystems
 identity: SushiSystems
 allow: Sushi[Ss]kills
 technology: (?:Unity|Lavapipe|SYCL|Vulkan|CUDA|ImGui|DirectX|OpenGL|OpenCL)
+tool: \bcheck_[a-z_]+\.py\b
+tool: \b(?:ten|eleven|twelve|twenty[a-z-]*) (?:shared )?checkers\b
+tool: Logger\.forCategory

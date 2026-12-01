@@ -35,5 +35,5 @@ git tag -a vX.Y.Z -m "vX.Y.Z"
 
 ## Why the manual is read before a release
 
-`check_docs_truth.py` catches a stale name or path; only a reader catches a sentence that
+The docs truth check catches a stale name or path; only a reader catches a sentence that
 describes behaviour the code has lost.

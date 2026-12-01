@@ -9,6 +9,8 @@ description: Use when adding, reviewing or removing a log call, a log category, 
 
 ## Shape
 
+This shape is for C++; another language follows the logger rule of its code-style skill.
+
 - **Logger:** one shared library every organisation library links directly, loaded once per
   process. A plug-in a host may load twice links its static target, hidden, and sends records to the host's logger. Only the logger writes a record.
 - **Front:** each project keeps its macros, `LogProject`, categories and level variable in its

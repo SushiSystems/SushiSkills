@@ -59,7 +59,7 @@ Removing a feature means deleting its folder and its registration line in `App`.
 
 ## Tests
 
-`tools/testing/check_test_mirror.py` enforces the mirror of `Assets/<Product>/` in `Tests/`. The
+The test shape check (conformance row C17) enforces the mirror of `Assets/<Product>/` in `Tests/`. The
 test class is `<Name>Tests`, one per file. The `[Category]` labels are in `testing`.
 
 ## Content

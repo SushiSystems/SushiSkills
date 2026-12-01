@@ -39,7 +39,7 @@ Beyond the evidence in "Delegation":
 
 1. Changed files match the assigned set.
 2. A change to a public name, signature, header path, CLI command or documented behaviour carries
-   `check_docs_truth.py` output and the pages and lines made false (`AGENT_WORK.md` in
+   docs truth check output (conformance row C10) and the pages and lines made false (`AGENT_WORK.md` in
    `documentation`); else send it back.
 3. Added tests are listed (`testing`).
 
