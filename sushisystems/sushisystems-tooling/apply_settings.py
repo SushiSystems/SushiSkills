@@ -2,7 +2,7 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Adds the Sushi settings the shared tools read to a repository, and the backlog block to its CLAUDE.md.
+"""Adds the Sushi settings the shared tools read to a repository, and writes the agent block into its AGENTS.md.
 
 Usage: python sushisystems/sushisystems-tooling/apply_settings.py ROOT [--alias ALIAS]
 """
@@ -22,15 +22,19 @@ K_SHARED_NAMES = (
     "K_LICENSE_CLOSED_LINES", "K_LICENSE_OPEN_BOX_LINES", "K_LICENSE_CLOSED_BOX_LINES",
     "K_LOGGER_MACRO_PREFIX", "K_LOGGER_NAMESPACE", "K_LOGGER_C_PREFIX",
 )
+K_MANIFEST = "sushi-module.toml"
 K_MODULE_SETTINGS = (
-    ("K_MODULE_MANIFEST", "sushi-module.toml"),
     ("K_MODULE_DEPENDENCY_FILE", "cli/sushistack.deps.toml"),
     ("K_MODULE_HEADINGS", ("## Standalone", "## With SushiHub")),
     ("K_MODULE_WORKSPACE_READ",
      r"\bhub (?:install|add|link|doctor|status|pin)\b|SUSHISTACK_HOME|\.sushistack\b|workspace\.toml"),
 )
-K_BLOCK_HEADING = "## Backlog and design"
 K_BLOCK = re.compile(r"```\n(## Backlog and design.*?)```", re.DOTALL)
+K_BLOCK_BEGIN = "<!-- agent-block:begin -->"
+K_BLOCK_END = "<!-- agent-block:end -->"
+K_MARKED = re.compile(re.escape(K_BLOCK_BEGIN) + r".*?" + re.escape(K_BLOCK_END), re.DOTALL)
+K_UNMARKED = re.compile(r"^## Backlog and design\n.*?(?=^## |\Z)", re.DOTALL | re.MULTILINE)
+K_AGENTS_LINE = "@AGENTS.md"
 K_ALIAS = re.compile(r'^alias\s*=\s*"([^"]+)"', re.MULTILINE)
 K_EXIT_DONE = 0
 K_EXIT_USAGE = 2
@@ -44,9 +48,13 @@ def _upstream_values() -> dict[str, object]:
     return {name: getattr(settings, name) for name in K_SHARED_NAMES}
 
 
-def missing_settings(text: str) -> list[tuple[str, object]]:
-    """Returns the Sushi constants a settings file does not define yet, with their values."""
-    wanted = [*_upstream_values().items(), *K_MODULE_SETTINGS]
+def missing_settings(text: str, module: bool) -> list[tuple[str, object]]:
+    """Returns the Sushi constants a settings file does not define yet, with their values.
+
+    ``K_MODULE_MANIFEST`` is wanted only when *module* says the repository holds a module manifest.
+    """
+    manifest = [("K_MODULE_MANIFEST", K_MANIFEST)] if module else []
+    wanted = [*_upstream_values().items(), *manifest, *K_MODULE_SETTINGS]
     return [(name, value) for name, value in wanted if not re.search(rf"^{name}\b", text, re.MULTILINE)]
 
 
@@ -54,7 +62,7 @@ def apply_to_settings(root: Path) -> list[str]:
     """Appends the missing Sushi constants to a repository's settings file and returns their names."""
     path = root / "tools" / "settings.py"
     text = path.read_text(encoding="utf-8")
-    added = missing_settings(text)
+    added = missing_settings(text, (root / K_MANIFEST).is_file())
     if added:
         body = "".join(f"{name} = {value!r}\n" for name, value in added)
         path.write_text(text.rstrip("\n") + "\n" + body, encoding="utf-8", newline="\n")
@@ -75,25 +83,64 @@ def claude_block(alias: str | None) -> str:
     return block.replace("<alias>", alias)
 
 
-def apply_to_claude(root: Path, alias: str | None) -> bool:
-    """Appends the block to a repository's CLAUDE.md unless it already has one; returns whether it wrote."""
+def marked_block(alias: str | None) -> str:
+    """Returns the block of the template between its begin and end markers."""
+    return f"{K_BLOCK_BEGIN}\n{claude_block(alias).rstrip()}\n{K_BLOCK_END}"
+
+
+def without_unmarked_block(text: str) -> str:
+    """Returns the text without a ``## Backlog and design`` section written before the markers existed."""
+    if not K_UNMARKED.search(text):
+        return text
+    return K_UNMARKED.sub("", text).rstrip("\n") + "\n"
+
+
+def apply_to_agents(root: Path, alias: str | None) -> bool:
+    """Writes the marked block into a repository's AGENTS.md; returns whether the file changed.
+
+    A block already between the markers is replaced; a file without one loses the unmarked block of
+    an older run and gets the block appended.
+    """
+    path = root / "AGENTS.md"
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    block = marked_block(alias)
+    if K_MARKED.search(text):
+        written = K_MARKED.sub(lambda _: block, text, count=1)
+    else:
+        kept = without_unmarked_block(text)
+        written = (kept.rstrip("\n") + "\n\n" if kept.strip() else "") + block + "\n"
+    if written == text:
+        return False
+    path.write_text(written, encoding="utf-8", newline="\n")
+    return True
+
+
+def apply_to_claude(root: Path) -> bool:
+    """Adds the line ``@AGENTS.md`` to a repository's CLAUDE.md when it lacks it; returns whether it wrote.
+
+    The unmarked block of an older run moves to AGENTS.md, so it is dropped here; every other line
+    is kept.
+    """
     path = root / "CLAUDE.md"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    if K_BLOCK_HEADING in text:
+    kept = without_unmarked_block(text)
+    if K_AGENTS_LINE not in (line.strip() for line in kept.splitlines()):
+        kept = (kept.rstrip("\n") + "\n\n" if kept.strip() else "") + K_AGENTS_LINE + "\n"
+    if kept == text:
         return False
-    path.write_text((text.rstrip("\n") + "\n\n" if text else "") + claude_block(alias), encoding="utf-8", newline="\n")
+    path.write_text(kept, encoding="utf-8", newline="\n")
     return True
 
 
 def alias_of(root: Path) -> str | None:
     """Returns the CLI alias the module manifest of a repository names, or None."""
-    manifest = root / "sushi-module.toml"
+    manifest = root / K_MANIFEST
     found = K_ALIAS.search(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
     return found.group(1) if found else None
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Applies the settings and the block to the repository named on the command line."""
+    """Applies the settings, the AGENTS.md block and the CLAUDE.md line to the repository named on the command line."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("root", type=Path)
     parser.add_argument("--alias", help="the CLI alias; read from sushi-module.toml when omitted, and none for a repository without a CLI")
@@ -103,7 +150,8 @@ def main(argv: list[str] | None = None) -> int:
         return K_EXIT_USAGE
     alias = arguments.alias or alias_of(arguments.root)
     print("settings added: " + (", ".join(apply_to_settings(arguments.root)) or "none"))
-    print("CLAUDE.md block: " + ("written" if apply_to_claude(arguments.root, alias) else "already there"))
+    print("AGENTS.md block: " + ("written" if apply_to_agents(arguments.root, alias) else "current"))
+    print("CLAUDE.md line: " + ("added" if apply_to_claude(arguments.root) else "already there"))
     return K_EXIT_DONE
 
 

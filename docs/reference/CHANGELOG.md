@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-01 — sushisystems-tooling: Made the settings run keep the agent block current between markers in AGENTS.md, move an older unmarked block there and set the manifest key only in a module (`apply_settings.py`).
 - 2026-12-01 — sushisystems-tooling: Mapped each conformance row to one SushiCore command, moved the agent block to `AGENTS.md`, set Python 3.11 and named every checker by its module (RW-84, `references/checkers.md`).
 - 2026-12-01 — skills: Allowed `@see` in the file block, moved root CMake guards to `cmake/`, added `bindings/`, named `SUSHISYSTEMS_HOME` and took SushiStack out of the manifest rule (RW-82, `repository-layout/references/root.md`).
 - 2026-12-01 — testing: Named the 1 s, 10 s and 120 s per size as timeouts that end a hung case, apart from the 100 ms, 5 s and 30 s budgets, and made the budget reader SushiCore's (RW-81, `testing/SKILL.md`).

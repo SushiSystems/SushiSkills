@@ -1,6 +1,7 @@
-# The backlog and design block of a repository's CLAUDE.md
+# The backlog and design block of a repository's AGENTS.md
 
-Every Sushi repository's `CLAUDE.md` carries this block, with `<alias>` replaced by the CLI of the
+Every Sushi repository's `AGENTS.md` carries this block, between `<!-- agent-block:begin -->` and
+`<!-- agent-block:end -->`, with `<alias>` replaced by the CLI of the
 repository (`se`, `sd`, `sr`). A repository with no CLI, such as a web application run by `npm`,
 has the same commands as `python -m sushicore.backlog` and `python -m sushicore.design`. The block
 gives the order of work as commands, not as a pointer to a file.

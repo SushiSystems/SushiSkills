@@ -2,7 +2,7 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Tests how the Sushi settings and the CLAUDE.md block are added to a repository."""
+"""Tests how the Sushi settings, the AGENTS.md block and the CLAUDE.md line are written to a repository."""
 
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ class MissingSettingsTest(unittest.TestCase):
     K_TEST_SIZE = "small"
 
     def test_a_text_that_holds_every_missing_constant_lacks_none(self) -> None:
-        body = "".join(f"{name} = {value!r}\n" for name, value in apply_settings.missing_settings(K_SETTINGS))
-        self.assertEqual(apply_settings.missing_settings(K_SETTINGS + body), [])
+        body = "".join(f"{name} = {value!r}\n" for name, value in apply_settings.missing_settings(K_SETTINGS, True))
+        self.assertEqual(apply_settings.missing_settings(K_SETTINGS + body, True), [])
 
 
 class ApplySettingsTest(unittest.TestCase):
@@ -53,6 +53,9 @@ class ApplySettingsTest(unittest.TestCase):
     def _claude(self) -> str:
         return (self.root / "CLAUDE.md").read_text(encoding="utf-8")
 
+    def _agents(self) -> str:
+        return (self.root / "AGENTS.md").read_text(encoding="utf-8")
+
     def test_the_missing_constants_are_appended(self) -> None:
         apply_settings.apply_to_settings(self.root)
         self.assertIn("K_MODULE_MANIFEST = 'sushi-module.toml'", self._settings())
@@ -73,21 +76,50 @@ class ApplySettingsTest(unittest.TestCase):
         self.assertIn("SUSHISTACK_HOME", namespace["K_MODULE_WORKSPACE_READ"])
         self.assertTrue(namespace["K_CLOSED"])
 
+    def test_a_repository_without_a_manifest_gets_no_manifest_constant(self) -> None:
+        (self.root / "sushi-module.toml").unlink()
+        self.assertNotIn("K_MODULE_MANIFEST", apply_settings.apply_to_settings(self.root))
+
+    def test_a_stale_block_in_agents_is_replaced_by_the_template(self) -> None:
+        stale = f"{apply_settings.K_BLOCK_BEGIN}\n## Backlog and design\n\nold\n{apply_settings.K_BLOCK_END}"
+        (self.root / "AGENTS.md").write_text(f"# Agents\n\n{stale}\n\n## Kept\n", encoding="utf-8")
+        apply_settings.apply_to_agents(self.root, "sx")
+        self.assertEqual(self._agents(), f"# Agents\n\n{apply_settings.marked_block('sx')}\n\n## Kept\n")
+
+    def test_a_current_block_is_not_written_again(self) -> None:
+        apply_settings.apply_to_agents(self.root, "sx")
+        self.assertFalse(apply_settings.apply_to_agents(self.root, "sx"))
+
     def test_the_block_goes_after_the_existing_text(self) -> None:
-        (self.root / "CLAUDE.md").write_text("# Project\n", encoding="utf-8")
-        apply_settings.apply_to_claude(self.root, "sx")
-        self.assertTrue(self._claude().startswith("# Project\n"))
+        (self.root / "AGENTS.md").write_text("# Project\n", encoding="utf-8")
+        apply_settings.apply_to_agents(self.root, "sx")
+        self.assertTrue(self._agents().startswith("# Project\n"))
 
-    def test_a_file_that_holds_the_block_is_not_written(self) -> None:
-        (self.root / "CLAUDE.md").write_text("# Project\n\n## Backlog and design\n", encoding="utf-8")
-        self.assertFalse(apply_settings.apply_to_claude(self.root, "sx"))
-
-    def test_a_repository_without_a_claude_file_gets_one_with_its_commands(self) -> None:
+    def test_a_repository_without_an_agents_file_gets_one_with_its_commands(self) -> None:
         for alias, command in K_COMMANDS:
             with self.subTest(alias=alias):
-                (self.root / "CLAUDE.md").unlink(missing_ok=True)
-                self.assertTrue(apply_settings.apply_to_claude(self.root, alias))
-                self.assertIn(command, self._claude())
+                (self.root / "AGENTS.md").unlink(missing_ok=True)
+                self.assertTrue(apply_settings.apply_to_agents(self.root, alias))
+                self.assertIn(command, self._agents())
+
+    def test_claude_gets_the_agents_line_after_its_text(self) -> None:
+        (self.root / "CLAUDE.md").write_text("# Project\n\nkept\n", encoding="utf-8")
+        apply_settings.apply_to_claude(self.root)
+        self.assertEqual(self._claude(), "# Project\n\nkept\n\n@AGENTS.md\n")
+
+    def test_an_unmarked_block_of_an_older_run_is_replaced_not_doubled(self) -> None:
+        (self.root / "AGENTS.md").write_text("# Agents\n\n## Backlog and design\n\nold\n\n## Kept\n", encoding="utf-8")
+        apply_settings.apply_to_agents(self.root, "sx")
+        self.assertEqual(self._agents(), f"# Agents\n\n## Kept\n\n{apply_settings.marked_block('sx')}\n")
+
+    def test_claude_loses_the_unmarked_block_and_gets_the_agents_line(self) -> None:
+        (self.root / "CLAUDE.md").write_text("# Project\n\n## Backlog and design\n\nold\n", encoding="utf-8")
+        apply_settings.apply_to_claude(self.root)
+        self.assertEqual(self._claude(), "# Project\n\n@AGENTS.md\n")
+
+    def test_claude_that_holds_the_agents_line_is_not_written(self) -> None:
+        (self.root / "CLAUDE.md").write_text("@AGENTS.md\n\n# Local\n", encoding="utf-8")
+        self.assertFalse(apply_settings.apply_to_claude(self.root))
 
     def test_the_alias_comes_from_the_manifest(self) -> None:
         self.assertEqual(apply_settings.alias_of(self.root), "sx")
