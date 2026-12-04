@@ -4,7 +4,9 @@ Every Sushi repository's `AGENTS.md` carries this block, between `<!-- agent-blo
 `<!-- agent-block:end -->`, with `<alias>` replaced by the CLI of the
 repository (`se`, `sd`, `sr`). A repository with no CLI, such as a web application run by `npm`,
 has the same commands as `python -m sushicore.backlog` and `python -m sushicore.design`. The block
-gives the order of work as commands, not as a pointer to a file.
+gives the order of work as commands, not as a pointer to a file. The settings run replaces
+`<skill-map>` with one table: each row of the doctrine's skill map, with the Sushi skill
+`sushisystems-specific` pairs with its skill.
 
 ```
 ## Backlog and design
@@ -24,6 +26,10 @@ State is read with these commands. It is never read from a markdown file or the 
 
 ## Skills
 
-Load `sushiskills` and `sushisystems-specific` before any work. With each doctrine skill a task
-loads, load the Sushi skill that `sushisystems-specific` names beside it.
+Load `sushiskills` and `sushisystems-specific` before any work. Then load every skill the row of
+the task names, before the work; nothing else needs to be read to find them. A doctrine skill is
+`skills/<name>/SKILL.md` and a Sushi skill `sushisystems/<name>/SKILL.md` in the SushiSkills
+checkout; a harness with a skill tool loads either by its name.
+
+<skill-map>
 ```

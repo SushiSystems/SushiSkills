@@ -204,3 +204,21 @@ class ClaudeBlockTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSkillMap(unittest.TestCase):
+    """The skill map the block carries, read from the doctrine map and the layer's pairs."""
+
+    K_TEST_SIZE = "small"
+
+    def test_a_paired_doctrine_skill_brings_its_sushi_skill_in_the_same_row(self) -> None:
+        self.assertIn("`testing`, `sushisystems-testing` |", apply_settings.skill_map())
+
+    def test_an_unpaired_doctrine_skill_stands_alone(self) -> None:
+        self.assertIn("| `humanizer` |", apply_settings.skill_map())
+
+    def test_the_block_holds_the_map_and_no_placeholder(self) -> None:
+        block = apply_settings.claude_block("sx")
+        self.assertIn(apply_settings.skill_map(), block)
+        self.assertNotIn(apply_settings.K_MAP_PLACEHOLDER, block)
+

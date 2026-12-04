@@ -1,6 +1,6 @@
 # Which skill a task loads
 
-Read this when a skill's description leaves unclear which one your task touches.
+Load the skill a row names before the task; what the task needs is in that skill or a file it links.
 
 | Task touches | Skill |
 | --- | --- |

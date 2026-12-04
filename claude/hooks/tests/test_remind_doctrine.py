@@ -75,6 +75,9 @@ class TestReminders(unittest.TestCase):
 
     K_TEST_SIZE = "medium"
 
+    def test_full_reminder_fits_the_session_budget(self) -> None:
+        self.assertLessEqual(len(remind_doctrine.full_reminder()), remind_doctrine.K_SESSION_BUDGET)
+
     def test_full_reminder_holds_each_source_file_verbatim(self) -> None:
         text = remind_doctrine.full_reminder()
         for path in remind_doctrine.K_SOURCES:

@@ -16,16 +16,17 @@ outside a dispatch; a subagent reads it by path and proves it with the line it a
 clear and compact), the second on `UserPromptSubmit`. No hook runs Python, writes a file or fires
 on a tool call.
 
-- `session_start.txt` holds five files verbatim, each under a line naming its path: the
-  `sushiskills` `SKILL.md`, its `references/solid.md`, `skill-map.md` and `excuses.md`, and the
-  `storage-discipline` `SKILL.md`. The agent reads every rule and every "Not when" line as
-  written, with no summary between it and the rule.
+- `session_start.txt` holds three files verbatim, each under a line naming its path: the
+  `sushiskills` `SKILL.md`, its `references/skill-map.md` and `excuses.md`. The agent reads every
+  rule and every "Not when" line as written, and the skill map names the one skill each task
+  loads, so a rule is at most one read away. It stays under 9000 characters: the harness cuts a
+  longer hook output to a short preview, and the check fails above that.
 - `prompt_submit.txt` is one line: the names of the boundaries, the headings of the storage rules
   and the instruction to load the skill the skill map names for the task.
 
 `hooks/remind_doctrine.py write` builds both files from those skills. Its test fails when a file
 no longer matches them, so the check command catches a stale reminder. Run `write` after any
-change to one of the five files, and start a new session to read the result.
+change to one of the three files, and start a new session to read the result.
 
 ## Environment of the harness
 

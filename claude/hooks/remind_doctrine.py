@@ -29,11 +29,11 @@ K_STORAGE_FILE = K_SKILLS_DIR / "storage-discipline" / "SKILL.md"
 #: The files the session reminder prints in full, in the order the agent reads them.
 K_SOURCES: tuple[Path, ...] = (
     K_SKILL_FILE,
-    K_DOCTRINE_DIR / "references" / "solid.md",
     K_DOCTRINE_DIR / "references" / "skill-map.md",
     K_DOCTRINE_DIR / "references" / "excuses.md",
-    K_STORAGE_FILE,
 )
+#: The most characters the session reminder may hold; a harness cuts a longer hook output to a preview.
+K_SESSION_BUDGET = 9000
 K_SESSION_HEADER = (
     "SushiSkills doctrine, printed verbatim from the files named below. Every rule holds as "
     "written; the 'Not when' line of a default is part of its rule."
@@ -98,7 +98,7 @@ def short_reminder() -> str:
     return (
         f"SushiSkills boundaries hold without exception: {boundaries}. "
         f"Defaults hold unless their 'Not when' line applies: {defaults}. "
-        f"Storage rules, in full at session start: {storage}. "
+        f"Storage rules, in storage-discipline: {storage}. "
         f"{K_PROMPT_TASK_RULE} {K_PROMPT_ESCALATION}"
     )
 
@@ -133,6 +133,9 @@ def main(argv: list[str] | None = None) -> int:
         print("usage: remind_doctrine.py write|check", file=sys.stderr)
         return K_EXIT_STALE
     stale = stale_files()
+    if len(full_reminder()) > K_SESSION_BUDGET:
+        print(f"session reminder exceeds {K_SESSION_BUDGET} characters", file=sys.stderr)
+        return K_EXIT_STALE
     for path in stale:
         print(f"{path.name} is stale; run: python claude/hooks/remind_doctrine.py write", file=sys.stderr)
     return K_EXIT_STALE if stale else K_EXIT_CLEAN
