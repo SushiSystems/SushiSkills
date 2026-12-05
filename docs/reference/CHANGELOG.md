@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-05 — sushisystems-tooling: Made the AGENTS.md block tell an agent to load the skill of every row a task's steps reach, since subagents skipped the commit, page and backlog rows (`CLAUDE_TEMPLATE.md`).
+- 2026-12-05 — sushisystems-tooling: Corrected the claim that sushicore uses the standard library only; it depends on `rich`.
+- 2026-12-05 — humanizer: Said that the language files sit beside `SKILL.md`, where subagents looked under `references/`.
 - 2026-12-05 — sushisystems-tooling: Split the settings run into one module per job: the repository's identity, the settings sync and the agent block (`repository_identity.py`, `settings_sync.py`, `agent_block.py`).
 - 2026-12-05 — sushisystems-tooling: Moved the settings every Sushi repository shares out of SushiSkills' `tools/settings.py` into `shared_settings.py`, which the settings run reads and SushiSkills imports.
 - 2026-12-05 — repository: Removed SushiSkills' own tests and the TEST_PIPELINE design with its open entries B-35 and B-45; the owner holds that tests do not apply to a skill repository (`tools/tests/`, `docs/design/`).

@@ -7,7 +7,8 @@ description: Use in a Sushi Systems repository together with the backlog, design
 
 The doctrine's tooling skills name roles; this page says which tool serves each role at Sushi Systems.
 
-- Shared tooling library: `sushicore`, on Python 3.11 or later with the standard library only
+- Shared tooling library: `sushicore`, on Python 3.11 or later; its one runtime dependency is `rich`, and `typer` is optional. The
+  checkers under `tools/` use the standard library only
   (`tomllib`, never `tomli`).
 - Backlog and design tools: `sushicore`'s commands, `<cli> backlog ...` and `<cli> design ...`
   in a repository with a module CLI, `python -m sushicore.backlog ...` (design the same way) in

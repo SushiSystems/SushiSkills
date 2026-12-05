@@ -11,7 +11,7 @@ Run this pass silently over your draft before it reaches anyone. Three rules:
 2. **Make the subject the thing that acts and the verb what it does.** No hidden verbs, no agentless passives, no "serves as" or "işlevi görmektedir" where "is" or "-dır" is true.
 3. **End when you have said it.** No summary, closing offer, "overall" or "sonuç olarak".
 
-- Read the language file before drafting: `generic_english.md` (default), `generic_turkish.md` (varsayılan), `plain_english.md`, `hood_english.md`, `hood_turkish.md`. Another register only when the owner or task asks.
+- Read the language file before drafting; each sits beside this `SKILL.md`, not under `references/`: `generic_english.md` (default), `generic_turkish.md` (varsayılan), `plain_english.md`, `hood_english.md`, `hood_turkish.md`. Another register only when the owner or task asks.
 - Check every draft against `references/checklist.md`.
 - Per sentence: would a sharp, busy colleague write this, or does it exist to sound thorough? Cut the second kind.
 - Read only each paragraph's first sentence and confirm the argument survives; delete sentences asserting nothing disputable.
