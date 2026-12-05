@@ -21,6 +21,12 @@ Reviews: [examples](references/examples.md).
 - Includes, grouped by hand, blank line between: own header, standard, third-party, other
   modules, this module; angle brackets, path per `repository-layout`. A header forward-declares what it only names by pointer or
   reference (`build-throughput`, boundary 7).
+- Umbrella headers serve consumers outside the repository. Nothing inside includes one, sibling
+  module umbrellas included; a file includes the header that declares each name it uses. Not
+  when: a test whose promise is the umbrella, or an example of a consumer's first program. An
+  umbrella only includes, declares nothing and serves one audience: callers and extenders
+  (kernel templates, dispatch seams) get separate umbrellas, so a costly template is never in a
+  caller's. "The umbrella is simpler in a test" costs a full rebuild per header edit.
 - Class: `public`, `protected`, `private`, data last; constructors, special members, methods in
   the order a caller uses them. One-argument constructors `explicit`. Special members: rule of zero, else all five. `const`, `noexcept` where they hold;
   `[[nodiscard]]` on results and statuses. Base class: virtual or protected destructor, else `final`. Interfaces abstract, no data. Dependencies via the constructor, no global or singleton.

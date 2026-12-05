@@ -30,7 +30,9 @@ fallback where no launcher can be set.
 
 A large template instantiation set or any unit that needs a second compilation pass is
 instantiated in the module that owns it, for the types it supports, and exposed through plain
-functions. Its consumers, tests above all, include declarations, not the body.
+functions. Its consumers, tests above all, include declarations, not the body, and never reach it through
+an umbrella header (`cpp-code-style`, Includes). Review question: if this header changes, which
+units rebuild, and does each one use it?
 
 **Not when:** the body is a template over a user's type that the module cannot list.
 

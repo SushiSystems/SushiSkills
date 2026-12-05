@@ -34,6 +34,8 @@ def main(root: Path, arguments: list[str]) -> int:
         environment = {
             key: value for key, value in os.environ.items() if key not in K_GIT_VARIABLES
         }
+        # A repository in the copy answers a checker that asks git which files exist or are ignored.
+        subprocess.run(["git", "init", "--quiet"], cwd=copy, env=environment, check=True)
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
         command = [sys.executable, "-m", "tools", "check", "--git-root", str(root.resolve())]
         return subprocess.run(command, cwd=copy, env=environment, check=False).returncode
