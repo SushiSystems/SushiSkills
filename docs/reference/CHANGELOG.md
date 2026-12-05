@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-05 — tools: Added a linker that puts every skill in the Claude Code and `~/.agents` skill folders once per machine (`provision/link_skills.py`).
 - 2026-12-05 — sushisystems-tooling: Made the AGENTS.md block carry the skill map, each row naming the doctrine skill and its Sushi pair, so any harness loads a task's skills in one step (`apply_settings.py`, `CLAUDE_TEMPLATE.md`).
 - 2026-12-05 — claude: Cut the session reminder to the doctrine, skill map and excuses under a checked 9000-character budget; the harness cut the longer one to a preview (`hooks/remind_doctrine.py`).
 - 2026-12-02 — sushisystems-tooling: Made the settings run drop from an AGENTS.md without markers every section the block owns, `## Skills` as well as `## Backlog and design` (B-93, `apply_settings.py`).

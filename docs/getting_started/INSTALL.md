@@ -5,8 +5,7 @@ that is checked out; a copied one goes stale.
 
 | Agent | Step |
 | --- | --- |
-| Claude Code | Symlink each folder under `skills/` into `~/.claude/skills/`, and each folder under `sushisystems/` beside them |
-| Codex, Gemini CLI, Copilot CLI | Symlink each folder under `skills/` into `~/.agents/skills/`, and each folder under `sushisystems/` beside them |
+| Claude Code, Codex, Gemini CLI, Copilot CLI | Run `python tools/provision/link_skills.py link` from the repository root once per machine; it links every skill into `~/.claude/skills/` and `~/.agents/skills/`, and `check` names what is missing |
 | Any other agent | Point it at `skills/sushiskills/SKILL.md` from the repository's `AGENTS.md`; that file names the others |
 
 ## Global instructions
