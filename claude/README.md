@@ -24,9 +24,10 @@ on a tool call.
 - `prompt_submit.txt` is one line: the names of the boundaries, the headings of the storage rules
   and the instruction to load the skill the skill map names for the task.
 
-`hooks/remind_doctrine.py write` builds both files from those skills. Its test fails when a file
-no longer matches them, so the check command catches a stale reminder. Run `write` after any
-change to one of the three files, and start a new session to read the result.
+`hooks/remind_doctrine.py write` builds both files from those skills, and
+`hooks/remind_doctrine.py check` exits 1 when a file no longer matches them or the session
+reminder passes its budget. Run `write` after any change to one of the three files, then `check`,
+and start a new session to read the result.
 
 ## Environment of the harness
 

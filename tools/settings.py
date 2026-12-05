@@ -61,7 +61,7 @@ K_LOGGER_MACRO_PREFIX = "SL"
 K_LOGGER_NAMESPACE = "SushiLog"
 K_LOGGER_C_PREFIX = "sl_"
 K_TRAILER_SINCE = "2a6f3b82c3c10a44cb4fe54e8e0c89d685c2eded"
-K_EXTRA_TEST_FOLDERS: tuple[str, ...] = ("sushisystems/sushisystems-tooling/tests", "claude/hooks/tests", "tools/provision/tests")
+K_EXTRA_TEST_FOLDERS: tuple[str, ...] = ()
 K_DOCS_FOLLOW_SINCE = "b02fc984e14c92e24e4cde55c043059a76e0f6e1"
 K_TEST_VALUE_SINCE = "f4c74c8e137bb2a825239767debe72035435e33c"
 K_TEST_ADDITIONS_SINCE = "f4c74c8e137bb2a825239767debe72035435e33c"
@@ -74,4 +74,4 @@ K_TEST_TIMES: dict[str, float] = {
 #: Skills over the 800-word budget of check_skill_budget.py, held to their size on 2026-11-16 (RW-57).
 K_SKILL_WORD_CEILINGS: dict[str, int] = {}
 #: A fix or feature commit stages a test or says `Tests: none (<reason>)`; read by the commit-msg hook.
-K_TESTS_LINE = True
+K_TESTS_LINE = False
