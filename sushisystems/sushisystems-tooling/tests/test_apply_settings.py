@@ -222,3 +222,17 @@ class TestSkillMap(unittest.TestCase):
         self.assertIn(apply_settings.skill_map(), block)
         self.assertNotIn(apply_settings.K_MAP_PLACEHOLDER, block)
 
+
+
+class TestTestTimes(unittest.TestCase):
+    """The per-size test budgets the settings run writes."""
+
+    K_TEST_SIZE = "small"
+
+    def test_a_settings_file_without_test_times_gets_them(self) -> None:
+        names = [name for name, _ in apply_settings.missing_settings("", None)]
+        self.assertIn("K_TEST_TIMES", names)
+
+    def test_a_settings_file_with_test_times_keeps_its_own(self) -> None:
+        names = [name for name, _ in apply_settings.missing_settings("K_TEST_TIMES = {}\n", None)]
+        self.assertNotIn("K_TEST_TIMES", names)
