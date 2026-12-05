@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-12-05 — sushisystems-tooling: Split the settings run into one module per job: the repository's identity, the settings sync and the agent block (`repository_identity.py`, `settings_sync.py`, `agent_block.py`).
+- 2026-12-05 — sushisystems-tooling: Moved the settings every Sushi repository shares out of SushiSkills' `tools/settings.py` into `shared_settings.py`, which the settings run reads and SushiSkills imports.
 - 2026-12-05 — repository: Removed SushiSkills' own tests and the TEST_PIPELINE design with its open entries B-35 and B-45; the owner holds that tests do not apply to a skill repository (`tools/tests/`, `docs/design/`).
 - 2026-12-05 — template: Checked the Rust nextest profile: a `small_` test sleeping 1.5 s times out at 1 s and a `medium_` one passes (B-88, `languages/rust/files/`).
 - 2026-12-05 — checkers: Set `K_TRAILER_SINCE` in Project Rehab and made the Project Rehab and SushiEngine workflows fetch full history, so every repository takes the `Backlog:` line (B-33).

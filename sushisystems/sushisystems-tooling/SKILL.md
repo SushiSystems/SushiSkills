@@ -20,8 +20,8 @@ The doctrine's tooling skills name roles; this page says which tool serves each 
   A shared checker module runs as `python -m sushicore.tools.<area>.<checker>`.
 - Documentation host: `docs.sushisystems.io`, named by `docs/publish.toml`.
 
-`tools/settings.py` sets the constants in `references/settings.md`; SushiSkills' own copy is the
-reference. A repository's `AGENTS.md` carries the block in `CLAUDE_TEMPLATE.md`, between
+`tools/settings.py` sets the constants in `references/settings.md`; the ones every repository
+shares live once in `shared_settings.py` beside this file, which the settings run copies from. A repository's `AGENTS.md` carries the block in `CLAUDE_TEMPLATE.md`, between
 `<!-- agent-block:begin -->` and `<!-- agent-block:end -->`, and the settings run rewrites it each
 time; `CLAUDE.md` holds the line `@AGENTS.md` and the repository's own lines, never a section of
 the block. A repository
