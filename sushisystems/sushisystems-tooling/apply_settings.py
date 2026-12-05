@@ -14,6 +14,10 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from skill_map import K_MAP_PLACEHOLDER, skill_map  # noqa: E402
+
 K_UPSTREAM = Path(__file__).resolve().parents[2]
 K_TEMPLATE = Path(__file__).resolve().with_name("CLAUDE_TEMPLATE.md")
 K_SHARED_NAMES = (
@@ -39,13 +43,12 @@ K_HEADING = re.compile(r"^## .+$", re.MULTILINE)
 K_AGENTS_LINE = "@AGENTS.md"
 K_ALIAS = re.compile(r'^alias\s*=\s*"([^"]+)"', re.MULTILINE)
 K_NAME = re.compile(r'^name\s*=\s*"([^"]+)"', re.MULTILINE)
-K_DOCTRINE_MAP = K_UPSTREAM / "skills" / "sushiskills" / "references" / "skill-map.md"
-K_LAYER_SKILL = K_UPSTREAM / "sushisystems" / "sushisystems-specific" / "SKILL.md"
-K_MAP_PLACEHOLDER = "<skill-map>"
-K_TABLE_ROW = re.compile(r"^\| (?P<task>.+?) \| (?P<skill>.+?) \|(?: (?P<extra>.+?) \|)?$", re.MULTILINE)
-K_NAMED = re.compile(r"`([a-z0-9-]+)`")
+K_CLI_PROJECT = Path("cli") / "pyproject.toml"
+K_SCRIPTS = re.compile(r"^\[project\.scripts\]\n(?P<body>(?:[^\[\n].*\n?)*)", re.MULTILINE)
+K_SCRIPT_NAME = re.compile(r"^([A-Za-z0-9_-]+)\s*=", re.MULTILINE)
 K_EXIT_DONE = 0
 K_EXIT_USAGE = 2
+K_EXIT_STALE = 1
 
 
 def _upstream_values(names: tuple[str, ...]) -> dict[str, object]:
@@ -93,37 +96,6 @@ def apply_to_settings(root: Path) -> list[str]:
         body = "".join(f"{name} = {value!r}\n" for name, value in added)
         path.write_text(text.rstrip("\n") + "\n" + body, encoding="utf-8", newline="\n")
     return [name for name, _ in added]
-
-
-def _table_rows(text: str) -> list[tuple[str, str]]:
-    """Returns the first two cells of each body row of every markdown table in the text."""
-    rows = []
-    for match in K_TABLE_ROW.finditer(text):
-        task, skill = match["task"], match["skill"]
-        if set(task) <= {"-", " "} or not K_NAMED.search(skill + task):
-            continue
-        rows.append((task, skill))
-    return rows
-
-
-def layer_pairs() -> dict[str, list[str]]:
-    """Returns, for each doctrine skill, the Sushi skills ``sushisystems-specific`` loads beside it."""
-    pairs: dict[str, list[str]] = {}
-    for doctrine, sushi in _table_rows(K_LAYER_SKILL.read_text(encoding="utf-8")):
-        for name in K_NAMED.findall(doctrine):
-            pairs.setdefault(name, []).extend(K_NAMED.findall(sushi))
-    return pairs
-
-
-def skill_map() -> str:
-    """Returns the doctrine's skill map as one table whose rows also name each paired Sushi skill."""
-    pairs = layer_pairs()
-    lines = ["| Task touches | Load |", "| --- | --- |"]
-    for task, skill in _table_rows(K_DOCTRINE_MAP.read_text(encoding="utf-8")):
-        names = K_NAMED.findall(skill)
-        names += [paired for name in names for paired in pairs.get(name, [])]
-        lines.append(f"| {task} | {', '.join(f'`{name}`' for name in names)} |")
-    return "\n".join(lines)
 
 
 def claude_block(alias: str | None) -> str:
@@ -182,6 +154,12 @@ def apply_to_agents(root: Path, alias: str | None) -> bool:
     return True
 
 
+def block_is_current(root: Path, alias: str | None) -> bool:
+    """Returns whether a repository's AGENTS.md holds the block this checkout writes today."""
+    path = root / "AGENTS.md"
+    return path.is_file() and marked_block(alias) in path.read_text(encoding="utf-8")
+
+
 def apply_to_claude(root: Path) -> bool:
     """Adds the line ``@AGENTS.md`` to a repository's CLAUDE.md when it lacks it; returns whether it wrote.
 
@@ -207,8 +185,18 @@ def _manifest_value(root: Path, key: re.Pattern[str]) -> str | None:
 
 
 def alias_of(root: Path) -> str | None:
-    """Returns the CLI alias the module manifest of a repository names, or None."""
-    return _manifest_value(root, K_ALIAS)
+    """Returns the CLI alias of a repository, or None when it has no CLI.
+
+    The module manifest names it; a repository without one in its manifest, such as SushiStack,
+    takes the shortest script name its ``cli/pyproject.toml`` installs.
+    """
+    named = _manifest_value(root, K_ALIAS)
+    project = root / K_CLI_PROJECT
+    if named is not None or not project.is_file():
+        return named
+    scripts = K_SCRIPTS.search(project.read_text(encoding="utf-8"))
+    names = K_SCRIPT_NAME.findall(scripts["body"]) if scripts else []
+    return min(names, key=len) if names else None
 
 
 def module_name_of(root: Path) -> str | None:
@@ -221,11 +209,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("root", type=Path)
     parser.add_argument("--alias", help="the CLI alias; read from sushi-module.toml when omitted, and none for a repository without a CLI")
+    parser.add_argument("--check", action="store_true", help="write nothing; exit 1 when the AGENTS.md block is not the one this checkout writes")
     arguments = parser.parse_args(argv)
     if not (arguments.root / "tools" / "settings.py").is_file():
         print("ROOT has no tools/settings.py; create it from the template first", file=sys.stderr)
         return K_EXIT_USAGE
     alias = arguments.alias or alias_of(arguments.root)
+    if arguments.check:
+        current = block_is_current(arguments.root, alias)
+        print("AGENTS.md block: " + ("current" if current else "stale; run without --check"))
+        return K_EXIT_DONE if current else K_EXIT_STALE
     print("settings added: " + (", ".join(apply_to_settings(arguments.root)) or "none"))
     for name in unwritten_settings(arguments.root):
         print(f"{name} not written: set it to the product name the licence blocks use")

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-05 — sushisystems-tooling: Made the settings run read the CLI alias from the shortest script in `cli/pyproject.toml` when the manifest names none, as in SushiStack (B-94, `apply_settings.py`).
+- 2026-12-05 — sushisystems-tooling: Made the settings run write `K_TEST_TIMES` into a repository's settings (B-51, `apply_settings.py`).
+- 2026-12-05 — sushisystems-tooling: Moved the skill map into its own module and added `--check`, which names a repository whose AGENTS.md block is stale (`skill_map.py`, `apply_settings.py`).
 - 2026-12-05 — tools: Added a linker that puts every skill in the Claude Code and `~/.agents` skill folders once per machine (`provision/link_skills.py`).
 - 2026-12-05 — sushisystems-tooling: Made the AGENTS.md block carry the skill map, each row naming the doctrine skill and its Sushi pair, so any harness loads a task's skills in one step (`apply_settings.py`, `CLAUDE_TEMPLATE.md`).
 - 2026-12-05 — claude: Cut the session reminder to the doctrine, skill map and excuses under a checked 9000-character budget; the harness cut the longer one to a preview (`hooks/remind_doctrine.py`).

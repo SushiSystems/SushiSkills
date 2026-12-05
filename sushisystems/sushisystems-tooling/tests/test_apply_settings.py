@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import apply_settings  # noqa: E402
+import skill_map  # noqa: E402
 
 K_SETTINGS = 'K_CLOSED = True\nK_LICENSE_HOLDER = "Kept Holder"\n'
 K_MANIFEST = '[module]\nname = "x"\nalias = "sx"\n'
@@ -212,15 +213,15 @@ class TestSkillMap(unittest.TestCase):
     K_TEST_SIZE = "small"
 
     def test_a_paired_doctrine_skill_brings_its_sushi_skill_in_the_same_row(self) -> None:
-        self.assertIn("`testing`, `sushisystems-testing` |", apply_settings.skill_map())
+        self.assertIn("`testing`, `sushisystems-testing` |", skill_map.skill_map())
 
     def test_an_unpaired_doctrine_skill_stands_alone(self) -> None:
-        self.assertIn("| `humanizer` |", apply_settings.skill_map())
+        self.assertIn("| `humanizer` |", skill_map.skill_map())
 
     def test_the_block_holds_the_map_and_no_placeholder(self) -> None:
         block = apply_settings.claude_block("sx")
-        self.assertIn(apply_settings.skill_map(), block)
-        self.assertNotIn(apply_settings.K_MAP_PLACEHOLDER, block)
+        self.assertIn(skill_map.skill_map(), block)
+        self.assertNotIn(skill_map.K_MAP_PLACEHOLDER, block)
 
 
 
@@ -236,3 +237,30 @@ class TestTestTimes(unittest.TestCase):
     def test_a_settings_file_with_test_times_keeps_its_own(self) -> None:
         names = [name for name, _ in apply_settings.missing_settings("K_TEST_TIMES = {}\n", None)]
         self.assertNotIn("K_TEST_TIMES", names)
+
+
+class TestAliasAndCheck(unittest.TestCase):
+    """The alias read without a manifest, and the check of a written block."""
+
+    K_TEST_SIZE = "small"
+
+    def setUp(self) -> None:
+        self._scratch = tempfile.TemporaryDirectory()
+        self.root = Path(self._scratch.name)
+
+    def tearDown(self) -> None:
+        self._scratch.cleanup()
+
+    def test_a_repository_without_a_manifest_takes_its_shortest_script_name(self) -> None:
+        (self.root / "cli").mkdir()
+        (self.root / "cli" / "pyproject.toml").write_text(
+            '[project.scripts]\nhub = "a:main"\nsushihub = "a:main"\n\n[tool.x]\n', encoding="utf-8")
+        self.assertEqual(apply_settings.alias_of(self.root), "hub")
+
+    def test_a_repository_without_a_cli_has_no_alias(self) -> None:
+        self.assertIsNone(apply_settings.alias_of(self.root))
+
+    def test_a_written_block_is_current_and_an_older_one_is_not(self) -> None:
+        self.assertFalse(apply_settings.block_is_current(self.root, "sx"))
+        apply_settings.apply_to_agents(self.root, "sx")
+        self.assertTrue(apply_settings.block_is_current(self.root, "sx"))
