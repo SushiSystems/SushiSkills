@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-12-05 — template: Checked the Rust nextest profile: a `small_` test sleeping 1.5 s times out at 1 s and a `medium_` one passes (B-88, `languages/rust/files/`).
+- 2026-12-05 — checkers: Set `K_TRAILER_SINCE` in Project Rehab and made the Project Rehab and SushiEngine workflows fetch full history, so every repository takes the `Backlog:` line (B-33).
 - 2026-12-05 — template: Made C++ a template language that copies `tests/support/tolerance.hpp` and the skills `cpp-code-style` names (B-87, `languages/cpp/`).
 - 2026-12-05 — template: Gave Python a `conftest.py` and Rust a nextest profile that end a test at its size's timeout (`languages/python/files/`, `languages/rust/files/`).
 - 2026-12-05 — testing: Wrote where a Rust test's size goes, a `small_`, `medium_` or `large_` name prefix (`references/sizes.md`).
