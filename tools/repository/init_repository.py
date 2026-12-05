@@ -198,6 +198,8 @@ def _base_files(request: Request) -> dict[str, bytes]:
 def _skill_files(languages: Sequence[str]) -> dict[str, bytes]:
     """Returns the copied skills, their licence and the filtered skill map."""
     names = [*K_CORE_SKILLS, *(f"{language}-code-style" for language in languages)]
+    names += [name for language in languages for name in _language_skills(language)]
+    names = list(dict.fromkeys(names))
     files: dict[str, bytes] = {}
     for name in names:
         folder = K_SOURCE / "skills" / name
@@ -220,8 +222,14 @@ def _skill_map(text: str, names: Sequence[str]) -> bytes:
     return ("\n".join([title, "", K_MAP_NOTE.rstrip(), *rest]) + "\n").encode("utf-8")
 
 
+def _language_skills(language: str) -> list[str]:
+    """Returns the skills a language brings beside its code-style skill, from its `skills` file."""
+    listed = K_SOURCE / "template" / "languages" / language / "skills"
+    return listed.read_text(encoding="utf-8").split() if listed.is_file() else []
+
+
 def _language_files(languages: Sequence[str]) -> dict[str, bytes]:
-    """Returns steps.toml and .gitignore extended by each language."""
+    """Returns steps.toml and .gitignore extended by each language, and the files each copies."""
     base = K_SOURCE / "template" / "base"
     steps = (base / "tools" / "steps.toml").read_bytes()
     ignore = (base / ".gitignore").read_bytes()
@@ -229,7 +237,12 @@ def _language_files(languages: Sequence[str]) -> dict[str, bytes]:
         folder = K_SOURCE / "template" / "languages" / language
         steps += b"\n" + (folder / "steps.toml").read_bytes()
         ignore += (folder / "gitignore").read_bytes()
-    return {"tools/steps.toml": steps, ".gitignore": ignore}
+    copied = {
+        key: data
+        for language in languages
+        for key, data in _tree(K_SOURCE / "template" / "languages" / language / "files", "").items()
+    }
+    return {**copied, "tools/steps.toml": steps, ".gitignore": ignore}
 
 
 def _ci_files(languages: Sequence[str]) -> dict[str, bytes]:

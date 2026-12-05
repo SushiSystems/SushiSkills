@@ -9,7 +9,7 @@ command = ["cargo", "clippy", "--workspace", "--all-targets", "--", "-D", "warni
 requires = "Cargo.toml"
 
 [[step]]
-name = "cargo-test"
-command = ["cargo", "test", "--workspace"]
+name = "cargo-nextest"
+command = ["cargo", "nextest", "run", "--workspace"]
 requires = "Cargo.toml"
 test = true

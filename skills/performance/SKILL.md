@@ -38,10 +38,10 @@ project CLI, never the build system; prints numbers and never passes or fails a 
 its input size and build type.
 
 - **Micro:** one unit's time or memory; beside the unit's tests as `benchmark_<name>.cpp`, labelled
-  `benchmark`; run by `<cli> bench`. It gates a change only on a dedicated machine, against that
+  `benchmark`; run by the CLI's `bench`. It gates a change only on a dedicated machine, against that
   machine's baseline and noise, never on a shared runner.
 - **Scenario:** a whole subsystem run with its own `main()`, in `applications/benchmarks/<name>/`,
-  listed in its `README.md`; run by `<cli> bench <name> -- <options>`. One per subsystem (a variant
+  listed in its `README.md`; run by the CLI's `bench <name> -- <options>`. One per subsystem (a variant
   is an option); a meaningful default with no option; every number-changing input is an option;
   reports the median of at least three runs, machine and build, as `<name> <value> <unit>` lines or
   one CSV (`file-formats`); never gates a pull request or release, its numbers go in the release

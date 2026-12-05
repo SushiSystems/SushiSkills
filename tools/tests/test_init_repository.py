@@ -45,7 +45,7 @@ class InitRepositoryTest(unittest.TestCase):
 
     def test_each_language_passes_its_check_unedited(self) -> None:
         """Checks python, rust and no language."""
-        for extra in (("--lang", "python"), ("--lang", "rust"), ()):
+        for extra in (("--lang", "python"), ("--lang", "rust"), ("--lang", "cpp"), ()):
             with self.subTest(extra=extra), tempfile.TemporaryDirectory() as folder:
                 self.target = Path(folder) / "demo"
                 self.assertEqual(0, self.run_init(*extra, "--ci"))
@@ -128,3 +128,21 @@ class InitRepositoryTest(unittest.TestCase):
 
         self.assertIn("`rust-code-style`", text)
         self.assertNotIn("`python-code-style`", text)
+
+    def test_cpp_copies_the_tolerance_helper_and_the_skills_it_names(self) -> None:
+        """Copies tests/support/tolerance.hpp and the skills cpp-code-style cites."""
+        self.run_init("--lang", "cpp")
+
+        self.assertTrue((self.target / "tests" / "support" / "tolerance.hpp").is_file())
+        for name in ("cpp-code-style", "build-throughput", "performance"):
+            self.assertTrue((self.target / "skills" / name / "SKILL.md").is_file(), name)
+
+    def test_each_language_copies_its_test_timeouts(self) -> None:
+        """Copies the conftest.py of Python and the nextest profile of Rust."""
+        for language, path in (("python", "conftest.py"), ("rust", ".config/nextest.toml")):
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                self.target = Path(folder) / "demo"
+                self.run_init("--lang", language)
+
+                self.assertTrue((self.target / path).is_file())
+

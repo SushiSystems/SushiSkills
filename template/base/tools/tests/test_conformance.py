@@ -17,7 +17,7 @@ K_TOOLS = Path(__file__).resolve().parents[1]
 #: The helper where a project copied it, then where the template keeps it.
 K_HELPERS = (
     K_TOOLS.parent / "tests" / "support" / "tolerance.hpp",
-    K_TOOLS.parents[1] / "support" / "cpp" / "tolerance.hpp",
+    K_TOOLS.parents[1] / "languages" / "cpp" / "files" / "tests" / "support" / "tolerance.hpp",
 )
 K_HELPER = next((path for path in K_HELPERS if path.is_file()), None)
 K_LIST = find_conformance(K_TOOLS)

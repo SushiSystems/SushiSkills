@@ -1,0 +1,15 @@
+[[step]]
+name = "cmake-configure"
+command = ["cmake", "-S", ".", "-B", "build", "-G", "Ninja"]
+requires = "CMakeLists.txt"
+
+[[step]]
+name = "cmake-build"
+command = ["cmake", "--build", "build"]
+requires = "CMakeLists.txt"
+
+[[step]]
+name = "ctest"
+command = ["ctest", "--test-dir", "build", "--output-on-failure", "--timeout", "120"]
+requires = "CMakeLists.txt"
+test = true

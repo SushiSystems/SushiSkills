@@ -1,1 +1,4 @@
       - run: rustup component add rustfmt clippy
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest

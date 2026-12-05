@@ -1,0 +1,13 @@
+# The timeout of each test size (the `testing` skill): a test's name opens with small_, medium_ or
+# large_, and one without a size gets the small timeout. A timeout ends a hung case.
+
+[profile.default]
+slow-timeout = { period = "1s", terminate-after = 1 }
+
+[[profile.default.overrides]]
+filter = "test(/(^|::)medium_/)"
+slow-timeout = { period = "10s", terminate-after = 1 }
+
+[[profile.default.overrides]]
+filter = "test(/(^|::)large_/)"
+slow-timeout = { period = "120s", terminate-after = 1 }

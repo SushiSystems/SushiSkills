@@ -51,6 +51,7 @@ boundary in one `medium` class, and the mutants on its changed lines are killed.
 | C++ | The suite name opens with `Small_`, `Medium_` or `Large_`: `TEST(Small_TensorShape, RejectsANegativeExtent)` |
 | Python | `pytest.mark.small`, `medium` or `large` on the test's class, or as `pytestmark` on its file; a `unittest` file that must run without pytest, such as a checker test, sets `K_TEST_SIZE = "small"` at file level, or as a class attribute on the test class, which overrides the file's |
 | TypeScript | The `describe` block's name opens with `small:`, `medium:` or `large:` |
+| Rust | The test function's name opens with `small_`, `medium_` or `large_`: `fn small_rejects_a_negative_extent()` |
 | C# (NUnit, Unity) | `[Category("small")]`, `"medium"` or `"large"` on the fixture class; a GameObject made and destroyed in an EditMode test is `small`, and a `[UnityTest]`, a yielded frame or a test that loads a scene is at least `medium` |
 
 Where a repository wires sizes into its build or test runner, as this paragraph describes, the
@@ -58,7 +59,7 @@ size is read from there and sets the label and the timeout; elsewhere it is read
 Wired, no build file lists suites by
 size. A suite with no size fails the build, and in Python fails collection. In Python the timeout
 comes from `pytest-timeout`, set by the project's `conftest.py` from the size; in TypeScript the test
-configuration sets it from the prefix; in C# the assembly's shared base fixture sets `[Timeout]`.
+configuration sets it from the prefix; in Rust the project's `.config/nextest.toml` sets it from the prefix; in C# the assembly's shared base fixture sets `[Timeout]`.
 
 The rule reaches every test in the repository: `tests/`, `cli/tests/`, `tools/tests/`, a package's
 `__tests__/`, a sub-tree such as `gui/tests/`.
