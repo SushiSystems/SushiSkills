@@ -38,11 +38,11 @@ lists its own tools, `known_findings.toml`, the hooks, and its own checkers at a
 
 ## Hooks
 
-The library's `install-hooks` command points git at the tracked `tools/hooks/`. `pre-commit` runs
-the check command with `--skip-history` on the files the commit will hold, written from the index to a
-temporary folder, so a session's unfinished file cannot refuse another's commit; CI runs the
-checkers that read every commit. `commit-msg` runs the library's commit-message hook, which enforces the
-subject grammar of `commits` and the pages that follow the changed files.
+The library's `install-hooks` command points git at the tracked `tools/hooks/`, which holds
+`commit-msg`. It runs the library's commit-message hook, which enforces the subject grammar of
+`commits`, the pages that follow the changed files and the tests trailer. The checkers run through
+`python -m sushicore.tools check .` and CI. A rule whose result changes with the date, the backlog's
+age limit and the grace of closed work, reports and fails nothing.
 
 ## Known findings
 

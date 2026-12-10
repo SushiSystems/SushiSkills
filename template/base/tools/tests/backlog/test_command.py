@@ -71,14 +71,13 @@ class BacklogCommandTest(unittest.TestCase):
         self.assertEqual((0, "- 2026-12-01 — repository: Fix y (B-1, abc1234).\n"), closed)
         self.assertEqual(K_EMPTY.replace("B-1", "B-2"), text)
 
-    def test_check_fails_a_late_entry(self) -> None:
-        """Exits 1 and names the entry past its limit."""
+    def test_check_passes_a_late_entry(self) -> None:
+        """Exits 0 on an entry past its limit, which `backlog list --late` reports."""
         self.run_command("add", "--priority", "P0", "--title", "Fix z", "--done-when", "z passes")
 
-        code, out = main_on_day(self.root, datetime.date(2026, 12, 4))
+        code, _ = main_on_day(self.root, datetime.date(2026, 12, 4))
 
-        expected = "docs/BACKLOG.md:7: rule_age: B-1 is 3 days old, over 2 for P0\n"
-        self.assertEqual((1, expected), (code, out))
+        self.assertEqual(0, code)
 
 
 def main_on_day(root: Path, today: datetime.date) -> tuple[int, str]:

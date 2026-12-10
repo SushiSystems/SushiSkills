@@ -10,7 +10,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
-from tools import budget, check_command, check_commit_message, pre_commit, run_steps, run_tests
+from tools import budget, check_command, check_commit_message, run_steps, run_tests
 from tools.backlog import command as backlog_command
 from tools.design import command as design_command
 
@@ -19,7 +19,6 @@ K_ROOT = Path(__file__).resolve().parents[1]
 K_COMMANDS: dict[str, Callable[[Path, list[str]], int]] = {
     "check": check_command.main,
     "test": run_steps.main,
-    "pre-commit": pre_commit.main,
     "commit-msg": check_commit_message.main,
     "backlog": backlog_command.main,
     "design": design_command.main,

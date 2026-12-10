@@ -10,10 +10,10 @@ retired, never reused.
 | ID | Role | Required behaviour | Rule in |
 | --- | --- | --- | --- |
 | C1 | Check command | One command runs every checker and the tests; prints only failures; exits 1 on a finding | `project-tools` |
-| C2 | Hooks | Tracked hooks run the check on the staged copy and the commit-message check; installed once per clone | `project-tools`, `commits` |
+| C2 | Hooks | A tracked `commit-msg` hook runs the commit-message check; installed once per clone | `project-tools`, `commits` |
 | C3 | Backlog read | Lists entries, shows one, prints the next by priority and age, lists the open entries on a path | `backlog` |
 | C4 | Backlog write | Adds an entry with ID `B-<n>`, never reused; changes a column; closes an entry and prints its changelog line | `backlog` |
-| C5 | Backlog check | Fails on a malformed or duplicate entry and on an entry past its priority's limit | `backlog` |
+| C5 | Backlog check | Fails on a malformed or duplicate entry; reports an entry past its priority's limit without failing | `backlog` |
 | C6 | Commit subject | Fails a commit whose message breaks the subject grammar | `commits` |
 | C7 | Design read | Lists topics with status, shows one, prints the topic that owns a path | `design` |
 | C8 | Design check | Fails on a topic out of format or a module two topics own | `design` |

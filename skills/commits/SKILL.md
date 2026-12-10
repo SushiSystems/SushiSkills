@@ -32,7 +32,7 @@ line). A change without them is not finished (`documentation`).
 
 A commit message carries no backlog line; committing finished work does not wait on the backlog or on a test run.
 
-- Never skip a hook with `--no-verify`. The hooks are installed once per clone, as the repository's `AGENTS.md` says.
+- Never skip the `commit-msg` hook with `--no-verify`. It is installed once per clone, as the repository's `AGENTS.md` says.
 - A commit that changes what a page describes carries the pages, or a `Docs: <page> unchanged
   (<reason>)` line at the end of the message.
 - A `fix` or `feat` commit stages a test, or carries `Tests: none (<reason>)`.

@@ -9,7 +9,7 @@ without.
 | Row | Role | At Sushi Systems |
 | --- | --- | --- |
 | C1 | Check command | `python -m sushicore.tools check .` |
-| C2 | Hooks | `python -m sushicore.tools install-hooks .`; the pre-commit hook checks the staged copy, the commit-msg hook runs `tools.hooks.commit_msg` |
+| C2 | Hooks | `python -m sushicore.tools install-hooks .`; the commit-msg hook runs `tools.hooks.commit_msg` |
 | C3 | Backlog read | `<cli> backlog list`, `show`, `next`, `here` |
 | C4 | Backlog write | `<cli> backlog add`, `set`, `close` |
 | C5 | Backlog check | `python -m sushicore.tools.documentation.check_backlog`, which runs `backlog check` |

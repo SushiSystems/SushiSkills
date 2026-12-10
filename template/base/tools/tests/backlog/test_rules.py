@@ -65,17 +65,11 @@ class RulesTest(unittest.TestCase):
             check_backlog_text(text, K_TODAY),
         )
 
-    def test_entry_past_its_priority_limit_is_late(self) -> None:
-        """Fails a P1 entry opened 15 days ago and keeps one opened 14 days ago."""
-        text = backlog(
-            "| B-1 | P1 | open | a | b |  |  |  | 2026-11-16 |",
-            "| B-2 | P1 | open | a | b |  |  |  | 2026-11-17 |",
-        )
+    def test_entry_past_its_priority_limit_is_no_finding(self) -> None:
+        """Keeps a P1 entry opened 15 days ago: its age changes with the date, so it only reports."""
+        text = backlog("| B-1 | P1 | open | a | b |  |  |  | 2026-11-16 |")
 
-        self.assertEqual(
-            ["docs/BACKLOG.md:5: rule_age: B-1 is 15 days old, over 14 for P1"],
-            check_backlog_text(text, K_TODAY),
-        )
+        self.assertEqual([], check_backlog_text(text, K_TODAY))
 
     def test_missing_next_id_is_reported(self) -> None:
         """Reports the file without its Next ID line."""

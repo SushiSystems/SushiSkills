@@ -43,7 +43,7 @@ split per person stays a rule of that repository.
 | K1 | SushiCore minimum version | One value: the CLI pin. `K_TOOLING_MINIMUM_VERSION` equals it and a checker compares them. |
 | K2, K3 | Checker list and paths | The standard names no count and no path; `sushisystems-tooling` names the command. |
 | K4 | `backlog close --commit` | Documented. |
-| K5 | Pre-commit hook | Checks the staged copy, which is what the commit records. |
+| K5 | Commit hook | The `commit-msg` hook judges the message; the checkers run through the check command and CI. |
 | K6 | Test timeouts | 1 s, 10 s and 120 s per tier, stated apart from the time budgets of 100 ms, 5 s and 30 s. |
 | K7, K8 | Budget reader, tolerance helper | Shipped by the implementation, never copied into a repository. |
 | K9 | `@see` in the `@file` block | Allowed. |

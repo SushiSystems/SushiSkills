@@ -34,7 +34,7 @@ You are a subagent. These rules hold for this whole task, on top of the task its
 12. Start no process that outlives its tool call. Walk no tree from a shell (`find`, `grep -r`,
     `ls -R`, `Get-ChildItem -Recurse`); search with the Grep and Glob tools, inside your
     repository. Use no `Monitor`, no `run_in_background` and no watch loop. Every shell command
-    ends on its own within 60 seconds, except `git commit`, whose hook may take up to 10 minutes.
+    ends on its own within 60 seconds.
     Dispatch no subagent of your own.
 13. Fix and delete nothing outside your task. Your report always carries the headings "Unlinked
     found", "SOLID breaches" and "Backlog findings", the first two filled as `unlinked-cleanup`

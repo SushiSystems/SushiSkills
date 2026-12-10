@@ -18,7 +18,8 @@ one to make a change pass.
   one settings file; no side effects. A checker never reads a git-ignored file.
 - A checker has tests. Python checkers use the standard library only.
 - Shared checkers that come from a package are changed there; none is copied into `tools/`.
-- Install the git hooks once per clone. A hook is never skipped.
+- Install the `commit-msg` hook once per clone; it is never skipped. The checkers run through the
+  check command and CI.
 - A list of known findings only shrinks, and each of its lines names an open backlog entry. A
   failing test is never listed.
 - Run the check command before reporting finished and before every commit. A claim that it passed

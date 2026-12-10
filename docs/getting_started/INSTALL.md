@@ -16,8 +16,8 @@ per platform is in [`claude/README.md`](../../claude/README.md).
 ## Hooks
 
 In a clone of a repository that carries `tools/hooks/`, run `python -m sushicore.tools install-hooks .`
-once. Git then runs the checkers before each commit and refuses a message whose subject
-breaks the grammar.
+once. Git then refuses a commit message whose subject breaks the grammar. The checkers run through
+`python -m sushicore.tools check .` and CI.
 
 ## What a linked install runs
 

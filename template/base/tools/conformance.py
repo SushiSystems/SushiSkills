@@ -16,7 +16,7 @@ K_NOT_APPLICABLE = "does not apply: "
 #: Each row and what fills it here; a row that does not apply says why.
 K_ROWS: dict[str, str] = {
     "C1": "python -m tools check",
-    "C2": "tools/hooks/pre-commit (python -m tools pre-commit), tools/hooks/commit-msg",
+    "C2": "tools/hooks/commit-msg (python -m tools commit-msg)",
     "C3": "python -m tools backlog next|list|show|here",
     "C4": "python -m tools backlog add|set|close [--commit]",
     "C5": "python -m tools backlog check, run by the check command",

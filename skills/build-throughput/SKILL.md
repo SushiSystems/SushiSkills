@@ -24,7 +24,7 @@ A build setup is engineered once and measured. Full boundaries, defaults and exc
    header line first.
 8. **Implement everything, build once, test once**, after the last line and a green build; never
    per task, module or edit. Fix a build error then, rerun until green. `clang -fsyntax-only` and
-   commit-hook checkers are not builds.
+   the checkers are not builds.
 9. **A build needs the owner's permission.** Single: one run, a rerun included. Standing: the
    session, until revoked. Never inferred or widened; with neither, ask in one line.
 

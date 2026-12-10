@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-10 — claude: The global rule names the commit-msg hook as the one never skipped, and DISPATCH holds `git commit` to the 60-second limit of every shell command (`CLAUDE.md`, `DISPATCH.md`).
+- 2026-12-10 — project-tools: Conformance row C2 asks only for the commit-msg hook, and C5 reports a late backlog entry instead of failing on it (`conformance.md`).
+- 2026-12-10 — sushisystems-tooling: Removed the pre-commit hook from the hook contract and the C2 row; the checkers run through `check` and CI (`checker-contract.md`, `checkers.md`, `settings.md`).
+- 2026-12-10 — template: Removed the pre-commit hook and `python -m tools pre-commit`, and the backlog's age rule no longer fails the check (`base/tools/__main__.py`, `base/tools/backlog/rules.py`).
+- 2026-12-10 — tools: Removed this repository's pre-commit hook (`tools/hooks/`).
 - 2026-12-10 — documentation: An architecture page says only what exists, with no progress, history or plan wording and no design phase (`SKILL.md`, `manual.md`).
 - 2026-12-10 — documentation: Gave the design document six sections, added the phase state `verified` that ships a topic, and made phase ids integers cited as `<TOPIC> phase <n>` (`DESIGN_FORMAT.md`).
 - 2026-12-10 — commits: Removed the `Backlog:` commit line; the backlog closes by its own command, and the template's commit-message check keeps the subject and pages rules (`check_commit_message.py`).

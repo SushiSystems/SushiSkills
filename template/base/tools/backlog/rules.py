@@ -12,7 +12,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tools.backlog.entry import (
-    K_AGE_LIMITS,
     K_COLUMNS,
     K_DONE_WHEN_LENGTH,
     K_TITLE_LENGTH,
@@ -85,16 +84,6 @@ def rule_opened(layout: BacklogFile, today: datetime.date) -> Iterator[Problem]:
             yield Problem(row.line, f"{entry.ident} was opened after today")
 
 
-def rule_age(layout: BacklogFile, today: datetime.date) -> Iterator[Problem]:
-    """Yields a problem for an entry older than its priority's limit."""
-    for row, entry in _entries(layout):
-        if entry.is_late(today):
-            limit = K_AGE_LIMITS[entry.priority]
-            age = entry.age_days(today)
-            message = f"{entry.ident} is {age} days old, over {limit} for {entry.priority}"
-            yield Problem(row.line, message)
-
-
 K_RULES: tuple[Callable[[BacklogFile, datetime.date], Iterator[Problem]], ...] = (
     rule_next_id,
     rule_table,
@@ -102,7 +91,6 @@ K_RULES: tuple[Callable[[BacklogFile, datetime.date], Iterator[Problem]], ...] =
     rule_required_cells,
     rule_unique_ids,
     rule_opened,
-    rule_age,
 )
 
 
