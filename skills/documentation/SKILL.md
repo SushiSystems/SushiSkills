@@ -27,6 +27,7 @@ A false page is a defect of the change that made it false: code, pages, design s
 - A changed public name, signature, header path, command or behaviour: `git grep -n <old name> -- '*.md'`, fix every hit in that commit.
 - Names, paths and examples in a page exist in the source.
 - Edit by replacing: delete the old paragraph, say what is, never what was, drop a section whose subject is gone.
+- An architecture page says only what exists: no progress, history or plans (`landed`, `will`, a phase).
 
 ## Size and one location
 

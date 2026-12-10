@@ -14,7 +14,7 @@ Read from the `documentation` skill before opening a design document or a work f
   | Form | Meaning |
   | --- | --- |
   | `**Status:** Open — <where it stands>` | Intent with work left |
-  | `**Status:** Shipped — <YYYY-MM-DD>` | Built as designed on that date |
+  | `**Status:** Shipped — <YYYY-MM-DD>` | Every phase `verified` or `withdrawn` on that date |
   | `**Status:** Superseded — <YYYY-MM-DD> by <link>` | Replaced by another document |
   | `**Status:** Withdrawn — <YYYY-MM-DD>, <reason>` | Cancelled by the owner |
 
@@ -32,7 +32,7 @@ one field to a line:
 
 | Field | Holds |
 | --- | --- |
-| `**Implements:**` | `TOPIC#PHASE` items, separated by commas, naming phases in the topic's phase table |
+| `**Implements:**` | `TOPIC phase <n>` items, separated by commas, naming phases by their integer id in the topic's phase table |
 | `**Designs:**` | Topics the work touches without carrying out one of their phases, separated by commas |
 
 An audit or a tooling change that serves no design carries neither line. An item whose topic or
@@ -43,8 +43,7 @@ phase does not exist is a finding, so a renamed phase is found where the work ci
 1. **Open.** One folder: `docs/agent/<YYYY_MM_DD>_<WORK_NAME>/`. Before opening, check that no
    open folder already covers the work; if one does, continue it. The folder's first file
    (`SPEC.md`, else `PLAN.md`, else `REPORT.md`) carries a status line in the forms above.
-   One backlog entry serves the folder and cites the folder's first file as its source. The jobs of a plan are rows of the plan and are no entries: every
-   commit that carries one out names the folder's entry in its `Backlog:` line, and the entry
+   One backlog entry serves the folder and cites the folder's first file as its source. The jobs of a plan are rows of the plan and are no entries; the entry
    closes with the folder.
 2. **Work.** The folder holds at most `SPEC.md`, `PLAN.md` and `REPORT.md`. Each is rewritten
    in place as the work moves. A second review round replaces the first `REPORT.md`; it is not

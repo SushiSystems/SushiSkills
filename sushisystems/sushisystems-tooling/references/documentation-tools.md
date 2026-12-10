@@ -4,10 +4,11 @@ Read when a documentation or design checker reports a finding, or before using t
 tool's commands, the generated views, fact markers or the archive tools.
 
 The repository's `design` commands write the document's fixed parts: the title, the status line, the metadata
-lines, the five headings and the phase table. `design new <TOPIC> --modules <paths> --about
+lines, the six headings and the phase table. `design new <TOPIC> --modules <paths> --about
 <text>` is the only way to open a topic; it refuses a module another topic owns, or one inside or
 around it, and names that topic. `design page` and `design phase` add a page or a phase to a topic, and `design
-phase-state` moves a phase and ships the topic when the last one is built. Two topics on one
+phase-state` moves a phase and ships the topic when every phase is `verified` or `withdrawn`. The states are `planned`,
+`building`, `built`, `verified` and `withdrawn`, and the phase ids are the integers 1, 2, 3. Two topics on one
 subject are found with `design overlap` and joined with `design merge <INTO> <FROM>`, which makes
 `FROM` a page of `INTO`, joins the phases and the modules, and rewrites every citation. The prose
 inside the sections is the author's. The commands are in the design tool's own reference.

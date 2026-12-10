@@ -23,6 +23,14 @@ A page does not say `previously`, `no longer`, `used to`, `was renamed`, `former
 `new in v`, `up to v` or `deprecated since`. What changed is in the changelog; a defect that still
 affects a reader is an entry in the backlog.
 
+## Architecture pages say what exists
+
+An architecture page describes the code as it is, in the present tense, and nothing else. It does
+not report progress or history (`landed`, `delivered`, `was added`, `now`, `phase N built`,
+`integrated`) and it does not announce plans (`will`, `planned`, `next`, `later`, `pending`). It
+names no design phase. Work still to do is in the backlog, and intent is in the design topic; a page
+that must mention a missing piece says what the code does today and links the topic.
+
 ## Above the maximum length
 
 | Page | Above its maximum |

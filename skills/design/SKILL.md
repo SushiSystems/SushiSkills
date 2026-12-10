@@ -13,13 +13,15 @@ topic map or the git log, which can be stale. Format: `DESIGN_FORMAT.md` and
 ## The order of work
 
 1. **Before changing a module,** read the topic that owns its path; the change keeps its intent.
-2. **A decision is made** while working: write it into that topic's Decision or Design section
+2. **A decision is made** while working: write it into that topic's Solution or Design section
    in the same commit as the work.
 3. **A new subject** is a new topic only when no topic owns its modules. A new idea about an
    existing topic is a page and a phase of it, never a second topic.
-4. **A phase moves** in the phase table. The topic ships when its last phase is built or
-   withdrawn.
+4. **A phase moves** in the phase table through `planned`, `building`, `built` and `verified`,
+   or to `withdrawn`; `verified` needs a recorded test run or hand check. The topic ships when
+   every phase is `verified` or `withdrawn`.
    <!-- follows: phase-ships-topic -->
+   Phase ids are the integers 1, 2, 3; work says `<TOPIC> phase <n>`.
 5. **Work that carries out a phase** says so in its work folder's `Implements` line.
 6. **The status line** states the document's current state and never its history.
 

@@ -89,6 +89,7 @@ Every view is valid only during the sink call.
 | `bool exchange_log_sink(LogSink&)` | Swaps the sink in and hands the old one back; false, changing nothing, from inside a sink |
 | `void set_log_synchronous(bool)` | `true` waits for the queue, then delivers each record on the calling thread |
 | `bool log_synchronous()` | Returns whether each record reaches the sink before its log call returns |
+| `void shut_down_logging() noexcept` | Stops the logger's thread and delivers the queue before it returns, waiting at most 2 s; a host calls it last in `main()` |
 | `LogSink log_forward_sink()` | Returns a sink that enters another logger's record into this logger's queue |
 | `void log_at(LogLevel, LogCategory, const char* file, int line, std::string_view message)` | Writes one record at the given call site past both level gates, for a handler that reports a failure elsewhere, such as an assertion |
 | `using LogExecutor = Delegate<void(LogTask), 32>` | Runs the delivery of records in place of the logger's own thread |

@@ -10,7 +10,7 @@ folder to learn what one piece of work did.
 | | `docs/design/<TOPIC>/README.md` | `docs/agent/<YYYY_MM_DD>_<WORK_NAME>/` |
 | --- | --- | --- |
 | Answers | What are we building, and why this way? | What did this piece of work do and find? |
-| Holds | The ruling, its reason, the structure, the phases, the open questions | Commit hashes, measurements, review findings, the working record |
+| Holds | The problem, the ruling and its reason, the literature, the structure, the phases, the open questions | Commit hashes, measurements, review findings, the working record |
 | Never holds | A commit hash, a measurement log, a dated narrative of who built what | A decision that outlives the work |
 | Kept | As long as the topic exists | Until closed, then deleted |
 
@@ -26,19 +26,22 @@ copy it.
 **Status:** <one of the four forms of AGENT_WORK.md>
 
 ## Problem
-## Decision
+## Solution
+## Literature review
 ## Design
 ## Phases
 ## Open questions
 ```
 
-- Exactly these five `##` sections, in this order. A section with nothing to say says `None.`
+- Exactly these six `##` sections, in this order. A section with nothing to say says `None.`
 - Headings below `##` are free. A `##` section of any other name is a finding: its content belongs
-  under one of the five, or in a work folder.
-- **Problem** is what is wrong or missing, as a reader who knows nothing of the project meets it.
-- **Decision** is the ruling and the reason for it, in a few lines. The owner's words are written here.
-- **Design** is the structure: interfaces, data, flows, the alternatives set aside and why.
-- **Open questions** are what is undecided. An answered question moves into Decision or Design.
+  under one of the six, or in a work folder.
+- **Problem** is the engineering problem, first, as a reader who knows nothing of the project meets it.
+- **Solution** is the approach chosen and why. The owner's ruling and words are written here.
+- **Literature review** is the published work, prior art and engine practice the solution rests on,
+  with citations. It says what was taken and what was rejected, and why.
+- **Design** is the structure: interfaces, data, flows, the SOLID seams, the alternatives set aside and why.
+- **Open questions** are what is undecided. An answered question moves into Solution or Design.
 
 ## The status line
 
@@ -47,23 +50,25 @@ phase is named by its id in the table below, not described in the status.
 
 ## The phase table
 
-`## Phases` holds one table with the columns `Id`, `Phase` and `State`.
+`## Phases` holds one table with the columns `Id`, `Phase` and `State`. The ids are the plain
+integers 1, 2, 3 in table order. A phase or a plan has no letter code and no nickname. Work refers
+to a phase as `<TOPIC> phase <n>`.
 
 | State | Meaning |
 | --- | --- |
 | `planned` | Not started |
-| `building` | Work is under way |
-| `built` | Merged and working as designed |
+| `building` | Code exists, incomplete or never run |
+| `built` | Complete, but no recorded test run or hand check proves it |
+| `verified` | A recorded test run or hand check proves it |
 | `withdrawn` | Cancelled by the owner |
 
 <!-- fact:begin phase-ships-topic -->
-When every phase is `built` or `withdrawn`, the document's status becomes `Shipped`.
+When every phase is `verified` or `withdrawn`, the document's status becomes `Shipped`.
 <!-- fact:end phase-ships-topic -->
 
 ## The topic and its metadata
 
-The unit of design is the topic: a name that is a module (`AUDIO`, `ECS`) or a subject that spans
-modules (`WEATHER`). A topic has one location, the folder `docs/design/<TOPIC>/`, whose `README.md` is
+The unit of design is the topic: a module (`AUDIO`, `ECS`) or a group of modules (`WEATHER`). A topic has one location, the folder `docs/design/<TOPIC>/`, whose `README.md` is
 the design document. Nothing but `README.md` is directly in `docs/design/`.
 
 Topics have two levels: the topic, and the pages and phases under it. A new idea about an
@@ -82,7 +87,7 @@ one topic, and a path inside a module belongs to the topic that names the deepes
 it. A topic of no module, such as a release, writes `none` and
 carries `**About:**` to say why.
 
-Work refers to a topic through its phase ids; see `AGENT_WORK.md`.
+Work refers to a phase as `<TOPIC> phase <n>`; see `AGENT_WORK.md`.
 
 ## Size
 
