@@ -1,6 +1,6 @@
 ---
 name: backlog
-description: Use when asking what is left, what is next or what is open, when a defect, limitation or missing check turns up, when a piece of work is finished, when picking the next task, and before any commit, to read and write the repository's backlog, in a repository.
+description: Use when asking what is left, what is next or what is open, when a defect, limitation or missing check turns up, when a piece of work is finished, when picking the next task, to read and write the repository's backlog, in a repository.
 ---
 
 # Backlog
@@ -14,15 +14,15 @@ for state, since it can be stale.
 ## The order of a session
 
 1. **Start.** The owner's task first; with none, take the next entry by priority and age. With a
-   task, check whether an entry covers it; the commit names it.
+   task, check whether an entry covers it.
 2. **Before changing a file**, read the open entries on it; they are yours to close.
 3. **A defect turns up.** Add an entry when found: work to build, fix or check, or a
    condition a reader meets, with its origin and workaround. A change opens at most three on its own
    files; the rest is finished or kept in its work folder's entry. A decision entry is the
    owner's.
-4. **Finish.** Close the entry in the same commit, with its changelog line. An entry on a changed
-   file that stays open is named in the `Backlog:` line.
-5. **Every commit** ends with `Backlog: <ID>` or `Backlog: none (<reason>)`.
+4. **Finish.** Close the entry with the backlog's close command, which prints its changelog
+   line. A commit does not wait on it: committing finished work needs no entry and no backlog
+   state, and the close runs on its own.
 
 With several agents, each reports "Backlog findings" and the one that dispatched them writes the
 entries.
@@ -41,7 +41,6 @@ When two fit, take the higher. The one home of the limits: late after the days g
 Each excuse is followed by its answer.
 
 - "I will note it in a commit message, a TODO or memory." Add an entry.
-- "I will close it in a later commit." The same commit.
+- "I will close it later." Close it when the work is finished.
 - "The rest of this change goes in new entries." Three at most; finish it.
 - "I will pick the next task myself." With no owner task, take the next entry.
-- "This commit is too small for an ID." `Backlog: none (<reason>)`.

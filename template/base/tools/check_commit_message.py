@@ -2,7 +2,7 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Checks a commit message: its subject, its Backlog line and the pages it leaves behind."""
+"""Checks a commit message: its subject and the pages it leaves behind."""
 
 from __future__ import annotations
 
@@ -13,9 +13,6 @@ from pathlib import Path
 
 from tools.docs_follow import pages_left_behind, read_descriptions, staged_files
 
-K_BACKLOG_LINE = re.compile(r"^Backlog: (B-\d+(, B-\d+)*|none \(\S.*\))$")
-# Git trailers and the Docs and Tests lines may follow the Backlog line.
-K_TRAILER = re.compile(r"^([A-Za-z-]+-by|Docs|Tests): ", re.IGNORECASE)
 # Git writes these subjects itself.
 K_GENERATED = ("Merge ", 'Revert "', "fixup! ", "squash! ")
 K_TYPES = ("feat", "fix", "refactor", "perf", "test", "docs", "build", "chore")
@@ -23,21 +20,6 @@ K_SUBJECT = re.compile(
     r"^(" + "|".join(K_TYPES) + r")\([a-z0-9][a-z0-9_./-]*\)!?: [a-z0-9`].*[^.\s]$"
 )
 K_SUBJECT_LENGTH = 72
-
-
-def has_backlog_line(message: str) -> bool:
-    """Returns whether the last line, trailers aside, is a Backlog line."""
-    lines = _lines(message)
-    if lines and lines[0].startswith(K_GENERATED):
-        return True
-    content = [line for line in lines if line and not K_TRAILER.match(line)]
-    return bool(content) and K_BACKLOG_LINE.match(content[-1]) is not None
-
-
-def rule_backlog_line(message: str) -> Iterator[str]:
-    """Yields a problem when the message lacks its Backlog line."""
-    if not has_backlog_line(message):
-        yield 'the message must end with "Backlog: B-<n>" or "Backlog: none (<reason>)"'
 
 
 def rule_subject(message: str) -> Iterator[str]:
@@ -53,7 +35,7 @@ def rule_subject(message: str) -> Iterator[str]:
         yield f"the subject has {len(subject)} characters, under {K_SUBJECT_LENGTH} allowed"
 
 
-K_RULES: tuple[Callable[[str], Iterator[str]], ...] = (rule_subject, rule_backlog_line)
+K_RULES: tuple[Callable[[str], Iterator[str]], ...] = (rule_subject,)
 
 
 def check_message(message: str, root: Path, changed: Collection[str]) -> list[str]:

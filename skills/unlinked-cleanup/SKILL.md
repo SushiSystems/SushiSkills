@@ -21,7 +21,7 @@ file another repository reads.
 3. **Delete all of it**: the thing and all that exists only for it (tests, settings, index rows,
    sections, links). An outdated fact is corrected, not deleted.
 4. **Check** fully; fix a failure before the commit, never by restoring half the removal.
-5. **Commit separately**, with `Backlog:` line, subject naming the removal.
+5. **Commit separately**, with a subject naming the removal.
 
 Task first; mid-task finds are asked once, at its end.
 

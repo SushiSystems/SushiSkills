@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks the commit message: its subject, its Backlog line and the pages it leaves behind.
+# Checks the commit message: its subject and the pages it leaves behind.
 export PYTHONDONTWRITEBYTECODE=1
 python=python
 command -v python >/dev/null 2>&1 || python=python3

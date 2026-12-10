@@ -13,7 +13,7 @@ without.
 | C3 | Backlog read | `<cli> backlog list`, `show`, `next`, `here` |
 | C4 | Backlog write | `<cli> backlog add`, `set`, `close` |
 | C5 | Backlog check | `python -m sushicore.tools.documentation.check_backlog`, which runs `backlog check` |
-| C6 | Commit trailer | `python -m sushicore.tools.commits.check_backlog_trailer` and the commit-msg hook |
+| C6 | Commit subject | `python -m sushicore.tools.commits.check_backlog_trailer` and the commit-msg hook |
 | C7 | Design read | `<cli> design list`, `show`, `owner` |
 | C8 | Design check | `python -m sushicore.tools.documentation.check_design_format` and `check_design_topics` |
 | C9 | Docs layout | `python -m sushicore.tools.documentation.check_docs_layout` |

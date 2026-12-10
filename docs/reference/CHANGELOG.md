@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-10 — documentation: An architecture page says only what exists, with no progress, history or plan wording and no design phase (`SKILL.md`, `manual.md`).
+- 2026-12-10 — documentation: Gave the design document six sections, added the phase state `verified` that ships a topic, and made phase ids integers cited as `<TOPIC> phase <n>` (`DESIGN_FORMAT.md`).
+- 2026-12-10 — commits: Removed the `Backlog:` commit line; the backlog closes by its own command, and the template's commit-message check keeps the subject and pages rules (`check_commit_message.py`).
 - 2026-12-05 — cpp-code-style: Added the umbrella header rule: only consumers outside the repository include one, and callers and extenders get separate umbrellas (Includes).
 - 2026-12-05 — template: Made the pre-commit hook create a git repository in the staged copy, so a checker or test that asks git which files exist passes there (`base/tools/pre_commit.py`).
 - 2026-12-05 — sushisystems-tooling: Made the AGENTS.md block tell an agent to load the skill of every row a task's steps reach, since subagents skipped the commit, page and backlog rows (`CLAUDE_TEMPLATE.md`).

@@ -1,6 +1,6 @@
 # Doctrine split
 
-**Status:** Open — SushiCore v0.21.0 carries one B-<n> backlog; its per-size timeouts, the template and the repositories follow (P13 to P15)
+**Status:** Open — SushiCore v0.21.0 carries one B-<n> backlog; its per-size timeouts, the template and the repositories follow (phases 13 to 15)
 **About:** The doctrine in skills/ names no product, company, person or machine; everything specific to Sushi Systems lives under sushisystems/.
 **Modules:** `skills`, `claude`
 
@@ -13,7 +13,7 @@ backlog and design commands), the licence holder, the docs host or a drive path.
 `tools/` call sushicore. A reader or an agent outside Sushi Systems cannot use the doctrine without
 carrying the company with it, and a company rule changes the doctrine's files.
 
-## Decision
+## Solution
 
 Decided by the owner on 2026-10-30.
 
@@ -26,18 +26,22 @@ Decided by the owner on 2026-10-30.
 3. The dependency runs one way: the specific skill builds on the doctrine, the doctrine never names it.
    A checker enforces it.
 4. Backlog and design are used strictly: state from the repository's CLI, entries written only
-   through it, a backlog trailer on every commit, a tracked hook.
+   through it, a tracked hook.
 5. An agent writes nothing to memory unless the owner asks in that message.
 6. A general skill names no engine, vendor, device or build tool. An engine or a device class gets a
    skill of its own, and the language skills name the tools behind the CLI.
-7. A page that falls behind its subject fails the commit that caused it (P9). A manual page names what
+7. A page that falls behind its subject fails the commit that caused it (phase 9). A manual page names what
    it `Describes`, a module README describes its folder, and a commit that changes a described file
    without the page fails in the hook and in CI unless the message says
    `Docs: <page> unchanged (<reason>)`. The failure is an error, not a warning.
 8. A fact quoted in more than one page has one location and a stable id, never a position in a file. A
    verbatim quote is generated from the home between markers and edited only there, like the design
    views. A paraphrase names the fact it follows, so a change to the fact lists every page that
-   cites it. The map is computed by a command from the markers and is never stored (P10).
+   cites it. The map is computed by a command from the markers and is never stored (phase 10).
+
+## Literature review
+
+None.
 
 ## Design
 
@@ -62,34 +66,34 @@ that enforces a company rule moves to `sushisystems/` with the rule.
 ### Rollout
 
 A change to a shared tool is made in SushiCore and reaches the other repositories as the `sushicore` package at the release their CLI pins; a skill reaches them through the install.
-It must not erase a checker a repository changed for itself (backlog entry RW-29), so P8 follows it.
+It must not erase a checker a repository changed for itself (backlog entry RW-29), so phase 8 follows it.
 
 ### Standard and implementations
 
-From P11 on, the skills are the standard, SushiCore its hardened implementation and the template
+From phase 11 on, the skills are the standard, SushiCore its hardened implementation and the template
 its primitive one; see [Standard and implementations](STANDARD_AND_IMPLEMENTATIONS.md).
 
 ## Phases
 
 | Id | Phase | State |
 | --- | --- | --- |
-| P1 | A checker fails when skills/ names a product, company tool, person, host or machine path | built |
-| P2 | The sushisystems/ folder and the sushisystems-specific skill exist and the layout accepts them | built |
-| P3 | Every Sushi Systems rule moved out of skills/ into sushisystems/, the doctrine keeping the neutral rule | built |
-| P4 | Technology rules (Unity, GPU devices, build tools) sit in skills of their own, not inside general skills | built |
-| P5 | tools/ holds no company-specific checker; the repository's backlog and design CLI is a setting | built |
-| P6 | Backlog and design skills, the status-to-command table, the commit trailer and the tracked hook | built |
-| P7 | Memory is written only on the owner's request, stated in claude/CLAUDE.md and DISPATCH.md | built |
-| P8 | The shared tools and skills reach the other repositories without erasing their local rules | built |
-| P9 | Documentation cannot go stale: a change to a documented fact updates every page that links or cites it, enforced by a rule in the hook and in CI | built |
-| P10 | A fact quoted in more than one page has one location with a stable id, a verbatim quote is generated from it, and a command lists who cites it | built |
-| P11 | The standard names roles only and lists them in one conformance list; global CLAUDE.md and DISPATCH.md name no tool | built |
-| P12 | One backlog of B-<n> entries replaces the known-issue and remaining-work split | built |
-| P13 | SushiCore carries every conformance row, hardened, and tests itself against the list | planned |
-| P14 | The template carries every conformance row for a non-Sushi repository, and project-rehab runs it | planned |
-| P15 | Every in-scope Sushi repository passes check on the SushiCore release that carries P13 | planned |
+| 1 | A checker fails when skills/ names a product, company tool, person, host or machine path | built |
+| 2 | The sushisystems/ folder and the sushisystems-specific skill exist and the layout accepts them | built |
+| 3 | Every Sushi Systems rule moved out of skills/ into sushisystems/, the doctrine keeping the neutral rule | built |
+| 4 | Technology rules (Unity, GPU devices, build tools) sit in skills of their own, not inside general skills | built |
+| 5 | tools/ holds no company-specific checker; the repository's backlog and design CLI is a setting | built |
+| 6 | Backlog and design skills, the status-to-command table, the commit-message check and the tracked hook | built |
+| 7 | Memory is written only on the owner's request, stated in claude/CLAUDE.md and DISPATCH.md | built |
+| 8 | The shared tools and skills reach the other repositories without erasing their local rules | built |
+| 9 | Documentation cannot go stale: a change to a documented fact updates every page that links or cites it, enforced by a rule in the hook and in CI | built |
+| 10 | A fact quoted in more than one page has one location with a stable id, a verbatim quote is generated from it, and a command lists who cites it | built |
+| 11 | The standard names roles only and lists them in one conformance list; global CLAUDE.md and DISPATCH.md name no tool | built |
+| 12 | One backlog of B-<n> entries replaces the known-issue and remaining-work split | built |
+| 13 | SushiCore carries every conformance row, hardened, and tests itself against the list | planned |
+| 14 | The template carries every conformance row for a non-Sushi repository, and project-rehab runs it | planned |
+| 15 | Every in-scope Sushi repository passes check on the SushiCore release that carries phase 13 | planned |
 
 ## Open questions
 
 - The marker that gives a fact its id and the marker a quote carries, and which repeated passages
-  of the manual are the first facts to give a home (P10).
+  of the manual are the first facts to give a home (phase 10).

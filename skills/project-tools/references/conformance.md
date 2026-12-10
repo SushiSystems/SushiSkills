@@ -14,7 +14,7 @@ retired, never reused.
 | C3 | Backlog read | Lists entries, shows one, prints the next by priority and age, lists the open entries on a path | `backlog` |
 | C4 | Backlog write | Adds an entry with ID `B-<n>`, never reused; changes a column; closes an entry and prints its changelog line | `backlog` |
 | C5 | Backlog check | Fails on a malformed or duplicate entry and on an entry past its priority's limit | `backlog` |
-| C6 | Commit trailer | Fails a commit whose message lacks `Backlog: B-<n>` or `Backlog: none (<reason>)`, or breaks the subject grammar | `commits`, `backlog` |
+| C6 | Commit subject | Fails a commit whose message breaks the subject grammar | `commits` |
 | C7 | Design read | Lists topics with status, shows one, prints the topic that owns a path | `design` |
 | C8 | Design check | Fails on a topic out of format or a module two topics own | `design` |
 | C9 | Docs layout | Fails on a page outside the tree or not reachable from `docs/README.md` | `documentation` |

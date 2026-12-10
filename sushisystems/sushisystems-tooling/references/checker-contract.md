@@ -42,7 +42,7 @@ The library's `install-hooks` command points git at the tracked `tools/hooks/`. 
 the check command with `--skip-history` on the files the commit will hold, written from the index to a
 temporary folder, so a session's unfinished file cannot refuse another's commit; CI runs the
 checkers that read every commit. `commit-msg` runs the library's commit-message hook, which enforces the
-`Backlog:` line of `commits` and the touched-entry and three-entry rules of `backlog`.
+subject grammar of `commits` and the pages that follow the changed files.
 
 ## Known findings
 
@@ -55,8 +55,6 @@ The file `known_findings.toml` is beside `settings.py`; only the repository chan
 | --- | --- |
 | Periodically, or on request | All ten with `--report`; delete the closed work it lists |
 | Before a backlog migration, and on request | The backlog fact check, `fact-check.md` |
-
-The `Backlog:` line of a commit message is in `commits`.
 
 ## Sushi checker options and moments
 

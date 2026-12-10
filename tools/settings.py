@@ -53,7 +53,6 @@ K_AGNOSTIC_TERMS = "sushisystems/sushisystems-specific/terms.txt"
 K_TECHNOLOGY_EXEMPT: tuple[str, ...] = ("skills/gpu-development", "skills/unity-project-layout", "skills/humanizer")
 K_MODULE_MANIFEST = ""
 K_LICENSE_PROJECT = "SushiSkills"
-K_TRAILER_SINCE = "2a6f3b82c3c10a44cb4fe54e8e0c89d685c2eded"
 K_EXTRA_TEST_FOLDERS: tuple[str, ...] = ()
 K_DOCS_FOLLOW_SINCE = "b02fc984e14c92e24e4cde55c043059a76e0f6e1"
 K_TEST_VALUE_SINCE = "f4c74c8e137bb2a825239767debe72035435e33c"

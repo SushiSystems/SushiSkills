@@ -49,7 +49,7 @@ back.
 What is left, what is next, what is open and what is designed are read with the repository's
 backlog and design commands, named in its `AGENTS.md`, never by reading their files or the git log. Load the `backlog` and
 `design` skills before answering such a question, when a defect turns up, and before finishing a
-piece of work. Every commit ends with its `Backlog:` line, and a commit hook is never skipped.
+piece of work. A commit hook is never skipped.
 
 ## Pace
 

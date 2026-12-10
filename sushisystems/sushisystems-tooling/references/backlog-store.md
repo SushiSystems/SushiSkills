@@ -97,9 +97,8 @@ owner and the date it is fixed by, and whose `Done when` is the test back in the
 - Read the work to take with `backlog next --json`, never by reading the area files.
 - Add what the work found with `backlog add`, and close what it finished with `backlog close`,
   writing the changelog line it prints.
-- Before changing a file, read its open entries with `backlog here <path>`. A commit that changes
-  the `Source` of an open entry closes it or names it in its `Backlog:` line; the commit-msg hook
-  refuses one that does neither.
+- Before changing a file, read its open entries with `backlog here <path>`. A change to the
+  `Source` of an open entry is followed by closing that entry, or by leaving it open on purpose.
 - A commit opens at most three entries on the files it changes. The rest of its own work is
   finished in it, or kept in the one entry of its work folder.
 - A longer explanation goes in the entry's detail file or in the work folder its `Source` cites.

@@ -28,26 +28,13 @@ housekeeping.
 One logical change, its tests, and its documentation (module README, design status, changelog
 line). A change without them is not finished (`documentation`).
 
-## The backlog line
+## Hooks and trailers
 
-Every commit ends with one line, last in the message, naming the entry it serves.
+A commit message carries no backlog line; committing finished work does not wait on the backlog or on a test run.
 
-```
-Backlog: <ID>
-Backlog: <ID>, <ID>
-
-Backlog: none (typo in a comment)
-```
-
-- The ID is an entry open in the parent commit or in this one, so the commit that closes an
-  entry still names it. An open entry on a changed file is closed or named. An amend is judged
-  against the parent of the commit it replaces.
-
-- `none` carries a reason in brackets; no words is a refusal. A release closes no entry and says
-  so. A plan's job is no reason: it serves the work folder's entry.
 - Never skip a hook with `--no-verify`. The hooks are installed once per clone, as the repository's `AGENTS.md` says.
 - A commit that changes what a page describes carries the pages, or a `Docs: <page> unchanged
-  (<reason>)` line after the `Backlog:` line.
+  (<reason>)` line at the end of the message.
 - A `fix` or `feat` commit stages a test, or carries `Tests: none (<reason>)`.
 
 ## Staging

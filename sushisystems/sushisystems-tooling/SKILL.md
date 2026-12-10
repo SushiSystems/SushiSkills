@@ -25,9 +25,8 @@ The doctrine's tooling skills name roles; this page says which tool serves each 
 shares live once in `shared_settings.py` beside this file, which the settings run copies from. A repository's `AGENTS.md` carries the block in `CLAUDE_TEMPLATE.md`, between
 `<!-- agent-block:begin -->` and `<!-- agent-block:end -->`, and the settings run rewrites it each
 time; `CLAUDE.md` holds the line `@AGENTS.md` and the repository's own lines, never a section of
-the block. A repository
-that adopted the `Backlog:` commit line sets `K_TRAILER_SINCE` to the commit after which it
-applies, and its setup command runs `python -m sushicore.tools install-hooks .`.
+the block. A repository's
+setup command runs `python -m sushicore.tools install-hooks .`.
 
 ## What this layer adds to the doctrine skills
 
@@ -36,7 +35,7 @@ Systems these pages say how. Read the one your task touches.
 
 | Page | Adds |
 | --- | --- |
-| `references/backlog-commands.md` | The backlog commands and the `Backlog:` line forms |
+| `references/backlog-commands.md` | The backlog commands and the work-or-issue choice |
 | `references/backlog-store.md` | The store under `docs/backlog/`, its columns, states and areas |
 | `references/design-commands.md` | The design commands |
 | `references/documentation-tools.md` | Generated views, fact markers, archive and documentation checkers |

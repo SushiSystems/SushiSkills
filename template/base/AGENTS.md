@@ -30,7 +30,7 @@ configuration that names a tool this repository lacks does not apply.
 2. Before changing a module, read the design topic that owns it.
 3. A defect or limitation you meet and do not fix gets a backlog row.
 4. Before reporting finished, run the checks and say what was and was not verified.
-5. A commit message ends with `Backlog: B-<n>` or `Backlog: none (<reason>)`.
+5. A commit needs no backlog entry; a finished entry is closed with `python -m tools backlog`.
 
 ## Rules of this project
 

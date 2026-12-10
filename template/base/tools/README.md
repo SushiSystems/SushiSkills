@@ -11,7 +11,7 @@ Python 3.11 or newer, standard library only. Run every command from the reposito
 | `python -m tools backlog next\|list\|show\|here\|add\|set\|close\|check` | Reads and writes `docs/BACKLOG.md`; `close` prints the changelog line |
 | `python -m tools design list\|show\|owner\|check` | Reads the topics under `docs/design/` |
 | `python -m tools pre-commit` | Runs the check on the staged copy; the `pre-commit` hook calls it |
-| `python -m tools commit-msg <file>` | Checks the subject, the `Backlog:` line and the pages that follow the changed files; the `commit-msg` hook calls it |
+| `python -m tools commit-msg <file>` | Checks the subject and the pages that follow the changed files; the `commit-msg` hook calls it |
 | `git config core.hooksPath tools/hooks` | Installs the hooks, once per clone |
 
 A test module sets `K_TEST_SIZE` to `small`, `medium` or `large`; a case without it fails the run.
