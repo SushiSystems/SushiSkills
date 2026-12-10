@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-10 — template: Removed the `--git-root` option of `python -m tools check`, which breaks a caller that passes it; the list is held to the HEAD of the checked folder (`base/tools/check_command.py`).
 - 2026-12-10 — claude: The global rule names the commit-msg hook as the one never skipped, and DISPATCH holds `git commit` to the 60-second limit of every shell command (`CLAUDE.md`, `DISPATCH.md`).
 - 2026-12-10 — project-tools: Conformance row C2 asks only for the commit-msg hook, and C5 reports a late backlog entry instead of failing on it (`conformance.md`).
 - 2026-12-10 — sushisystems-tooling: Removed the pre-commit hook from the hook contract and the C2 row; the checkers run through `check` and CI (`checker-contract.md`, `checkers.md`, `settings.md`).

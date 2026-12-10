@@ -40,18 +40,17 @@ K_CHECKERS: tuple[Callable[[Path], list[str]], ...] = (
 )
 
 
-def run_checkers(root: Path, git_root: Path) -> list[str]:
+def run_checkers(root: Path) -> list[str]:
     """Returns the findings of every checker that the known findings list does not allow."""
     findings = [finding for checker in K_CHECKERS for finding in checker(root)]
-    return apply_known(findings, read_known(root), read_open_ids(root), read_previous(git_root))
+    return apply_known(findings, read_known(root), read_open_ids(root), read_previous(root))
 
 
 def main(root: Path, arguments: list[str]) -> int:
     """Runs the check and returns 1 when a checker or a step failed."""
     parser = argparse.ArgumentParser(prog="python -m tools check")
-    parser.add_argument("--git-root", type=Path, help="the clone whose HEAD the list is held to")
-    options = parser.parse_args(arguments)
-    findings = run_checkers(root, options.git_root or root)
+    parser.parse_args(arguments)
+    findings = run_checkers(root)
     for finding in findings:
         print(finding)
     failed = ["checkers"] if findings else []
