@@ -24,6 +24,11 @@ step. A subagent does the same, since its dispatch sends it to the repository's 
 | `source-comments` | `sushisystems-licence` | The holder, the licence and the licence block in each language |
 | `marketing-copy` | `sushisystems-licence` | How copy names a Sushi product's licence |
 
+## Skill descriptions
+
+The `description` of a skill under `sushisystems/` starts with "Use", followed by when it is
+loaded.
+
 ## The direction of the dependency
 
 The Sushi skills depend on the doctrine. The doctrine names none of them, and

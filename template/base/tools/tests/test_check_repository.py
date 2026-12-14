@@ -41,6 +41,14 @@ class CheckRepositoryTest(unittest.TestCase):
 
         self.assertEqual(1, len(list(rule_skill(Page(K_HERE, "skills/a/SKILL.md", lines)))))
 
+    def test_skill_without_a_description_is_reported(self) -> None:
+        """Reports an empty description and accepts any wording."""
+        empty = ("---", "name: a", "description:", "---")
+        worded = ("---", "name: a", "description: Writes x.", "---")
+
+        self.assertEqual(1, len(list(rule_skill(Page(K_HERE, "skills/a/SKILL.md", empty)))))
+        self.assertEqual([], list(rule_skill(Page(K_HERE, "skills/a/SKILL.md", worded))))
+
     def test_only_a_missing_relative_target_is_reported(self) -> None:
         """Ignores existing files, web links and code spans."""
         line = "[a](__init__.py) [b](no.md) [c](https://example.org) `[d](code.md)`"

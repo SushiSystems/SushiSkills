@@ -6,7 +6,7 @@ a document goes follows the `documentation` skill. Neither is restated here.
 ## Skill files
 
 - `SKILL.md` opens with front matter: `name`, equal to the folder name, and `description`,
-  starting with "Use when".
+  which says what the skill does and when to load it.
 - A skill states rules as tables and short lists. A paragraph explains only what a table cannot.
 - Examples are in fenced blocks and show the rule being kept; a bad example appears only beside
   its good one.

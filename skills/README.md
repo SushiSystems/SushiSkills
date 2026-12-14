@@ -1,7 +1,7 @@
 # skills
 
 Each folder is one rule set. Its `SKILL.md` opens with front matter holding a `name`, equal to
-the folder name, and a `description` that starts with "Use when" and says when to load it. An
+the folder name, and a `description` that says what the skill does and when to load it. An
 agent reads the descriptions first and loads a skill only when its task matches.
 
 | Skill | Covers |

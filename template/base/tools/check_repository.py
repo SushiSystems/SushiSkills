@@ -70,15 +70,16 @@ def rule_changelog(page: Page) -> Iterator[str]:
 
 
 def rule_skill(page: Page) -> Iterator[str]:
-    """Yields a finding when a SKILL.md lacks its name or its trigger."""
+    """Yields a finding when a SKILL.md lacks its name or its description."""
     parts = page.key.split("/")
     if len(parts) != 3 or parts[0] != "skills" or parts[2] != "SKILL.md":
         return
     head = page.lines[:4]
     if f"name: {parts[1]}" not in head:
         yield _issue(page, 2, "rule_skill", f'front matter needs "name: {parts[1]}"')
-    if not any(line.startswith("description: Use ") for line in head):
-        yield _issue(page, 3, "rule_skill", 'description must start with "Use "')
+    prefix = "description:"
+    if not any(line.startswith(prefix) and line[len(prefix) :].strip() for line in head):
+        yield _issue(page, 3, "rule_skill", "front matter needs a description")
 
 
 def rule_links(page: Page) -> Iterator[str]:
