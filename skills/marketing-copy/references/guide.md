@@ -1,50 +1,60 @@
 # Marketing copy: rationale and examples
 
-Read this when a ban or an instruction in `../SKILL.md` needs its reason or an example.
+Read this when a workflow step, boundary, or default in `../SKILL.md` needs its evidence or
+examples. Full citations live in `../research/english_sources.md` and
+`../research/turkish_sources.md`.
 
-## Why the ban
+## Why positioning precedes copy
 
-Readers who believe a brand's copy was written by a model trust the brand less and recommend it
-less, whatever the copy's quality (sources in `../research/english_sources.md`). Investors read
-pitches for a living and spot the pattern fastest. The loss is larger for a young company: it
-has no earlier reputation to offset the lost trust.
+Wynter's 2025–2026 B2B messaging studies found that 98% of buyers say competing vendors sound
+identical, 64% cannot differentiate products from their website copy, and marketing leaders score
+1.86 out of 5 matching anonymized value propositions to brands. Teams fail by polishing slogans
+before locking down April Dunford's five positioning inputs: competitive alternatives, unique
+capabilities, value themes, best-fit customers, and market category. Clarity beats cleverness: a
+buyer who cannot tell what the product is and who it is for within five seconds leaves.
 
-`humanizer` already removes the general tells of generated prose. This skill covers what goes
-wrong only when the text is trying to sell.
+## Why factual copy beats AI-style persuasion
 
-## The ban, with examples
+Kirk & Givi (2025, *Journal of Business Research*) ran seven preregistered experiments showing
+that marketing copy believed to be AI-authored lowers customer loyalty and word-of-mouth through
+lower perceived authenticity and moral disgust. Crucially, that penalty hits **emotional** appeals
+hardest and shrinks sharply on **factual, informational** copy where human ownership is clear.
+Schilke & Reimann (2025) and Klaviyo/Datalily (2025) corroborate the same trust gap. For young
+companies with no legacy reputation, one whiff of generated hype erodes credibility immediately.
 
-- **Slogan rhythm.** "We build. We simulate. We deliver."; "Explore. Create. Discover."
-- **Jargon as decoration.** WGS84 on a hero means something to a handful of engineers and
-   nothing to an investor.
-- **Claims with nothing to picture.** "Next generation", "limitless", "sınırları zorlayan". If the
-   reader cannot see what happens, it says nothing.
-- **The swap test.** Replace the product's name with a competitor's and read the sentence again.
-- **Superlatives.** "Most advanced", "world-class".
-- **Vision standing alone.** The vision is kept whole and never shrunk; the verified fact beside
-   it is what keeps it believable.
+## Voice of Customer (VoC) and the three-part filter
 
-## How to write it instead, in full
+Joanna Wiebe's conversion copywriting method grounds copy in real user phrasing harvested from
+support tickets, issues, interviews, and reviews rather than invented agency language. Pass each
+candidate sentence through Harry Dry's three checks:
 
-1. **Find the one true thing a non-specialist can picture.** "In [Product] you can travel from
-   Pluto to Mercury in milliseconds" needs no background. It comes from the owner, is true, and
-   can be shown in a video.
-2. **Put the evidence next to the claim.** Readers judge by what they see first, so the first
-   screen carries both the claim and its fact.
-3. **Give numbers a referent.** "12 metres of wingspan, 27 hours in the air" (Baykar) works
-   because the reader knows what a metre and an hour feel like. A unit only an engineer knows
-   needs a translation or a different page.
-4. **Name people and dates.** First person, founders by name, what each built, since when. A
-   dated timeline of what shipped gives the reader more than any adjective does.
-5. **Say what is not done.** "Designed, not yet built" beside the thing that is built makes both
-   believable. Two-sided messages raise credibility; one-sided hype lowers it.
-6. **Write for the reader who does not know.** The writer cannot unknow what they know, so they
-   overestimate what the reader shares. Technical depth belongs on pages written for engineers.
+1. **Can I picture it?** Concrete scenes beat abstract claims ("travel from Pluto to Mercury in
+   milliseconds" vs "real-scale simulation").
+2. **Can I falsify it?** A verifiable statement ("12 metres of wingspan, 27 hours in the air",
+   Baykar) can be checked; "world-class" cannot.
+3. **Can nobody else say this? (Swap test)** Put a competitor's name in place; if the line stays
+   true, cut it or add the differentiating fact.
 
-## Naming the licence
+## Answer-engine and AI-search readiness (GEO)
 
-"Open source" and "açık kaynak" promise commercial use, which is why they are wrong for a
-source-available licence.
+Aggarwal et al. (ACM SIGKDD 2024) and 2025–2026 multi-engine citation studies across ChatGPT
+Search, Perplexity, and Google AI Overviews show that keyword stuffing fails, while concrete
+statistics with units, named entities, verifiable links, and self-contained answer passages (clear
+definitions, comparison tables, Q&A) raise citation visibility by up to 40%. What convinces a
+skeptical human buyer is the same structure an answer engine extracts cleanly.
+
+## Credibility patterns that hold up
+
+- **First-screen proof.** Primacy dominates when readers evaluate carefully (Haugtvedt & Wegener
+  1994). Put the concrete proof on the same screen as the headline or vision.
+- **Human-scale referents.** Use metres, milliseconds, hours, or everyday comparisons rather than
+  specialist acronyms (WGS84 belongs on an engineering spec, not a hero).
+- **Named people and dates.** Prepared founders with a dated shipping timeline beat passion claims
+  (Chen, Yao & Kotha 2009; Zed's team page).
+- **Two-sided messages.** Naming what is not yet built ("designed, not yet built") increases
+  credibility over one-sided hype (Eisend 2006).
+- **Exact licence naming.** "Open source" and "açık kaynak" imply OSI-approved commercial rights;
+  calling a source-available or closed product open source destroys technical trust.
 
 ## Language files
 
@@ -53,4 +63,4 @@ source-available licence.
 | `english.md` | English |
 | `turkish.md` | Türkçe |
 
-Each lists that language's marketing clichés and ends with before and after pairs.
+Each holds language-specific clichés, structural traps, and before/after rewrites.

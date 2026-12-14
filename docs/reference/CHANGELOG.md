@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-14 — marketing-copy: Renewed for AI agents with a positioning-first brief, Boundaries/Defaults, AI-trust and GEO citation rules, and 2025–2026 sources (`SKILL.md`, `references/`, `research/`).
 - 2026-12-14 — humanizer: Renewed for AI agents with a fact-first workflow, Boundaries/Defaults, three-axis checklist, Turkish tense and particle rules, and 2025–2026 sources (`SKILL.md`, `generic_turkish.md`, `references/`).
 - 2026-12-10 — template: Removed the `--git-root` option of `python -m tools check`, which breaks a caller that passes it; the list is held to the HEAD of the checked folder (`base/tools/check_command.py`).
 - 2026-12-10 — claude: The global rule names the commit-msg hook as the one never skipped, and DISPATCH holds `git commit` to the 60-second limit of every shell command (`CLAUDE.md`, `DISPATCH.md`).
