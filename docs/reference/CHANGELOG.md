@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-14 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.1 (`shared_settings.py`).
 - 2026-12-14 — model-routing: Named `references/matrix-tables.md` in SKILL.md, which pointed only at the folder (`skills/model-routing/SKILL.md`).
 - 2026-12-14 — template: Dropped the "Use" opening that `rule_skill` asked of a `description`; it now asks only for a non-empty one (`base/tools/check_repository.py`).
 - 2026-12-14 — sushisystems-specific: Moved in the rule that a Sushi skill's `description` starts with "Use" (`SKILL.md`).
