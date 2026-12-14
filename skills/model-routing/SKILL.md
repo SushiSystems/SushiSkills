@@ -6,7 +6,7 @@ description: Use when choosing the model and the effort for a session or a subag
 # Model Routing
 
 Model and effort per work, within the limits in `claude/CLAUDE.md`, "Delegation".
-Detail: `references/`.
+Detail: `references/matrix-tables.md`.
 
 ## Stack and session
 
