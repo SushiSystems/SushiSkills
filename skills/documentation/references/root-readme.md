@@ -12,8 +12,13 @@ knows nothing of the project has, and everything else is a link into `docs/`. It
 3. `## Build`: the commands that build and test it, one block.
 4. `## Status`: what works and what does not yet, in a few lines, linking
    `docs/backlog/README.md`.
-5. `## Documentation`: a link to `docs/README.md`; `docs/CONTRIBUTING.md` for contributors.
-6. `## Licence`: the licence by name, `LICENSE`, and `COMMERCIAL.md` and `NOTICE.md` where they
+5. `## Benchmarks`, only where the repository records measured results in
+   `docs/reference/BENCHMARKS.md`: one line naming the machine, the date, the build and the
+   baseline, or saying which of them the page leaves unrecorded; a table of at most eight rows
+   copied with their numbers from that page; a sentence naming where the project trails its
+   baseline when every row shows a lead; and a link to the page.
+6. `## Documentation`: a link to `docs/README.md`; `docs/CONTRIBUTING.md` for contributors.
+7. `## Licence`: the licence by name, `LICENSE`, and `COMMERCIAL.md` and `NOTICE.md` where they
    exist.
 
 A repository with no code to show, such as SushiSkills, replaces section 2 with a table of

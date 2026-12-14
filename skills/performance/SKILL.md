@@ -50,4 +50,7 @@ its input size and build type.
 A program measuring what a subsystem does, not how fast, is a probe (`testing`); a probe and a
 scenario benchmark may share a name.
 
+Recorded results go in `docs/reference/BENCHMARKS.md`, and the root README shows their headline rows
+(`documentation`, `references/root-readme.md`).
+
 Excuses and folder placement: `references/benchmarks.md`.
