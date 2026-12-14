@@ -1,18 +1,32 @@
 # Humanizer: register and rationale
 
-Read this when a draft feels off, or to choose a register. The rules are in `../SKILL.md`.
+Read this when choosing a register or when a draft still reads flat after the checklist pass. The
+workflow, boundaries, and defaults live in `../SKILL.md`.
 
-## Why
+## Why generated prose triggers skepticism
 
-Generated prose is recognisable not by any one word but by its pattern: it follows an expected
-form instead of stating a fact. A reader who notices that pattern stops trusting the specific
-claims and skims for the gist, so the careful writing is wasted. The vocabulary
-tells go out of date every year or so; the three rules underneath them do not. "Significantly faster"
-and "oldukça hızlı" are opinions, so rule 1 asks for the number.
+LLM post-training (RLHF) rewards safe, polite, high-probability continuations, turning models into
+a stylistic sink (Juzek & Ward 2025; Sourati et al. 2025). Readers spot generated prose less from
+any single word than from low information density, predictable syntactic templates, and flat
+sentence rhythm (Shaib et al. 2025; Roongta et al. 2026). Once a reader detects the template, they
+skim past the real facts.
+
+Vocabulary lists age within a year as model families shift. Structural rules hold across models:
+grounding every paragraph in concrete facts, naming actors and finite verbs, varying rhythm, and
+stopping when the point is made.
+
+## Why positive operators beat raw ban lists
+
+Prompting a model with "do not use X" forces it to activate X in its representation space (the Pink
+Elephant / White Bear effect; Castricato et al. 2024). Models respond to pure ban lists by swapping
+one cliché for a synonym of equal emptiness. Working from a fact inventory, drafting with positive
+structural operators, and running a targeted edit pass (Madaan et al. 2023; Chakrabarty et al.
+2025) produces sharper prose with fewer regressions.
 
 ## Language files
 
-The files are not translations of each other; each language and register has its own tells.
+Each file sits beside `SKILL.md` (not under `references/`). They are built from each language's
+own corpus evidence and style authorities, not translated from one another.
 
 | File | Language | Register |
 | --- | --- | --- |
@@ -22,26 +36,13 @@ The files are not translations of each other; each language and register has its
 | `generic_turkish.md` | Türkçe | Varsayılan: belge, commit, PR, tasarım notu, sohbet yanıtı |
 | `hood_turkish.md` | Türkçe | Sokak, argo ve internet Türkçesi |
 
-Every file ends with before/after pairs. Sources and the corpus evidence behind the word lists
-are in `research/`, one sources file per register.
+Every file ends with before/after pairs. Corpus evidence and full citations live in `research/`,
+one sources file per register.
 
-## The pass
+## Register calibration
 
-Write the draft, then reread it against the checklist for its language. Most drafts need a
-few cuts and one or two restructured sentences, not a rewrite. `checklist.md` lists the
-tells (openers, filler connectives, copula avoidance, em dashes, closings and the rest); read it
-with the language file on the first draft of a session. The two structural checks catch what no
-word list does.
-
-## Register
-
-A commit message is terser than a design note; a chat reply looser than a PR description; a
-guide speaks to *you*, an architecture chapter describes what *the renderer* does. The tells
-apply everywhere. The hood registers exist for when informal speech is the job, and their own
-files say how to do it without mockery. The goal is not to sound human; it is to say the true thing
-once, in the plainest words that state it, so that the reader gets the point without extra words.
-
-## Uncertainty
-
-Qualifiers added to every sentence read as evasion; confident claims about unchecked
-things read as lying. Both are failures of the same rule.
+A commit message is terser than a design note; a chat reply is looser than a PR description; a guide
+addresses *you*, while an architecture chapter describes what *the renderer* does. The structural
+boundaries apply across all of them. Generic registers stay plain and direct without forced
+warmth, banter, or slang. The hood registers exist only for tasks that explicitly call for informal
+speech.

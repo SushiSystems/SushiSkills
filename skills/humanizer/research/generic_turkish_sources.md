@@ -1,6 +1,7 @@
 # Türkçe kaynaklar
 
-Literatür taraması 2026-08-28. `../generic_turkish.md` içindeki kurallar bunlara dayanır.
+Literatür taraması 2026-08-28; yapay zekâ ajanları ve güncel modeller için 2026-12-14'te
+güncellendi. `../generic_turkish.md` içindeki kurallar bunlara dayanır.
 
 ## TDK ve mevzuat
 1. TDK, Noktalama İşaretleri — tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/ (uzun çizgi yalnız konuşma çizgisi; virgülün konmadığı yerler; kısa çizgi bitişik ara söz)
@@ -38,6 +39,9 @@ Literatür taraması 2026-08-28. `../generic_turkish.md` içindeki kurallar bunl
 27. "Algoritmik Panoptikon" — yazaboza.com.tr (Türkçede yanlış pozitif mekaniği)
 28. TÜBİTAK Bilim Genç, AI metni tespiti
 29. JGTTR, dedektör yanlılığı — dergipark.org.tr/tr/pub/jgttr/article/1859320
+30. DergiPark 2024–2026 Türkçe yapay zekâ metin tespiti çalışmaları (BERTurk tabanlı çok modelli sınıflandırıcılar, GPT-4o / Claude / Gemini / DeepSeek metinlerinde %97–98 F1): yüksek akıcılığa karşın insan metnine göre daha düşük sözcük çeşitliliği oranı (type-token ratio), sınırlı deyim/ikileme yelpazesi ve giriş/sonuç bölümlerinde yoğunlaşan kalıp bağlaçlar — dergipark.org.tr.
+31. Türkiye Ulusal Derlemi (TUD) ve DergiPark bağdaşıklık / söylem belirleyicisi çalışmaları (2024–2026) — dergipark.org.tr. Yaşayan Türkçe bağlaç (`ama, çünkü, oysa, yine de, zaten, üstelik`) ve edatların (`gibi, kadar, için, göre, rağmen, diye, bile`) metin bağdaşıklığı (cohesion) ve edimsel akıcılıktaki rolü; yapay zekâ Türkçesinin bürokratik kalıp ile bağlayıcısız tutukluk arasında sıkışması.
+32. ÇEVBİR ve Necmiye Alpay (*Türkçe Sorunları Kılavuzu*, *Dilimiz, Dillerimiz*) — cevbir.org.tr, dergipark.org.tr. İngilizce `and` bağlacının her bağlamda "ve"ye çevrilmesinin yarattığı "ve enflasyonu"; zıtlık bildiren `and` yapılarının Türkçede "ama / oysa" ile kurulması ve "ama"nın yaşayan karşıtlık bağlacı olarak önceliği.
 
 ## Teknik dokümantasyon ve terim
 30. WordPress.com Türkçe Stil Kılavuzu — translate.wordpress.com/glossaries-and-style-guides/turkish-style-guide/ (Tıklayın; düğme)

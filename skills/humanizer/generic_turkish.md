@@ -33,9 +33,17 @@ kalıplarının çevirisi. Aşağıdaki kurallar bu üçünü hedefler.
   "Belirtmek gerekir ki / açıktır ki / unutulmamalıdır ki" ile açılan cümle ve -dığını ile
   kurulabilecek nesne cümlesinde "ki" gider: "anlamıştı ki doğru değildi" → "doğru olmadığını
   anlamıştı".
-- **"ve" ile "ile".** "ile" cümle bağlamaz, yalnız sözcük ve öbek bağlar. Aynı öznenin iki
-  eylemini -ıp / -arak bağlar, "ve" değil; listede "ve" yalnız son ögeden önce durur. "ve/veya"
-  belirsizliği çözmez; "veya" ya da "en az biri".
+- **"ve" enflasyonu ve "ile".** İngilizcedeki her `and` sözcüğünü "ve" diye aktarmak Türkçede
+  çeviri kokan "ve" enflasyonu yaratır (Alpay; ÇEVBİR). Aynı öznenin ardışık iki eylemini `-ıp` /
+  `-arak` ya da virgülle bağla, "ve" ile değil; zıtlık taşıyan iki yargıyı ("testler geçti ve
+  üretim yine de düştü") "ve" ile değil **"ama"** ile kur. Tek cümlede iki "ve" geçiyorsa birini
+  kes ya da cümleyi böl. "ile" cümle bağlamaz, yalnız sözcük ve öbek bağlar; listede "ve" yalnız
+  son ögeden önce durur. "ve/veya" belirsizliği çözmez; "veya" ya da "en az biri".
+- **"ama" varsayılan karşıtlık bağlacıdır.** Modeller "ama"yı fazla yalın bulup her zıtlıkta
+  "ancak / fakat / bununla birlikte / öte yandan" yazar. Yaşayan Türkçede hem cümle ortasında
+  virgülden sonra hem cümle başında keskin dönüş için "ama" doğaldır; "ancak" ve "fakat" yalnız
+  çeşitlilik için araya serpiştirilir. İkili karşıtlık yinelemesi yapma ("ama buna rağmen",
+  "ancak öte yandan").
 - **"olup" ile iki yargıyı tek cümleye sıkıştırma.** Nokta koy.
 - **Nedensellik.** Neden yan cümledeyse `-dığı için` / `-dığından`; ad öbeğiyse `nedeniyle`
   (yansız), `sayesinde` (olumlu), `yüzünden` (olumsuz); amaçsa `için`. "Bu nedenden dolayı" ve
@@ -91,12 +99,16 @@ PR'da, tasarım notunda, sohbet yanıtında devrik cümle yok. Yüklem sonda.
   bırakır. Tek meşru yeri: fail gerçekten ilgisiz ya da bağlamdan belli ("Tampon her karede
   sıfırlanır"). Fail bir modülse etken yaz. "X tarafından Y-ildi" İngilizce "by" çevirisidir; fail
   zaten söyleniyorsa edilgenin kazancı yok.
-- **-ir varsayılan, -iyor gözlem, -mektedir neredeyse hiç.** `-mAktA` mastar + bulunma hâlidir;
-  eylemi bir duruma çevirir; cümle hareket yerine durum bildirir ve faili belirsizleştirir. "Sürerlik bildirir" gerekçesi
-  ölçülemiyor ("üç yıldır çalışıyorum" ile "çalışmaktayım" arasında fark yok); geriye yalnız
-  bürokratik ton kalıyor. Kural, sözleşme, değişmez davranış → -ir. Ölçüm ve gözlem → -iyor.
-- **-mektedir tekdüzeliği Türkçeye özgü en güçlü tik.** Her cümle aynı ekle bitince kafiye oluşur.
-  Giderme yolu ek çeşitliliği: -ir, -iyor, -di, isim cümlesi (yüklem ad ya da sıfat), eksiltili
+- **-yor ile -ir harmanı; -mektedir neredeyse hiç.** `-mAktA` mastar + bulunma hâlidir; eylemi bir
+  duruma çevirir ve bürokratik ton verir ("üç yıldır çalışıyorum" ile "çalışmaktayım" arasında
+  sürerlik farkı yok). Ancak `-mektedir` kaldırıldığında modeller bu kez her cümleyi geniş zamanla
+  (`-r / -ir / -ar`) bitirme eğilimine girer; art arda geniş zaman dizisi metni ders kitabı ya da
+  masal tonuna çeker. Doğal Türkçede şimdiki zaman (`-yor`) ile geniş zaman (`-r`) birlikte
+  harmanlanır: güncel işleyiş, gözlem, yaşayan alışkanlık ve ürünün bugün yaptıkları için `-yor`;
+  değişmez kural, sözleşme ve kısa genel yargılar için `-r` kullanılır.
+- **Ek tekdüzeliği Türkçeye özgü en güçlü tik.** Her cümlenin `-mektedir` ile ya da art arda
+  beş-altı cümlenin geniş zamanla (`-r`) bitmesi aynı mekanik kafiyeyi üretir. Giderme yolu ek
+  çeşitliliği: `-yor` ile `-r` dengesi, `-di`, isim cümlesi (yüklem ad ya da sıfat), eksiltili
   cümle, iki noktayla açılan liste. Devrik cümleyle giderme; kafiye gider, yerine başka bir tik gelir.
 
 > Önce: Şirket 2020 yılında kurulmuştur. Merkezi İstanbul'da bulunmaktadır. Elli kişilik bir
@@ -150,14 +162,26 @@ PR'da, tasarım notunda, sohbet yanıtında devrik cümle yok. Yüklem sonda.
   Teknik paragraf konu cümlesiyle açılır; sona saklanan genelleme deneme içindir, belge için
   değil. Kabul testi: paragrafların yalnız ilk cümlelerini okuyan biri argümanı çıkarabilmeli.
 - **Bağlaç fazlalığı.** "Bu bağlamda, bu doğrultuda, bu çerçevede, bununla birlikte, öte yandan,
-  dahası, ek olarak, üstelik, ne var ki, sonuç olarak, özetle, genel olarak, nihayetinde" —
-  paragraf başına en çok bir tane. Ölçülebilir test: Türkçe sıklık derlemlerinde "ama" ilk 25'te,
+  dahası, ek olarak, ne var ki, sonuç olarak, özetle, genel olarak, nihayetinde" — paragraf
+  başına en çok bir tane. Ölçülebilir test: Türkçe sıklık derlemlerinde "ama" ilk 25'te,
   "bununla birlikte" ve "öte yandan" ilk 50'de yok. Metinde "bununla birlikte" sayısı "ama"
   sayısını geçiyorsa metin insan Türkçesinin istatistiğine aykırı.
+- **Yaşayan edat ve bağlaçları kesme.** Bürokrasi bağlaçları ile boş ilgeç çerçeveleri
+  ("kapsamında, çerçevesinde, noktasında") temizlenince modeller çoğu kez aşırı tepki verip tüm
+  bağlayıcıları atar; metin kesik, bağdaşıklığı zayıf kısa cümle yığınına döner (TUD ve DergiPark
+  bağdaşıklık çalışmaları). Doğal Türkçede düşünceyi birbirine bağlayan yaşayan **bağlaçlar**
+  (`ama, çünkü, oysa, yine de, üstelik, hatta, zaten, gerçi, demek ki, hem…hem`) ve **edatlar**
+  (`gibi, kadar, için, göre, rağmen, karşın, diye, bile, beri, ancak, yalnız`) yerli yerinde
+  kullanılır. Kural: boş bürokratik kalıbı at, mantıksal ya da edimsel bağı kuran kısa Türkçe
+  edat ve bağlacı kullan.
+- **Eklemeli `da/de` paragraf açılışları.** Dolgu bağlaçlar kesilince model art arda paragrafları
+  "X da aynı...", "Başka bir engel de...", "...lerden biri de..." diye açar. İki paragraftan fazla
+  yineleme şablondur; paragrafı doğrudan özne, sahne ya da neden-sonuç bağıyla aç.
 - **"Sadece X değil, aynı zamanda Y."** "Not only … but also" makine çevirisi. Türkçenin araçları
   zaten var: üstelik, dahası, hem … hem de, bununla kalmayıp. Benzer kalıplar: "yalnızca bir araç
-  değildi, bir dönüşümün başlangıcıydı"; "Tek başına yeterli değil. Kültür gerekiyor."; "Ne hız.
-  Ne fiyat. Sadece güven." Test: metindeki "değil" sayısı üçü geçiyorsa kalıp sabit şablona dönüşmüş.
+  değildi, bir dönüşümün başlangıcıydı"; "X yalnızca A'yı etkilemez, B'yi de ..."; "X olmaktan
+  çıkıp Y'ye dönüşür"; "Tek başına yeterli değil. Kültür gerekiyor."; "Ne hız. Ne fiyat. Sadece
+  güven." Test: metindeki "değil" sayısı üçü geçiyorsa kalıp sabit şablona dönüşmüş.
 - **Simetrik üçlü.** "hızlı, güvenli ve ölçeklenebilir" makine listesi. İnsan listesi ya üç öğeyi aşar
   (dört-beş öğe, bakışımsız) ya örnekleyip kesilir. Yaklaşıklık sayı ikilisiyle: "üç beş
   kelime", "sekiz on kişi"; "yaklaşık 8-10 kişi" değil.
