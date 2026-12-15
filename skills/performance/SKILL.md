@@ -20,15 +20,16 @@ For any per-frame, per-element or per-sample path:
 
 ## Measured, always
 
-An optimisation is a claim and needs evidence.
+An optimisation is a claim and needs evidence, taken as `references/measurement.md` says: sample
+count, spread, correctness check and when a difference counts.
 
-1. Measure first: same machine, build type and input, at least five runs.
+1. Measure first.
 2. Change one thing.
 3. Measure again the same way.
 4. The commit is `perf(scope): ...`, its body giving both numbers with spread:
-   `step: 4.12 ms ± 0.05 → 2.87 ms ± 0.04 (6 runs, release build, 10 000 bodies)`.
+   `step: 4.12 ms (4.08–4.17) → 2.87 ms (2.84–2.91) (15 samples, release build, 10 000 bodies)`.
 
-An optimisation that does not move the number is reverted, not kept "because it cannot hurt". One
+An optimisation whose gain is noise is reverted, not kept "because it cannot hurt". One
 that costs readability must buy a gain worth the cost.
 
 ## Benchmarks
@@ -43,14 +44,14 @@ its input size and build type.
 - **Scenario:** a whole subsystem run with its own `main()`, in `applications/benchmarks/<name>/`,
   listed in its `README.md`; run by the CLI's `bench <name> -- <options>`. One per subsystem (a variant
   is an option); a meaningful default with no option; every number-changing input is an option;
-  reports the median of at least three runs, machine and build, as `<name> <value> <unit>` lines or
+  reports its samples (`references/measurement.md`), machine and build, as `<name> <value> <unit>` lines or
   one CSV (`file-formats`); never gates a pull request or release, its numbers go in the release
   report.
 
 A program measuring what a subsystem does, not how fast, is a probe (`testing`); a probe and a
 scenario benchmark may share a name.
 
-Recorded results go in `docs/reference/BENCHMARKS.md`, and the root README shows their headline rows
-(`documentation`, `references/root-readme.md`).
+Recorded results go in `docs/reference/BENCHMARKS.md`, published as `references/recorded-results.md`
+says, and the root README shows their headline rows (`documentation`, `references/root-readme.md`).
 
 Excuses and folder placement: `references/benchmarks.md`.

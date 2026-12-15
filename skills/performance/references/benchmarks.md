@@ -1,7 +1,7 @@
 # Performance: benchmarks and excuses
 
-Read this when writing or placing a benchmark or when a perf claim comes without numbers. The rules are in
-`../SKILL.md`.
+Read this when placing a benchmark or when a perf claim comes without numbers. The rules are in
+`../SKILL.md`, `measurement.md` and `recorded-results.md`.
 
 ## Where a benchmark goes
 
@@ -17,6 +17,6 @@ different folders and run through different commands.
 ## Excuses
 
 - "This is obviously faster." → measure it.
-- "One run was enough." → five.
+- "One run was enough." → one run cannot show its own noise; see `measurement.md`.
 - "I measured in debug." → the build type used for shipping.
 - "While I was there I also optimised the neighbour function." → one change per measurement.
