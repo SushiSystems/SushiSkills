@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-15 — dependencies: Pinned sushicore to exactly 0.25.4, so a new sushicore release no longer changes the checkers CI runs here (`.github/workflows/ci.yml`).
 - 2026-12-15 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.4 (`shared_settings.py`).
 - 2026-12-15 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.3 (`shared_settings.py`).
 - 2026-12-15 — performance: Pointed recorded results to `docs/reference/BENCHMARKS.md` and the root README's headline rows (`SKILL.md`).
