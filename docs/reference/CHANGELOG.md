@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-15 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.4 (`shared_settings.py`).
 - 2026-12-15 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.3 (`shared_settings.py`).
 - 2026-12-15 — performance: Pointed recorded results to `docs/reference/BENCHMARKS.md` and the root README's headline rows (`SKILL.md`).
 - 2026-12-15 — documentation: Added a Benchmarks section to the root README for a repository that records measured results (`root-readme.md`).
