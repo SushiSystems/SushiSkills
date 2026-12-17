@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-17 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.8 (`shared_settings.py`).
 - 2026-12-17 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.7 (`shared_settings.py`).
 - 2026-12-15 — performance: Set the standard for measuring and publishing performance numbers (`references/measurement.md`, `references/recorded-results.md`).
 - 2026-12-15 — dependencies: Pinned sushicore to exactly 0.25.4, so a new sushicore release no longer changes the checkers CI runs here (`.github/workflows/ci.yml`).
