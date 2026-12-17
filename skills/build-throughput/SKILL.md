@@ -17,8 +17,8 @@ A build setup is engineered once and measured. Full boundaries, defaults and exc
    repository names another); jobs come from measured peaks and free memory at start.
 4. **A build change carries its numbers** (`performance`).
 5. **Run everything through the CLI** (`sushiskills`, default 2).
-6. **One copy of the build code**: tree rule, gate, launcher entries, report come from the shared
-   tooling library.
+6. **One copy of the build code**: tree rule, gate, launcher entries, report and build-system
+   policy modules come from the shared tooling library.
 7. **A dependency is public only when a public header needs the whole type** (value, member,
    base class, inline body). Else forward-declare, include in sources, keep it private; name the
    header line first.
@@ -35,7 +35,10 @@ Each holds unless its "not when" applies; read its entry in
 
 - Measure first; admit jobs by measured peak, never a constant `-j`.
 - Code with a large compile cost is compiled once, in the module that owns it.
-- Debug information sized to its use; debug links what Release links.
-- A compiler cache for deterministic units only; unity batches for test targets.
+- Compile each source once per build; keep standalone header checks opt-in.
+- Share precompiled headers across flag-compatible targets; never rebuild one per target.
+- Debug information sized to its use; debug links what Release links; no LTO on debug or tests.
+- A compiler cache provisioned by setup for deterministic units; unity batches for test targets.
+- Stage runtime libraries once per output directory; preserve unchanged public header timestamps.
 - Secondary products share the engine's tree unless they need other flags.
 - The platform's own costs (Windows scanning exclusions).

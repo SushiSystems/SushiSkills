@@ -17,6 +17,9 @@ for memory, is slower than one that ran fewer jobs.
   busy one.
 - **A build change carries its numbers.** A change made to build faster or with less memory is a
   performance claim.
+- **One copy of the build code.** Hand-rolled copies of linker selection, ABI pinning, debug info,
+  precompiled headers or device-target flags drift across repositories; one missing flag or leaked
+  public link option silently multiplies build times across every downstream repository.
 - **A public dependency.** A public edge hands its include directories to every module above,
   transitively. A change to the lower module's headers then recompiles all of them, and the
   first build after the dependency is added recompiles most of the tree.
@@ -37,13 +40,25 @@ for memory, is slower than one that ran fewer jobs.
   the rest of the time. After the passing window the queue is served in arrival order, so no unit waits forever.
 - **Code with a large compile cost is compiled once.** A header-only body is compiled, for every target, in every unit
   that uses it; a test file then costs minutes and gigabytes.
+- **Compile each source once; gate header checks.** Compiling identical sources for both a shared
+  and a static target doubles compile time, and unconditional per-header check units can reach
+  nearly half of every development and package build.
+- **Shared precompiled headers.** Giving every test library its own precompiled header builds
+  dozens of identical copies of the same standard headers; reusing one donor per flag group pays
+  that compile once.
 - **Debug information sized to its use.** Full debug information multiplies object size,
-  compile memory and link time on template-heavy code.
+  compile memory and link time on template-heavy code, and link-time optimisation on test binaries
+  pays whole-program link cost for code that never ships.
 - **Debug links what Release links.** The libraries below a repository are consumed as Release
   packages; a debug C runtime would need a debug build of the whole stack beneath it and would
   mismatch the packages' heaps. Memory errors are the sanitizer tree's job.
-- **A compiler cache.** Branch switches, reconfigures and clean builds then pay only for what
-  changed; a wrong hit on a bundled object is a defect at run time that no build step reports.
+- **A compiler cache.** Branch switches, reconfigures, package hashes and clean builds then pay
+  only for what changed; if setup does not provision the cache tool, every repository quietly runs
+  uncached. A wrong hit on a bundled object is a defect at run time that no build step reports.
+- **Stage runtime dependencies once; preserve unchanged headers.** Per-executable post-build
+  scanners add seconds to every link and race when parallel links share an output folder;
+  overwriting unchanged public headers during a local package reinstall forces every consumer above
+  that package to recompile.
 - **Batches for test targets.** Each test file reparses the test framework and the headers it
   tests; batching removes most of that.
 - **Secondary products share the tree.** A second tree recompiles every library for nothing and

@@ -42,3 +42,4 @@ Systems these pages say how. Read the one your task touches.
 | `references/checkers.md` | The SushiCore command for each conformance row |
 | `references/checker-contract.md` | The checker contract, hooks and known findings |
 | `references/fact-check.md` | The backlog fact check |
+| `references/cmake-build.md` | Shared `SushiBuild` CMake modules, SYCL toolchain gotchas, `build_gate` and `ccache` |

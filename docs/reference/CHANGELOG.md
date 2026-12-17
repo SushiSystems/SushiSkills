@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-17 — build-throughput: Extended boundary 6 to shared build modules and added defaults for single-compile sharing, opt-in header checks, reused PCH, non-test LTO and runtime staging (`SKILL.md`, `references/`).
+- 2026-12-17 — gpu-development: Added defaults for private shared-library device links, host-header separation, shared-library test linking, bounded link jobs and per-type kernel splits (`SKILL.md`, `references/rationale.md`).
+- 2026-12-17 — sushisystems-tooling: Documented the shared `SushiBuild` CMake policy, measured intel-llvm and Windows SYCL constraints, `build_gate` consistency and `ccache` provisioning (`SKILL.md`, `references/cmake-build.md`).
 - 2026-12-17 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.8 (`shared_settings.py`).
 - 2026-12-17 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.25.7 (`shared_settings.py`).
 - 2026-12-15 — performance: Set the standard for measuring and publishing performance numbers (`references/measurement.md`, `references/recorded-results.md`).

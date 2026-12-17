@@ -36,14 +36,37 @@ units rebuild, and does each one use it?
 
 **Not when:** the body is a template over a user's type that the module cannot list.
 
+## Compile each source once; gate header checks
+
+When one build produces both a shared and a static library over the same internal implementation,
+compile visibility-invariant units once in an object library and recompile only the thin
+export-boundary units. Standalone header-self-containment checks (one generated unit per header)
+stay off in default development and package builds behind an opt-in option or a dedicated
+non-default target run by verification jobs.
+
+**Not when:** every translation unit expands export or import macros that change linkage across the
+two library kinds, or the build is the dedicated header-check verification job.
+
+## Shared precompiled headers
+
+Precompile stable standard and third-party headers once in a donor target per flag-compatible
+group, and reuse that precompiled header across every target that shares those compile flags and
+definitions. Keep project-owned headers that change often out of the precompiled header, and skip
+sources that carry per-file flags (such as device-pass units).
+
+**Not when:** a target has fewer than four translation units, or its compile definitions differ from
+every existing donor target.
+
 ## Debug information sized to its use
 
 The Debug configuration compiles without optimisation and with debug information at the level
 the repository measured as the best trade between build time, memory, disk and debugging.
-RelWithDebInfo carries full debug information on optimised code.
+RelWithDebInfo carries full debug information on optimised code. Link-time optimisation stays off
+in Debug trees and on test executables, and runs only on shipped release libraries and applications.
 
-**Not when:** a debugging session needs variable-level information on a module; that module's
-debugger build is its own tree.
+**Not when:** a debugging session needs variable-level information on a module (that module's
+debugger build is its own tree), or a release benchmark or test specifically verifies
+optimisation-sensitive behaviour.
 
 ## Debug links what Release links
 
@@ -54,11 +77,23 @@ Debug tree links the Release build of every imported package.
 
 ## A compiler cache for units that are deterministic
 
-Units compile through a compiler cache inside the build directory, capped in size and keyed on
-the compiler's content. A unit whose object bundles several outputs enters the cache only after
-a trial shows two cached builds produce identical outputs.
+Workspace setup provisions and verifies the compiler cache tool so caching is active rather than
+silently skipped. Units compile through a compiler cache inside the build directory, capped in size
+and keyed on the compiler's content. A unit whose object bundles several outputs enters the cache
+only through an explicit per-repository opt-in after a trial shows two cached builds produce
+identical outputs.
 
 **Not when:** the repository has no generated or repeated builds to hit.
+
+## Stage runtime dependencies once; preserve unchanged headers
+
+Disable per-target post-build dependency scanners from package managers and stage shared runtime
+libraries once per output directory through a single custom target or stamp. Installing a
+lower-tier library into a local package store copies a public header only when its content changed,
+preserving file timestamps so unchanged headers never trigger downstream rebuilds.
+
+**Not when:** the build emits a single executable in its own directory, or installs into an empty
+release archive prefix.
 
 ## Batches for test targets
 

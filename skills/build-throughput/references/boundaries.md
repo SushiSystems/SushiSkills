@@ -14,8 +14,10 @@ reasons in [rationale.md](rationale.md).
    the build starts.
 4. The measuring rule of `performance` applies: same tree and machine, before and after.
 5. Every knob is a CLI option or a machine-local CLI setting.
-6. The shared tooling library supplies `build_tree`, `build_admission`, `build_gate` and
-   `build_report`; a CLI built on it keeps no copy of its own.
+6. The shared tooling library supplies `build_tree`, `build_admission`, `build_gate`,
+   `build_report` and the shared build-system policy modules (linker selection, ABI pinning, debug
+   information level, precompiled headers, sanitizers, device-target wiring, test unity batching
+   and header checks); a repository keeps no hand-rolled copy of its own.
 7. A public header needs the whole type when it holds it by value or as a member, derives from it
    or uses it in an inline body. A type it only names by reference or pointer is forward-declared
    there; a caller that builds such an argument includes and links it itself.
@@ -32,3 +34,7 @@ reasons in [rationale.md](rationale.md).
 - "The test needs the template set, so the test compiles it." → the module compiles it.
 - "The cache makes it faster, so bundled objects go in too." → the trial first.
 - "The header names its type, so the dependency is public." → forward-declare; keep it private.
+- "This repository needs slightly different flags, so it keeps its own copy of the build policy."
+  → boundary 6; pass an argument to the shared module instead.
+- "The header checks catch missing includes, so they run on every build." → opt-in or dedicated
+  verification target.
