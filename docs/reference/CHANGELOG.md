@@ -2,7 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-22 — backlog: Made what a change opens up part of the change, and put P2 and P3 entries behind the owner's permission in every harness (`skills/backlog/SKILL.md`, `CLAUDE_TEMPLATE.md`).
 - 2026-12-22 — documentation: Sent a design to its topic from the first draft and closed `docs/agent/` to new folders (`AGENT_WORK.md`, `SKILL.md`, `references/tree.md`, `template/`).
+- 2026-12-22 — sushisystems-tooling: Documented the record list a commit ends with (`docs/getting_started/INSTALL.md`, `references/checker-contract.md`).
 - 2026-12-22 — superpowers: Removed the last two vendored superpowers skills, `verification-before-completion` and `receiving-code-review`, with their links and notices (`third_party/`, `tools/provision/link_skills.py`).
 - 2026-12-17 — build-throughput: Extended boundary 6 to shared build modules and added defaults for single-compile sharing, opt-in header checks, reused PCH, non-test LTO and runtime staging (`SKILL.md`, `references/`).
 - 2026-12-17 — gpu-development: Added defaults for private shared-library device links, host-header separation, shared-library test linking, bounded link jobs and per-type kernel splits (`SKILL.md`, `references/rationale.md`).

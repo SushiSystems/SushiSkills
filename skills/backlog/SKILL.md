@@ -16,16 +16,20 @@ for state, since it can be stale.
 1. **Start.** The owner's task first; with none, take the next entry by priority and age. With a
    task, check whether an entry covers it.
 2. **Before changing a file**, read the open entries on it; they are yours to close.
-3. **A defect turns up.** Add an entry when found: work to build, fix or check, or a
-   condition a reader meets, with its origin and workaround. A change opens at most three on its own
-   files; the rest is finished or kept in its work folder's entry. A decision entry is the
-   owner's.
-4. **Finish.** Close the entry with the backlog's close command, which prints its changelog
+3. **The change opens something up.** A defect, a missing check, a caller to move, a page gone
+   false: in the change's own code or in files it touches, it is part of the change. Finish it now.
+   When that follow-up is larger than the task, ask the owner in one line before going on.
+4. **What the change cannot finish** is a decision of the owner's, a fault in another repository or
+   a toolchain, or a defect in code the change does not touch. `P0` and `P1` you enter yourself,
+   naming what makes them so. `P2` and `P3` you enter only with the owner's permission, which the
+   add command asks for where the repository has one. Without it, say the finding in your reply
+   and write no entry.
+5. **Finish.** Close the entry with the backlog's close command, which prints its changelog
    line. A commit does not wait on it: committing finished work needs no entry and no backlog
    state, and the close runs on its own.
 
-With several agents, each reports "Backlog findings" and the one that dispatched them writes the
-entries.
+With several agents, each reports "Backlog findings"; the one that dispatched them finishes each in
+the change, or handles it by step 4.
 
 ## Priority
 
@@ -40,7 +44,10 @@ When two fit, take the higher. The one home of the limits: late after the days g
 
 Each excuse is followed by its answer.
 
-- "I will note it in a commit message, a TODO or memory." Add an entry.
+- "I will note it in a commit message, a TODO or memory." Finish it, or follow step 4.
 - "I will close it later." Close it when the work is finished.
-- "The rest of this change goes in new entries." Three at most; finish it.
+- "I will file the rest and call this done." It is part of the change; finish it.
+- "It is only a P2, an entry costs nothing." An entry nobody takes up is a cost; ask, or drop it.
+- "I will call it P1 so that it can be filed." `P1` is a defect with no workaround or work that
+  waits; name which.
 - "I will pick the next task myself." With no owner task, take the next entry.

@@ -40,7 +40,8 @@ lists its own tools, `known_findings.toml`, the hooks, and its own checkers at a
 
 The library's `install-hooks` command points git at the tracked `tools/hooks/`, which holds
 `commit-msg`. It runs the library's commit-message hook, which enforces the subject grammar of
-`commits`, the pages that follow the changed files and the tests trailer. The checkers run through
+`commits`, the pages that follow the changed files and the tests trailer. It then lists the backlog
+entries and design topics an accepted commit left as they were, and does not refuse for them. The checkers run through
 `python -m sushicore.tools check .` and CI. A rule whose result changes with the date, the backlog's
 age limit and the grace of closed work, reports and fails nothing.
 

@@ -23,8 +23,8 @@ command answers from the store.
 
 `backlog next` gives the owner's pins, then the ready entries by priority and age. The command
 `backlog close` closes the entry on its own, whatever the commits; `--commit <hash>` names the commit that
-did the work. The changelog line it prints names the ID. The work folder
-of a plan's job is described in `AGENT_WORK.md` in `documentation`.
+did the work. The changelog line it prints names the ID. How a piece of
+work is opened and closed is in `AGENT_WORK.md` in `documentation`.
 
 ## The commit message
 
@@ -45,3 +45,9 @@ The columns and the rule for a defect a reader meets are in `backlog-store.md`.
 ## Choosing a priority
 
 The priorities and their limits are in the `backlog` skill, section "Priority", the one location of the limits.
+`add work` and `add issue` take `--priority` with no default. `P0` and `P1` also take `--because`:
+`data-loss`, `broken-gate`, `regression`, `security`, `no-workaround` or `blocks-work`.
+
+A `P2` or `P3` entry, added or lowered to with `set`, needs the owner. The command opens a window on
+their screen with `Allow` and `Refuse`, in every harness alike; a refusal, no answer within 55
+seconds or a machine with no screen writes nothing. Do not work around it.

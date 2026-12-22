@@ -14,8 +14,10 @@ gives the order of work as commands, not as a pointer to a file. The settings ru
 
 1. Session start, when the owner gave no task: `<alias> backlog next`. Take what it gives. A task
    from the owner comes first.
-2. A defect or limitation turns up: `<alias> backlog add issue ...` or `<alias> backlog add work ...`
-   at once.
+2. What the change opens up in its own code is part of the change: finish it. Only what it cannot
+   finish, a ruling of the owner's, a fault elsewhere or a defect in code it does not touch, takes
+   `<alias> backlog add issue ...` or `add work ...`: `P0` or `P1` with `--because`; `P2` or `P3`
+   only when the owner allows it in the window the command opens.
 3. Before changing a module: `<alias> design owner <path>`, and `<alias> backlog here <path>` for
    the open entries on it.
 4. Finishing: `<alias> backlog close <ID>`, and the changelog line it prints. A commit needs no

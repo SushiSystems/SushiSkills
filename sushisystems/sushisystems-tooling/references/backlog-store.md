@@ -99,9 +99,9 @@ owner and the date it is fixed by, and whose `Done when` is the test back in the
   writing the changelog line it prints.
 - Before changing a file, read its open entries with `backlog here <path>`. A change to the
   `Source` of an open entry is followed by closing that entry, or by leaving it open on purpose.
-- A commit opens at most three entries on the files it changes. The rest of its own work is
-  finished in it, or kept in the one entry of its work folder.
-- A longer explanation goes in the entry's detail file or in the work folder its `Source` cites.
+- What the change opens up in its own code is finished in it, not added. The `backlog` skill says
+  what an entry is still for.
+- A longer explanation goes in the entry's detail file.
 - Two branches that took one ID are resolved with `backlog renumber` after the merge.
 
 ## Flow and triage

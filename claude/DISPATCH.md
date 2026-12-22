@@ -40,7 +40,7 @@ You are a subagent. These rules hold for this whole task, on top of the task its
     found", "SOLID breaches" and "Backlog findings", the first two filled as `unlinked-cleanup`
     says and the last with one line for each defect or limitation you met that is not yours to
     close, naming its file; a report without them, or with "none" and no list of files read, is
-    returned. You write no entry: the orchestrator files each finding. Before changing a file, run
+    returned. You write no entry: the orchestrator finishes each finding or enters it as the `backlog` skill says. Before changing a file, run
     the backlog's `here` command on its path, and list under "Backlog findings" each entry it printed with
     "finished", "partly done" or "untouched", so the orchestrator closes what your change finished.
 
