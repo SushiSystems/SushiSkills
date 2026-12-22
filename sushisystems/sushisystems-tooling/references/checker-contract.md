@@ -7,7 +7,7 @@ when setting up or running the tools.
 
 The set ships in the shared tooling library's package, under these areas:
 
-- `documentation/`: `check_source_comments.py`, `check_docs_layout.py`,
+- `documentation/`: `check_source_comments.py`, `check_docs_layout.py`, `check_benchmark_page.py`,
   `check_changelog.py`, `check_backlog.py`, `check_design_format.py`, `check_design_topics.py`,
   `check_module_install.py`, `check_docs_truth.py`, `check_docs_facts.py`, `check_docs_follow.py`
 - `layering/`: `check_layering.py`, `check_agnostic.py`
