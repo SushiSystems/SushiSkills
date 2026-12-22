@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 K_ROOT = Path(__file__).resolve().parents[2]
-K_SKILL_ROOTS: tuple[str, ...] = ("skills", "sushisystems", "third_party/superpowers/skills")
+K_SKILL_ROOTS: tuple[str, ...] = ("skills", "sushisystems")
 K_SKILL_FILE = "SKILL.md"
 K_EXIT_CLEAN = 0
 K_EXIT_FAULT = 1

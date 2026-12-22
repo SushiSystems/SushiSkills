@@ -27,15 +27,7 @@ To start a repository of your own from these skills, run this in a checkout of S
 python tools/repository/init_repository.py <target> --lang <name>
 ```
 
-## Third-party skills
-
-`third_party/superpowers/` holds two skills of the MIT-licensed superpowers library, unchanged:
-`verification-before-completion` and `receiving-code-review`. Its
-`README.md` names the version and the licence. Where it disagrees with a Sushi Systems skill, the
-Sushi Systems skill takes precedence.
-
 ## Licence
 
-Open source under the Apache License 2.0; see `LICENSE`. Third-party material keeps its own
-licence; see `NOTICE.md`. Every earlier version is
+Open source under the Apache License 2.0; see `LICENSE`. Every earlier version is
 under the Apache License 2.0 as well; see `NOTICE.md`.

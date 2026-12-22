@@ -3,12 +3,6 @@
 SushiSkills is Copyright (c) 2026-present Mustafa Garip & Sushi Systems and licensed under the Apache
 License 2.0; see `LICENSE`. The material below keeps its own licence.
 
-## Third-party components
-
-| Component | Where | Source | Version | Licence |
-| --- | --- | --- | --- | --- |
-| superpowers | `third_party/superpowers/` | https://github.com/obra/superpowers | 6.3.0 | MIT, Copyright (c) 2025 Jesse Vincent; text in `third_party/superpowers/LICENSE` |
-
 ## Sources the skills draw on
 
 | Skill | Source | Licence of the source |
