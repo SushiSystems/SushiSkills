@@ -22,7 +22,6 @@ K_PAGES = {
     "docs/design/README.md": "x\n",
     "docs/reference/CHANGELOG.md": "x\n",
     "docs/reference/GLOSSARY.md": "x\n",
-    "docs/agent/2026_12_01_WORK/REPORT.md": "x\n",
 }
 
 
@@ -41,7 +40,7 @@ class DocsLayoutTest(unittest.TestCase):
             return check_docs_layout(root)
 
     def test_tree_reached_from_the_index_has_no_finding(self) -> None:
-        """Accepts the required pages and a work folder that no link reaches."""
+        """Accepts the required pages."""
         self.assertEqual([], self.check({}))
 
     def test_each_page_out_of_the_tree_is_reported(self) -> None:
@@ -49,6 +48,7 @@ class DocsLayoutTest(unittest.TestCase):
         cases = (
             ({}, ("docs/reference/GLOSSARY.md",), "docs/reference/GLOSSARY.md:1: rule_required"),
             ({"docs/notes/A.md": "x"}, (), "docs/notes/A.md:1: rule_tree"),
+            ({"docs/agent/W/SPEC.md": "x"}, (), "docs/agent/W/SPEC.md:1: rule_tree"),
             ({"docs/guides/setup.md": "x"}, (), "docs/guides/setup.md:1: rule_tree"),
             ({"docs/guides/SETUP.md": "x"}, (), "docs/guides/SETUP.md:1: rule_reachable"),
         )

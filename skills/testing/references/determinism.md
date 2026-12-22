@@ -26,7 +26,7 @@ when a golden test fails. The rules are in `../SKILL.md`.
 
 **Reworking an old suite** is done module by module: write the module's promise list from its public
 interface, then take each existing test and keep, relabel, rewrite, merge into rows or delete it. A
-deletion is listed in the work folder's report with the forbidden kind or the duplicate it repeats.
+deletion is listed in the body of its commit with the forbidden kind or the duplicate it repeats.
 Missing promises get tests. The owner ruled on 2026-11-03 that the rework may delete tests other
 people wrote.
 

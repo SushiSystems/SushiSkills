@@ -1,22 +1,12 @@
 # Design document format
 
 Read from the `documentation` skill before writing or reshaping a document under `docs/design/`,
-and before closing a work folder whose work made a decision.
+and before closing a piece of work that made a decision.
 
-A design document and a work folder record different things, and neither holds what the other
-does. A reader opens a design document to learn what is being built and why. A reader opens a work
-folder to learn what one piece of work did.
-
-| | `docs/design/<TOPIC>/README.md` | `docs/agent/<YYYY_MM_DD>_<WORK_NAME>/` |
-| --- | --- | --- |
-| Answers | What are we building, and why this way? | What did this piece of work do and find? |
-| Holds | The problem, the ruling and its reason, the literature, the structure, the phases, the open questions | Commit hashes, measurements, review findings, the working record |
-| Never holds | A commit hash, a measurement log, a dated narrative of who built what | A decision that outlives the work |
-| Kept | As long as the topic exists | Until closed, then deleted |
-
-When a piece of work makes a decision, its closing commit writes that decision into the design
-document and leaves the evidence in `REPORT.md`. The document links the work folder; it does not
-copy it.
+A design document says what is being built and why. It holds the problem, the ruling and its
+reason, the literature, the structure, the phases and the open questions. It holds no commit hash,
+no measurement log and no dated narrative of who built what; a number that decided a ruling is
+written beside the ruling. What a piece of work did is in its commits and its changelog line.
 
 ## The document
 
@@ -35,7 +25,7 @@ copy it.
 
 - Exactly these six `##` sections, in this order. A section with nothing to say says `None.`
 - Headings below `##` are free. A `##` section of any other name is a finding: its content belongs
-  under one of the six, or in a work folder.
+  under one of the six, or out of the document.
 - **Problem** is the engineering problem, first, as a reader who knows nothing of the project meets it.
 - **Solution** is the approach chosen and why. The owner's ruling and words are written here.
 - **Literature review** is the published work, prior art and engine practice the solution rests on,

@@ -32,7 +32,7 @@ A session deletes every scratch file it created before it ends. Why: `references
 ## Files the task does not name
 
 - Create no note, plan, summary, report, backup or `_v2` copy; one file per purpose, overwritten.
-  Findings go in the report, the backlog or a `docs/agent/` folder.
+  Findings go in the reply, the backlog or a design topic.
 - Run Python with `PYTHONDONTWRITEBYTECODE=1` and pytest with `-p no:cacheprovider`; leave no
   `__pycache__`, `.pytest_cache` or other tool cache in a tree.
 

@@ -49,7 +49,8 @@ back.
 What is left, what is next, what is open and what is designed are read with the repository's
 backlog and design commands, named in its `AGENTS.md`, never by reading their files or the git log. Load the `backlog` and
 `design` skills before answering such a question, when a defect turns up, and before finishing a
-piece of work. The commit-msg hook is never skipped; the checkers run through the repository's
+piece of work. A spec, a proposal or a design is written into its design topic from the first
+draft, never into a file beside it, and no folder is opened under `docs/agent/`. The commit-msg hook is never skipped; the checkers run through the repository's
 check command and CI.
 
 ## Pace

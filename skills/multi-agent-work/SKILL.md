@@ -12,10 +12,10 @@ literal-reading examples: `references/running-the-plan.md`.
 
 - Orchestrator: plans, dispatches, reviews, integrates, commits; writes code, design, manual,
   changelog, backlog.
-- Worker: one task, one acceptance criterion; writes its dispatch's files, a module README only
-  when listed, and its `docs/agent/` folder; never `docs/design/`, the manual,
-  `CHANGELOG.md` or `docs/backlog/`; commits only when told; reports findings under "Backlog
-  findings"; the orchestrator files them.
+- Worker: one task, one acceptance criterion; writes its dispatch's files and a module README only
+  when listed; never `docs/design/`, the manual, `CHANGELOG.md` or `docs/backlog/`; commits only
+  when told; reports findings under "Backlog findings" and a design it made under "Design"; the
+  orchestrator files the first and writes the second into its topic.
 
 ## Planning
 
@@ -29,7 +29,7 @@ literal-reading examples: `references/running-the-plan.md`.
 ## Dispatch
 
 Open with the line `claude/CLAUDE.md` gives in "Delegation"; the rules are written only in
-`claude/DISPATCH.md`. Give task, files, criterion, skills, work folder; a worker
+`claude/DISPATCH.md`. Give task, files, criterion and skills; a worker
 sees no orchestrator memory. `model-routing` sets model and effort. Staging, stash and
 worktrees follow `git-workflow`; no file is held by two jobs.
 

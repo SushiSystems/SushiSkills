@@ -70,8 +70,9 @@ that must mention a missing piece says what the code does today and links the to
 
 ## Excuses
 
-- "I will write a quick note in a new file so the next agent sees it." → the work folder.
-- "This review deserves its own file." → replace `REPORT.md`.
+- "I will write a quick note in a new file so the next agent sees it." → the backlog entry's detail.
+- "This review deserves its own file." → it is the reply.
+- "I will write the spec in my own file and move it into the topic later." → in the topic, now.
 - "I will read the backlog or the design map to see what is left or designed." → read them as `backlog` and `design` say.
 - "I will update the changelog at the end of the week." → it is part of the commit.
 - "`docs/` is outside my write list, so I reported it." → `AGENT_WORK.md`, on a reported page.
@@ -90,8 +91,8 @@ that must mention a missing piece says what the code does today and links the to
 - Documentation is split by what it records, and each kind has one location: a fact written in
   two places can come to say two different things.
 - Placement, item 5: the version history keeps a page about finished work, so the page is deleted.
-- Which format to read: opening or extending a design document, or opening or closing a work
-  folder under `docs/agent/`, is `AGENT_WORK.md`; writing or reshaping a design document
+- Which format to read: opening or extending a design document, or starting or closing a piece
+  of work, is `AGENT_WORK.md`; writing or reshaping a design document
   (sections, status line, phase table) is `DESIGN_FORMAT.md`; a changelog entry or moving a release
   section is `CHANGELOG_FORMAT.md`; a backlog entry is the `backlog` skill. What is left or next, what a module is meant to be or who owns it, a
   defect found, work finished, a decision made: the `backlog` and `design` skills.

@@ -22,7 +22,8 @@ topic map or the git log, which can be stale. Format: `DESIGN_FORMAT.md` and
    every phase is `verified` or `withdrawn`.
    <!-- follows: phase-ships-topic -->
    Phase ids are the integers 1, 2, 3; work says `<TOPIC> phase <n>`.
-5. **Work that carries out a phase** says so in its work folder's `Implements` line.
+5. **A design is written in its topic** from the first draft, as a page and a planned phase:
+   never in a spec or proposal file beside it (`AGENT_WORK.md`).
 6. **The status line** states the document's current state and never its history.
 
 ## Excuses
@@ -30,3 +31,4 @@ topic map or the git log, which can be stale. Format: `DESIGN_FORMAT.md` and
 - "This topic is slightly different, so it gets its own document." Extend the topic that owns the module.
 - "I will change the phase table to match what I built." A phase moves when its work does.
 - "The decision is in the commit message." In the topic, in the same commit.
+- "I will draft the spec elsewhere and move it once it settles." A draft is a `planned` phase.

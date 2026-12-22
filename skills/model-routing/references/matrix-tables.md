@@ -8,7 +8,7 @@ rules themselves are in `../SKILL.md`.
 
 | Phase | Rows of the matrix |
 | --- | --- |
-| Plan | Explore: files, patterns, call sites; `SPEC.md` and `PLAN.md` |
+| Plan | Explore: files, patterns, call sites; the design page and the plan |
 | Implement | The two spec-complete rows and the one-module row; cross-module integration. A local choice open is a pattern, a split or a bug's cause |
 | Review | Both review rows |
 | Architecture | The architecture row |

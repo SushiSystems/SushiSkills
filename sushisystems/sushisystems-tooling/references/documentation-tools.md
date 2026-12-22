@@ -69,7 +69,7 @@ neither a name written in code in any page nor a path cited in code in any page.
 - `check_design_topics.py` fails a work folder whose `Implements` line names no phase, a
   stale generated view and a broken ownership rule; `check_design_format.py` the sections.
 - `check_docs_layout.py` checks the tree, names, sizes and closed work past
-  `K_CLOSED_GRACE_DAYS`.
+  `K_CLOSED_GRACE_DAYS`, and refuses a new folder under `docs/agent/`.
 
 ## Files only these tools read
 

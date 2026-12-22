@@ -12,10 +12,10 @@ that every other agent works on a fixed file set and reports with its evidence.
 ## The job list
 
 Both modes start from the same job list: the jobs in hierarchy order, and per job its files, what
-it waits on and its acceptance criterion. The list is a table under `## Jobs` in `PLAN.md`, with
+it waits on and its acceptance criterion. The list is a table under `## Jobs` in a `PLAN.md` in the session's scratch folder, with
 the columns `Job`, `Files`, `Waits on` and `Status`; the status is `todo`, `running`, `done` or
 `failed`, and the orchestrator edits it. The tasks are rows of the plan; `AGENT_WORK.md` in
-`documentation` says which backlog entry serves the work folder.
+`documentation` says which backlog entry serves the work and keeps what is left of it.
 
 ## Parallel mode
 
@@ -28,8 +28,7 @@ start now. The orchestrator runs the list like this:
 - The hierarchy is strict. A job starts only when everything it waits on is done. If the next job
   is blocked, the orchestrator does not wait: it gives the free subagent the next job that is ready.
 
-A worker returns its report as its reply and the orchestrator writes `REPORT.md`; the work folder
-holds one report.
+A worker returns its report as its reply, and the orchestrator's reply reports the whole job list.
 
 ## Reading instructions literally: examples
 

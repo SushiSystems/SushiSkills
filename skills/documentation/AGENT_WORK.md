@@ -1,7 +1,7 @@
 # Design documents and agent work
 
-Read from the `documentation` skill before opening a design document or a work folder under
-`docs/agent/`, or before closing a piece of work.
+Read from the `documentation` skill before opening a design document, and before starting or
+closing a piece of work.
 
 ## One topic, one design document
 
@@ -21,47 +21,58 @@ Read from the `documentation` skill before opening a design document or a work f
 - A design document is the `README.md` of its topic folder. Above its maximum length (see "Size and
   one location" in `SKILL.md`) the detail moves into one page per phase beside it,
   and the topic map follows. The `README.md` carries the status; the pages carry none.
-- The repository's backlog is the only list of open work and the only order. No TODO list, roadmap, journal, handover, milestone or priority file is
-  under `docs/` outside `agent/` and `archive/`. Phases are in their design document, finished
-  work in the changelog, a journal or a handover in the work folder that wrote it.
+- The repository's backlog is the only list of open work and the only order. No TODO list,
+  roadmap, journal, handover, milestone or priority file is under `docs/` outside `archive/`.
+  Phases are in their design document, finished work in the changelog.
 
-## Linking work to a design
+## A design is written in its topic
 
-A work folder that carries out a phase of a design says so under the status line of its first file,
-one field to a line:
+A spec, a proposal, an analysis that ends in a design, or a document of any other title that says
+what will be built and why goes into `docs/design/<TOPIC>/` from its first draft, before the
+code. A new idea about an existing topic is a page and a planned phase of it; a new topic is
+opened only where no topic owns the modules. It is never written beside the topic to be moved
+later.
 
-| Field | Holds |
+## Where a piece of work writes
+
+| What | Where |
 | --- | --- |
-| `**Implements:**` | `TOPIC phase <n>` items, separated by commas, naming phases by their integer id in the topic's phase table |
-| `**Designs:**` | Topics the work touches without carrying out one of their phases, separated by commas |
+| The design | Its topic |
+| The plan and its job list | A file in the session's scratch folder (`storage-discipline`) |
+| What is left when the session ends | The backlog entry and its detail file |
+| The report and review findings | The reply |
+| The line of each subagent dispatch | The body of the commit that closes the work |
+| A decision, and a number that decided it | The topic |
+| Finished work | The changelog line and the commits |
 
-An audit or a tooling change that serves no design carries neither line. An item whose topic or
-phase does not exist is a finding, so a renamed phase is found where the work cites it.
+No folder is opened under `docs/agent/`. A folder a repository still holds there is finished as it
+stands, its design is moved into the topic, and the folder is deleted at its close. Until then its
+first file (`SPEC.md`, else `PLAN.md`, else `REPORT.md`) keeps a status line in the forms above and
+its two link lines: `**Implements:**` with `TOPIC phase <n>` items, `**Designs:**` with topics the
+work touches without carrying out one of their phases. An item whose topic or phase does not exist
+is a finding.
 
-## Agent work lifecycle
+## The order of a piece of work
 
-1. **Open.** One folder: `docs/agent/<YYYY_MM_DD>_<WORK_NAME>/`. Before opening, check that no
-   open folder already covers the work; if one does, continue it. The folder's first file
-   (`SPEC.md`, else `PLAN.md`, else `REPORT.md`) carries a status line in the forms above.
-   One backlog entry serves the folder and cites the folder's first file as its source. The jobs of a plan are rows of the plan and are no entries; the entry
-   closes with the folder.
-2. **Work.** The folder holds at most `SPEC.md`, `PLAN.md` and `REPORT.md`. Each is rewritten
-   in place as the work moves. A second review round replaces the first `REPORT.md`; it is not
-   a new file. Whoever does the work records each step in the folder right after finishing
-   it, naming the    commit, and does not ask first or wait for the end.
-3. **Close.** Whoever closes the work, in one commit: writes the changelog line, dates the work
-   folder's status and the design status, writes the decisions the work made into its design
-   document, closes and adds the backlog entries, updates the module
-   READMEs and manual pages the work made false.
-4. **Delete.** A closed work folder, and a design document that is `Superseded` or `Withdrawn`, is
-   deleted: the version history keeps it, and the decisions it made are already in the topic. The
-   age is computed from the date in the status line, never from a commit date, which a pass over
-   many files would change. It is deleted once closed for longer than the repository's grace period, or at close
-   where it sets none. A `Shipped` design document stays as the record of its decisions and their
-   reasons; what the code now is belongs on the module page.
+1. **Open.** Take the backlog entry that covers the work, or add one whose source is the phase it
+   carries out. The jobs of a plan are rows of the plan and are no entries. Read the topic that
+   owns the modules.
+2. **Design.** Write what will be built into the topic and name its phase.
+3. **Work.** Move the phase to `building`, then `built`. Record each step where the table says,
+   right after finishing it, without asking first or waiting for the end.
+4. **Close.** Whoever closes the work, in one commit: writes the changelog line, moves the phase
+   and dates the design status where it ships, writes the decisions the work made into the topic,
+   closes and adds the backlog entries, and updates the module READMEs and manual pages the work
+   made false.
+5. **Delete.** A design document that is `Superseded` or `Withdrawn`, and a closed folder left
+   under `docs/agent/`, is deleted: the version history keeps it. The age is computed from the date
+   in the status line, never from a commit date. It is deleted once closed for longer than the
+   repository's grace period, or at close where it sets none. A `Shipped` design document stays as
+   the record of its decisions and their reasons; what the code now is belongs on the module page.
 
 ## Who writes where
 
-An agent whose change makes a page it may not write false reports the page and the exact
+A worker that designs returns the design in its reply, and the one that dispatched it writes it
+into the topic in the same turn. An agent whose change makes a page it may not write false reports the page and the exact
 lines. The one that dispatched it corrects them in the commit that closes that piece of work. A
 report of a false page does not correct it.

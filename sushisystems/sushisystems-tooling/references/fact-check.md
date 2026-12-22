@@ -11,4 +11,4 @@ status is `Open`:
 3. Give one verdict: true, stale (true in part; say which part), closed, or foreign (closed by a
    commit in another repository; name it).
 
-The verdicts go in the `REPORT.md` of the work folder that ran the check.
+The verdicts go in the reply that reports the check.

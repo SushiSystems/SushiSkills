@@ -12,11 +12,14 @@ One location per kind of fact. Read `references/tree.md` before adding to `docs/
 Use the first item that applies.
 
 1. One module's fact: its `README.md`.
-2. Written by an agent in a piece of work: its folder in `docs/agent/`.
-3. Work to do or a reader-visible defect: the backlog (`backlog`).
-4. Intent with an open phase: the design topic that owns the path (`design`).
-5. Finished work: nowhere; delete it once its decisions are in the topic.
-6. Otherwise the manual: `getting_started/`, `architecture/`, `guides/`, `reference/`.
+2. Work to do or a reader-visible defect: the backlog (`backlog`).
+3. What will be built and why, as a spec, proposal, analysis or design: the design topic that
+   owns the path, from the first draft (`design`).
+4. Finished work: nowhere; delete it once its decisions are in the topic.
+5. Otherwise the manual: `getting_started/`, `architecture/`, `guides/`, `reference/`.
+
+A piece of work adds no file under `docs/` for itself: its plan is in the session's scratch
+folder and its report is the reply (`AGENT_WORK.md`).
 
 Formats: `DESIGN_FORMAT.md`, `AGENT_WORK.md`, `CHANGELOG_FORMAT.md`. Findings, markers, excuses: `references/manual.md`.
 

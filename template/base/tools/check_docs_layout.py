@@ -36,14 +36,11 @@ K_FOLDERS = frozenset(
         "reference",
         "backlog",
         "design",
-        "agent",
         "archive",
     }
 )
 #: Folders whose pages need no link from the index.
-K_UNLINKED_FOLDERS = ("docs/agent/", "docs/archive/", "docs/backlog/")
-K_AGENT_FOLDER = re.compile(r"^\d{4}_\d{2}_\d{2}_[A-Z0-9_]+$")
-K_AGENT_FILES = frozenset({"SPEC.md", "PLAN.md", "REPORT.md"})
+K_UNLINKED_FOLDERS = ("docs/archive/", "docs/backlog/")
 K_PAGE_NAME = re.compile(r"^[A-Z0-9_]+\.md$")
 K_LINK = re.compile(r"\]\(([^)\s]+)\)")
 K_INLINE_CODE = re.compile(r"`[^`]*`")
@@ -94,10 +91,6 @@ def _tree_problem(parts: list[str]) -> str:
         return "" if parts[0] in K_TOP_FILES else f"{parts[0]} is not a page docs/ holds"
     if parts[0] not in K_FOLDERS:
         return f"docs/{parts[0]}/ is not a folder of the tree"
-    if parts[0] == "agent":
-        if not K_AGENT_FOLDER.match(parts[1]) or len(parts) != 3 or parts[2] not in K_AGENT_FILES:
-            return "a work folder is docs/agent/YYYY_MM_DD_NAME/ holding SPEC, PLAN or REPORT"
-        return ""
     if parts[0] == "design" and len(parts) == 2 and parts[1] != "README.md":
         return "docs/design/ holds README.md and one folder per topic"
     if not K_PAGE_NAME.match(parts[-1]):

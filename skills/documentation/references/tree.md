@@ -4,7 +4,7 @@ Read this when creating a repository's initial `docs/` layout, adding a folder o
 
 ```
 docs/
-    README.md                     manual index; links to every document outside agent/ and archive/
+    README.md                     manual index; links to every document outside archive/
     CONTRIBUTING.md               what must be documented, how a change is merged
     DOCUMENTATION_STYLE_GUIDE.md
     getting_started/  architecture/  guides/
@@ -14,15 +14,13 @@ docs/
     design/
         README.md                 topic -> design document map
         <TOPIC>/README.md         current intent of one topic, with a status line; pages beside it
-    agent/
-        <YYYY_MM_DD>_<WORK_NAME>/ one folder per piece of agent work
-            SPEC.md  PLAN.md  REPORT.md
     archive/                      no longer edited, only in a repository that has not retired it
 <module>/README.md                the module's own facts, beside the code
 <folder>/<file>.md                one file's facts, beside it, when its README would exceed its maximum length
 ```
 
-No other folder under `docs/`. No other file names inside a work folder.
+No other folder under `docs/`. An older repository's `docs/agent/` takes no new folder
+(`../AGENT_WORK.md`).
 
 Required in every repository: `README.md`, `CONTRIBUTING.md`, `DOCUMENTATION_STYLE_GUIDE.md`,
 the two files under `reference/`, `design/README.md` and the backlog. The other folders appear when they have

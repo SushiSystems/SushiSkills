@@ -16,7 +16,7 @@ The reason for a design is stored in a design document; the body may cite its pa
 
 - The `commit-msg` hook refuses a message with a broken subject or without the pages that follow
   its changed files, before the commit exists.
-- The work folder of a plan's job is described in `AGENT_WORK.md` (`documentation`).
+- How a piece of work is opened and closed: `AGENT_WORK.md` (`documentation`).
 - Pages follow what they describe: `documentation`, "Pages follow what they describe".
 
 ## Examples

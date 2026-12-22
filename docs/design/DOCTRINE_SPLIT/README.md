@@ -1,6 +1,6 @@
 # Doctrine split
 
-**Status:** Open — SushiCore v0.21.0 carries one B-<n> backlog; its per-size timeouts, the template and the repositories follow (phases 13 to 15)
+**Status:** Open — SushiCore v0.21.0 carries one B-<n> backlog; per-size timeouts, the template and repositories follow (phases 13-15)
 **About:** The doctrine in skills/ names no product, company, person or machine; everything specific to Sushi Systems lives under sushisystems/.
 **Modules:** `skills`, `claude`
 
@@ -38,6 +38,9 @@ Decided by the owner on 2026-10-30.
    verbatim quote is generated from the home between markers and edited only there, like the design
    views. A paraphrase names the fact it follows, so a change to the fact lists every page that
    cites it. The map is computed by a command from the markers and is never stored (phase 10).
+9. A spec, proposal or design is written into its topic from the first draft, and `docs/agent/`
+   takes no new folder (the owner, 2026-12-22, phase 16):
+   [Where a design goes](WHERE_A_DESIGN_GOES.md).
 
 ## Literature review
 
@@ -92,6 +95,7 @@ its primitive one; see [Standard and implementations](STANDARD_AND_IMPLEMENTATIO
 | 13 | SushiCore carries every conformance row, hardened, and tests itself against the list | planned |
 | 14 | The template carries every conformance row for a non-Sushi repository, and project-rehab runs it | planned |
 | 15 | Every in-scope Sushi repository passes check on the SushiCore release that carries phase 13 | planned |
+| 16 | A design is written into its topic from the first draft and docs/agent takes no new folder | built |
 
 ## Open questions
 

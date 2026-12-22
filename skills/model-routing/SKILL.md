@@ -19,7 +19,7 @@ Every dispatch sets effort. The session model is fixed at the start: the orchest
 | Work | Model, effort |
 | --- | --- |
 | Explore: files, patterns, calls | `haiku` medium |
-| `SPEC.md`, `PLAN.md` | orchestrator, medium |
+| Design pages and plans | orchestrator, medium |
 | Spec-complete, one or two files | `haiku` medium |
 | Spec-complete, many files | `haiku` high |
 | One module, a local choice open (pattern, split, cause) | `sonnet` low; several files: medium |
@@ -50,7 +50,7 @@ needed skills. A `haiku` area fits its context; a large tree goes to several `ha
 
 ## Recording
 
-Every `REPORT.md` carries one line per dispatch:
+The body of the commit that closes dispatched work carries one line per dispatch:
 
 ```
 dispatch: <task> — <model> <effort>, <N> turns, <passed|failed, rung R>

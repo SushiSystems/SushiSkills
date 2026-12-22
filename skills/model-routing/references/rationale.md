@@ -29,7 +29,7 @@ session are separate sessions when they need different models; with the session 
 | Phase | Work | Why this row |
 | --- | --- | --- |
 | Plan | Exploring the tree | Reading, no judgment; the area must fit a 200K context |
-| Plan | Brainstorming, `SPEC.md`, `PLAN.md` | Design judgment; never dispatched |
+| Plan | Brainstorming, the design page, the plan | Design judgment; never dispatched |
 | Implement | Spec-complete, one or two files | The plan states the change in sentences |
 | Implement | Spec-complete, many files | The same work over a wider area |
 | Implement | One module, a local choice open | Judgment over a small area |

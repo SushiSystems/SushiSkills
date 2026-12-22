@@ -13,4 +13,5 @@ This tree records how the repository is installed and changed.
 | [Design map](design/README.md) | Which design document covers which topic |
 | [Backlog](backlog/README.md) | Remaining work and known issues, by area; `python -m sushicore.backlog next` gives the order |
 
-Agent work folders are under `agent/`. Finished material is under `archive/` and is not edited.
+The folders left under `agent/` belong to work not yet closed. Finished material is under `archive/`
+and is not edited.

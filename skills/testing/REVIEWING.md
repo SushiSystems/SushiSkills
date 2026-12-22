@@ -128,7 +128,7 @@ Each promise row with no test after the review gets one: **add**.
 
 ## The record
 
-Every reviewed test gets one line in the work folder's report:
+Every reviewed test gets one line in the reply that reports the review:
 
 ```
 <file>::<test> | <verdict> | <question #> | <promise row, or the reason> | <files read>
