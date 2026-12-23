@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-23 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.26.0 (`shared_settings.py`).
 - 2026-12-22 — backlog: Made what a change opens up part of the change, and put P2 and P3 entries behind the owner's permission in every harness (`skills/backlog/SKILL.md`, `CLAUDE_TEMPLATE.md`).
 - 2026-12-22 — documentation: Sent a design to its topic from the first draft and closed `docs/agent/` to new folders (`AGENT_WORK.md`, `SKILL.md`, `references/tree.md`, `template/`).
 - 2026-12-22 — sushisystems-tooling: Documented the record list a commit ends with (`docs/getting_started/INSTALL.md`, `references/checker-contract.md`).

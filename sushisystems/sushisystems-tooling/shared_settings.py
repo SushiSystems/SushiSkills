@@ -10,7 +10,7 @@ The settings run copies each one a repository's tools/settings.py lacks; SushiSk
 from __future__ import annotations
 
 K_TOOLING_PACKAGE = "sushicore"
-K_TOOLING_MINIMUM_VERSION = "0.25.8"
+K_TOOLING_MINIMUM_VERSION = "0.26.0"
 K_TOOLING_SIBLING_SOURCE = "sushicore/source"
 K_LICENSE_HOLDER = "Mustafa Garip & Sushi Systems"
 K_LICENSE_COMPANY = "Sushi Systems"
