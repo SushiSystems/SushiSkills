@@ -15,7 +15,10 @@ from dataclasses import dataclass
 K_BLOCK_LINES = 8
 K_SEPARATOR = re.compile(r"[-=*_~#]{5,}")
 K_TAG = re.compile(r"\b(TODO|FIXME|HACK|XXX)\b")
-K_HISTORY = re.compile(r"\b(previously|formerly|fixed in|was changed)\b", re.IGNORECASE)
+#: History wording a pattern can tell from a description of behaviour; `fixed in` only with a version.
+K_HISTORY = re.compile(
+    r"\b(previously|formerly|fixed in (v?\d+\.\d+|#\d+|B-\d+|commit))\b", re.IGNORECASE
+)
 K_DATE_TAG = re.compile(r"[@\\]date\b")
 
 

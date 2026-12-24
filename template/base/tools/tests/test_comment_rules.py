@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from tools.comment_rules import read_comments, rule_comment_run
+from tools.comment_rules import read_comments, rule_comment_run, rule_history
 
 K_TEST_SIZE = "small"
 
@@ -29,3 +29,17 @@ class CommentRulesTest(unittest.TestCase):
         comments = read_comments(("# a", "x = 1", "# b"), 0, python=True)
 
         self.assertEqual([], list(rule_comment_run(comments)))
+
+    def test_history_is_told_from_a_description_of_behaviour(self) -> None:
+        """Reports wording about the past and accepts what only reads like it."""
+        lines = (
+            "# Fixed in v1.2.",
+            "x = 1",
+            "# Says when the key was changed.",
+            "y = 2",
+            "# A name fixed in code.",
+        )
+
+        found = rule_history(read_comments(lines, 0, python=True))
+
+        self.assertEqual([1], [number for number, _ in found])

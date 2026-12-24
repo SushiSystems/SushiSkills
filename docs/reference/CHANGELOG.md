@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-24 — template: Stopped reading "was changed" and a bare "fixed in" in a comment as history, which flagged descriptions of behaviour (`base/tools/comment_rules.py`).
 - 2026-12-24 — template: Brought the design check to the six sections, `verified`, the four status forms and the phase table (`base/tools/design/`).
 - 2026-12-24 — template: Made `backlog add` ask the owner before a P2 or P3 entry, and `backlog check` name late entries without failing (`base/tools/backlog/`, `base/docs/BACKLOG.md`).
 - 2026-12-24 — template: Made the commit hook refuse a `feat` or `fix` with no test or reason and a README left behind its folder, and take `Docs: none` (`check_commit_message.py`, `docs_follow.py`).
