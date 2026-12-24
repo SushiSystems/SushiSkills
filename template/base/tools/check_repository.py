@@ -27,6 +27,22 @@ K_RELEASE = re.compile(r"^## v\d+\.\d+\.\d+ — (\d{4}-\d{2}-\d{2})$")
 K_ENTRY = re.compile(r"^- (\d{4}-\d{2}-\d{2}) — [a-z0-9][a-z0-9_./-]*: [A-Z].*\(([^()]+)\)\.$")
 K_ENTRY_LENGTH = 240
 K_ENTRY_PLACES = 5
+#: The most lines each kind of page holds (the `documentation` skill, "Size").
+K_ROOT_README_LINES = 120
+K_MANUAL_LINES = 600
+K_MODULE_README_LINES = 800
+K_DESIGN_LINES = 400
+K_DESIGN_DOCUMENT = re.compile(r"^docs/design/[^/]+/README\.md$")
+#: Pages the sizes do not bind: lists, history and pages with their own budget.
+K_UNSIZED = (
+    "docs/BACKLOG.md",
+    "docs/backlog/",
+    "docs/agent/",
+    "docs/archive/",
+    K_CHANGELOG,
+    "skills/",
+    "tools/",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,17 +130,39 @@ def rule_describes(page: Page) -> Iterator[str]:
                 yield _issue(page, number, "rule_describes", f"describes a missing path {cited}")
 
 
+def rule_length(page: Page) -> Iterator[str]:
+    """Yields a finding for a page over the most lines its kind holds."""
+    limit = _line_limit(page.key)
+    if limit and len(page.lines) > limit:
+        message = f"{len(page.lines)} lines; this page holds at most {limit}"
+        yield _issue(page, limit + 1, "rule_length", message)
+
+
 K_RULES: tuple[Callable[[Page], Iterator[str]], ...] = (
     rule_changelog,
     rule_skill,
     rule_links,
     rule_describes,
+    rule_length,
 )
 
 
 def check_repository(root: Path) -> list[str]:
     """Returns the findings of every rule over every page."""
     return [issue for page in collect(root) for rule in K_RULES for issue in rule(page)]
+
+
+def _line_limit(key: str) -> int:
+    """Returns the most lines a page holds, 0 for one the sizes do not bind."""
+    if key.startswith(K_UNSIZED):
+        return 0
+    if key == "README.md":
+        return K_ROOT_README_LINES
+    if key.startswith("docs/design/") and key != "docs/design/README.md":
+        return K_DESIGN_LINES if K_DESIGN_DOCUMENT.match(key) else 0
+    if key.startswith("docs/"):
+        return K_MANUAL_LINES
+    return K_MODULE_README_LINES if key.endswith("/README.md") else 0
 
 
 def _entry_problem(

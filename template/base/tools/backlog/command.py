@@ -13,6 +13,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from tools.backlog.edits import NewEntry, add_entry, close_entry, set_column
+from tools.backlog.permission import K_ASKED_PRIORITIES, ask_owner
 from tools.backlog.entry import K_AGE_LIMITS, K_COLUMNS, BacklogError
 from tools.backlog.queries import (
     EntryFilter,
@@ -27,9 +28,15 @@ from tools.backlog.store import K_BACKLOG, read_backlog, write_backlog
 K_NEXT_COUNT = 5
 
 
-def main(root: Path, arguments: list[str], today: datetime.date | None = None) -> int:
+def main(
+    root: Path,
+    arguments: list[str],
+    today: datetime.date | None = None,
+    ask: Callable[[str], bool] = ask_owner,
+) -> int:
     """Runs one backlog command and returns its exit code."""
     options = _parser().parse_args(arguments)
+    options.ask = ask
     try:
         return K_HANDLERS[options.command](root, options, today or datetime.date.today())
     except BacklogError as error:
@@ -71,7 +78,10 @@ def _here(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
 
 
 def _add(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
-    """Adds an entry and prints its ID."""
+    """Adds an entry and prints its ID; a P2 or P3 entry only when the owner allows it."""
+    if options.priority in K_ASKED_PRIORITIES and not options.ask(_question(root, options)):
+        print(f"error: the owner did not allow a {options.priority} entry", file=sys.stderr)
+        return 1
     layout = read_backlog(root)
     new = NewEntry(
         options.priority,
@@ -86,6 +96,14 @@ def _add(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
     write_backlog(root, layout, backlog)
     print(entry.ident)
     return 0
+
+
+def _question(root: Path, options: argparse.Namespace) -> str:
+    """Returns what the owner reads before answering."""
+    return (
+        f"Open a {options.priority} backlog entry?\n\n{options.title}\n\n"
+        f"Done when: {options.done_when}\n\n{root}"
+    )
 
 
 def _set(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
@@ -106,11 +124,16 @@ def _close(root: Path, options: argparse.Namespace, today: datetime.date) -> int
 
 
 def _check(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
-    """Prints each finding of the backlog check."""
+    """Prints each finding, then each late entry, which fails nothing."""
     findings = check_backlog(root, today)
     for finding in findings:
         print(finding)
-    return 1 if findings else 0
+    if findings:
+        return 1
+    late = EntryFilter("", "", True)
+    for entry in filter_entries(read_backlog(root).backlog().entries, late, today):
+        print(f"late: {summary_line(entry, today)}")
+    return 0
 
 
 K_HANDLERS: dict[str, Callable[[Path, argparse.Namespace, datetime.date], int]] = {

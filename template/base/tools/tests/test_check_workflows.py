@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from tools.check_workflows import K_RULES
+from tools.check_workflows import K_RULES, without_comments
 
 K_TEST_SIZE = "small"
 K_PLATFORMS = ("windows-latest", "ubuntu-latest")
@@ -37,3 +37,9 @@ class WorkflowsTest(unittest.TestCase):
 
         self.assertEqual(["rule_runs_check"], rules(skipped))
         self.assertEqual(["rule_platforms"], rules(K_GOOD.replace("windows-latest, ", "")))
+
+    def test_comment_satisfies_no_rule(self) -> None:
+        """Reports a platform that only a comment names."""
+        text = K_GOOD.replace("windows-latest, ", "") + "# runs on windows-latest too\n"
+
+        self.assertEqual(["rule_platforms"], rules(without_comments(text)))

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-24 — template: Brought the design check to the six sections, `verified`, the four status forms and the phase table (`base/tools/design/`).
+- 2026-12-24 — template: Made `backlog add` ask the owner before a P2 or P3 entry, and `backlog check` name late entries without failing (`base/tools/backlog/`, `base/docs/BACKLOG.md`).
+- 2026-12-24 — template: Made the commit hook refuse a `feat` or `fix` with no test or reason and a README left behind its folder, and take `Docs: none` (`check_commit_message.py`, `docs_follow.py`).
+- 2026-12-24 — template: Checked Rust, TypeScript and GLSL headers, body comments and page lengths (`check_source_comments.py`, `comment_rules.py`, `check_repository.py`).
+- 2026-12-24 — template: Held the mirror, logging, layering and workflow checks to the skills, Rust and `modules/` included (`check_test_mirror.py`, `check_logging.py`, `check_layering.py`, `check_workflows.py`).
 - 2026-12-23 — sushisystems-tooling: Raised the sushicore a new repository's settings start from to 0.26.0 (`shared_settings.py`).
 - 2026-12-22 — backlog: Made what a change opens up part of the change, and put P2 and P3 entries behind the owner's permission in every harness (`skills/backlog/SKILL.md`, `CLAUDE_TEMPLATE.md`).
 - 2026-12-22 — documentation: Sent a design to its topic from the first draft and closed `docs/agent/` to new folders (`AGENT_WORK.md`, `SKILL.md`, `references/tree.md`, `template/`).

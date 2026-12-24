@@ -35,11 +35,11 @@ class BacklogCommandTest(unittest.TestCase):
         (self.root / "docs").mkdir()
         (self.root / "docs" / "BACKLOG.md").write_text(K_EMPTY, encoding="utf-8")
 
-    def run_command(self, *arguments: str) -> tuple[int, str]:
-        """Runs one command and returns its exit code and output."""
+    def run_command(self, *arguments: str, allowed: bool = True) -> tuple[int, str]:
+        """Runs one command, answering for the owner, and returns its exit code and output."""
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-            code = main(self.root, list(arguments), K_TODAY)
+            code = main(self.root, list(arguments), K_TODAY, ask=lambda question: allowed)
         return code, out.getvalue()
 
     def test_added_entry_is_found_by_here_on_its_source(self) -> None:
@@ -71,13 +71,22 @@ class BacklogCommandTest(unittest.TestCase):
         self.assertEqual((0, "- 2026-12-01 — repository: Fix y (B-1, abc1234).\n"), closed)
         self.assertEqual(K_EMPTY.replace("B-1", "B-2"), text)
 
-    def test_check_passes_a_late_entry(self) -> None:
-        """Exits 0 on an entry past its limit, which `backlog list --late` reports."""
+    def test_p3_entry_the_owner_refuses_is_not_written(self) -> None:
+        """Exits 1 and leaves the file as it was."""
+        code, _ = self.run_command(
+            "add", "--priority", "P3", "--title", "Tidy", "--done-when", "tidy", allowed=False
+        )
+
+        text = (self.root / "docs" / "BACKLOG.md").read_text(encoding="utf-8")
+        self.assertEqual((1, K_EMPTY), (code, text))
+
+    def test_check_reports_a_late_entry_and_passes(self) -> None:
+        """Exits 0 and names the entry past its limit."""
         self.run_command("add", "--priority", "P0", "--title", "Fix z", "--done-when", "z passes")
 
-        code, _ = main_on_day(self.root, datetime.date(2026, 12, 4))
+        code, out = main_on_day(self.root, datetime.date(2026, 12, 4))
 
-        self.assertEqual(0, code)
+        self.assertEqual((0, "late: B-1 P0 open 3d: Fix z\n"), (code, out))
 
 
 def main_on_day(root: Path, today: datetime.date) -> tuple[int, str]:

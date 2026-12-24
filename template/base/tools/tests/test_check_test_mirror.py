@@ -8,13 +8,13 @@ from __future__ import annotations
 
 import unittest
 
-from tools.check_test_mirror import K_DEFAULT_MIRRORS, missing_tests
+from tools.check_test_mirror import Mirror, missing_tests, only_declares
 
 K_TEST_SIZE = "small"
 
 
 class TestMirrorTest(unittest.TestCase):
-    """Tests missing_tests with the default mirrors."""
+    """Tests missing_tests and only_declares."""
 
     def test_unit_without_its_mirrored_test_is_reported(self) -> None:
         """Names the test path of a Python file, a header and a tools module."""
@@ -25,7 +25,7 @@ class TestMirrorTest(unittest.TestCase):
             "tools/__init__.py",
         ]
 
-        found = missing_tests(keys, K_DEFAULT_MIRRORS)
+        found = missing_tests(keys)
 
         self.assertEqual(
             [
@@ -45,4 +45,54 @@ class TestMirrorTest(unittest.TestCase):
             "tests/audio/test_bus/test_routing.cpp",
         ]
 
-        self.assertEqual([], missing_tests(keys, K_DEFAULT_MIRRORS))
+        self.assertEqual([], missing_tests(keys))
+
+    def test_module_units_are_mirrored_by_tier_and_module(self) -> None:
+        """Places Rust, Python and public header tests under the module's test folder."""
+        keys = [
+            "modules/core/clock/source/time/tick.rs",
+            "modules/core/clock/source/clock/__main__.py",
+            "modules/core/clock/include/Acme/clock/tick.hpp",
+        ]
+
+        wanted = [path for _, path in missing_tests(keys)]
+
+        self.assertEqual(
+            [
+                "tests/core/clock/time/test_tick.rs",
+                "tests/core/clock/test_main.py",
+                "tests/core/clock/test_tick.cpp",
+            ],
+            wanted,
+        )
+
+    def test_files_that_are_no_unit_need_no_test(self) -> None:
+        """Skips entry files, private files, private headers and type declarations."""
+        keys = [
+            "source/lib.rs",
+            "source/acme/_parts.py",
+            "source/audio/detail.hpp",
+            "source/audio/index.ts",
+            "source/audio/types.d.ts",
+        ]
+
+        self.assertEqual([], missing_tests(keys))
+
+    def test_project_mirrors_replace_the_layout(self) -> None:
+        """Uses the folders a `[[mirror]]` row sets."""
+        found = missing_tests(["app/a.py"], (Mirror("app", "checks"),))
+
+        self.assertEqual([("app/a.py", "checks/test_a.py")], found)
+
+    def test_file_of_declarations_alone_is_told_from_one_with_code(self) -> None:
+        """Accepts mod and use lines, and refuses a function."""
+        declares = ("//! Declares it.", "", "#[cfg(test)]", "pub mod tick;", "pub use tick::{", "    Tick,", "};")
+
+        self.assertEqual(
+            (True, False, False),
+            (
+                only_declares(declares),
+                only_declares(("fn a() {}",)),
+                only_declares(("mod a {", "    fn b() {}", "}")),
+            ),
+        )

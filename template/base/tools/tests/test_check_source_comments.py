@@ -15,7 +15,9 @@ K_LICENCE = ("Licensed under the MIT License.",)
 K_PYTHON = (
     "# mix.py",
     "# Acme - https://example.org/acme",
+    "# Copyright (c) 2026-present A Holder",
     "# Licensed under the MIT License.",
+    "# See LICENSE.",
     '"""Mixes the channels."""',
 )
 K_EDGE = "/" + "*" * 74 + "/"
@@ -36,6 +38,16 @@ K_CPP = (
 )
 
 
+K_RUST = (
+    "// mix.rs",
+    "// Acme - https://example.org/acme",
+    "// Copyright (c) 2026-present A Holder",
+    "// Licensed under the MIT License.",
+    "// See LICENSE.",
+    "//! Mixes the channels.",
+)
+
+
 def rules(key: str, lines: tuple[str, ...]) -> list[str]:
     """Returns the rule names reported on one file."""
     return [finding.split(": ")[1] for finding in check_source(Source(key, lines, K_LICENCE))]
@@ -52,8 +64,10 @@ class SourceCommentsTest(unittest.TestCase):
         """Reports a foreign name, a missing licence line or docstring, a bad box or file block."""
         cases = (
             ("src/mix.py", ("# other.py",) + K_PYTHON[1:], "rule_python_header"),
-            ("src/mix.py", K_PYTHON[:2] + K_PYTHON[3:], "rule_python_header"),
-            ("src/mix.py", K_PYTHON[:3], "rule_python_docstring"),
+            ("src/mix.py", K_PYTHON[:3] + K_PYTHON[4:], "rule_python_header"),
+            ("src/mix.py", K_PYTHON[:5], "rule_python_docstring"),
+            ("src/mix.rs", ("// other.rs",) + K_RUST[1:], "rule_rust_licence"),
+            ("src/mix.rs", K_RUST[:5], "rule_rust_file_block"),
             ("include/mix.hpp", K_CPP[:5] + K_CPP[6:], "rule_cpp_licence"),
             ("include/mix.hpp", K_CPP[:7], "rule_cpp_file_block"),
             ("include/mix.hpp", K_CPP[:10] + K_CPP[11:], "rule_cpp_file_block"),
@@ -61,3 +75,29 @@ class SourceCommentsTest(unittest.TestCase):
         for key, lines, rule in cases:
             with self.subTest(rule=rule, lines=lines):
                 self.assertEqual([rule], rules(key, lines))
+
+    def test_rust_file_and_typescript_box_in_shape_have_no_finding(self) -> None:
+        """Accepts the Rust header and a TypeScript file opening like a C++ one."""
+        script = tuple(line.replace("mix.hpp", "mix.ts") for line in K_CPP)
+
+        self.assertEqual(([], []), (rules("src/mix.rs", K_RUST), rules("src/mix.ts", script)))
+
+    def test_each_comment_rule_reports_below_the_licence(self) -> None:
+        """Reports a tag, a history word, a separator, a paragraph and a long symbol block."""
+        cases = (
+            ("src/mix.rs", K_RUST + ("", "// TODO: trim")),
+            ("src/mix.rs", K_RUST + ("", "// The list was previously sorted.")),
+            ("src/mix.rs", K_RUST + ("", "// --------")),
+            ("src/mix.rs", K_RUST + ("", "// One line", "// and another.")),
+            ("src/mix.rs", K_RUST + ("",) + ("/// Holds it.",) * 9),
+            ("src/mix.py", K_PYTHON + ("", "# One line", "# and another.")),
+        )
+        for key, lines in cases:
+            with self.subTest(lines=lines[len(K_PYTHON) :]):
+                self.assertEqual(["rule_comments"], rules(key, lines))
+
+    def test_tag_inside_a_string_is_not_a_comment(self) -> None:
+        """Reads comments only."""
+        lines = K_PYTHON + ('K_WORD = "# TODO"',)
+
+        self.assertEqual([], rules("src/mix.py", lines))

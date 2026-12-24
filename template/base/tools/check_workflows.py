@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 
@@ -16,6 +17,8 @@ K_WORKFLOWS = ".github/workflows"
 K_CHECK_COMMAND = "python -m tools check"
 K_PLATFORMS = ("windows-latest", "ubuntu-latest")
 K_TRIGGER = "pull_request"
+#: A YAML comment: `#` at a line's start or after a space.
+K_COMMENT = re.compile(r"(^|\s)#.*$", re.MULTILINE)
 
 
 def rule_runs_check(key: str, text: str, platforms: Sequence[str]) -> Iterator[str]:
@@ -37,6 +40,11 @@ K_RULES: tuple[Callable[[str, str, Sequence[str]], Iterator[str]], ...] = (
 )
 
 
+def without_comments(text: str) -> str:
+    """Returns a workflow's text with its comments removed, so a comment satisfies no rule."""
+    return K_COMMENT.sub(r"\1", text)
+
+
 def check_workflows(root: Path) -> list[str]:
     """Returns the findings over every workflow a pull request triggers."""
     folder = root / K_WORKFLOWS
@@ -45,7 +53,7 @@ def check_workflows(root: Path) -> list[str]:
     platforms = tuple(read_table(root, "ci").get("platforms", K_PLATFORMS))
     findings = []
     for path in sorted([*folder.glob("*.yml"), *folder.glob("*.yaml")]):
-        text = path.read_text(encoding="utf-8")
+        text = without_comments(path.read_text(encoding="utf-8"))
         if K_TRIGGER not in text:
             continue
         key = path.relative_to(root).as_posix()

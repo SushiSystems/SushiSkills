@@ -9,7 +9,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from tools.check_commit_message import check_message, rule_subject
+from tools.check_commit_message import check_message, rule_subject, rule_tests
 
 
 K_TEST_SIZE = "small"
@@ -42,6 +42,25 @@ class SubjectTest(unittest.TestCase):
         for subject in subjects:
             with self.subTest(subject=subject):
                 self.assertEqual(1, len(list(rule_subject(subject + "\n"))))
+
+
+class TestsRuleTest(unittest.TestCase):
+    """Tests rule_tests."""
+
+    def test_fix_without_a_test_or_a_reason_is_refused(self) -> None:
+        """Refuses a fix that stages source alone."""
+        self.assertEqual(1, len(list(rule_tests("fix(cli): keep the id\n", ["source/a.py"]))))
+
+    def test_a_staged_test_a_reason_or_another_type_is_accepted(self) -> None:
+        """Accepts a test file, a Tests line with a reason and a refactor."""
+        cases = (
+            ("feat(cli): add the flag\n", ["tests/test_a.py"]),
+            ("fix(cli): keep the id\n\nTests: none (message text only)\n", ["source/a.py"]),
+            ("refactor(cli): split the parser\n", ["source/a.py"]),
+        )
+        for message, changed in cases:
+            with self.subTest(message=message):
+                self.assertEqual([], list(rule_tests(message, changed)))
 
 
 class CheckMessageTest(unittest.TestCase):

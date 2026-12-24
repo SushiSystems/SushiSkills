@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from tools.docs_follow import pages_left_behind
+from tools.docs_follow import pages_left_behind, readmes_left_behind
 
 K_TEST_SIZE = "small"
 K_DESCRIPTIONS = {
@@ -44,3 +44,18 @@ class DocsFollowTest(unittest.TestCase):
             ["docs/guides/AUDIO.md"],
             pages_left_behind(K_DESCRIPTIONS, ["source/audio/a.py"], message),
         )
+
+    def test_docs_none_with_a_reason_excuses_every_page(self) -> None:
+        """Accepts a waiver for the whole commit."""
+        message = "x\n\nDocs: none (generated file)"
+
+        self.assertEqual([], pages_left_behind(K_DESCRIPTIONS, ["source/audio/a.py"], message))
+
+    def test_readme_of_a_folder_that_gains_an_entry_is_left_behind(self) -> None:
+        """Names the README for a new entry and not for an edit inside one."""
+        before = ["m/README.md", "m/source/a.py"]
+
+        gained = readmes_left_behind(before, before + ["m/extra/b.py"], ["m/extra/b.py"], "x")
+        edited = readmes_left_behind(before, before, ["m/source/a.py"], "x")
+
+        self.assertEqual((["m/README.md"], []), (gained, edited))

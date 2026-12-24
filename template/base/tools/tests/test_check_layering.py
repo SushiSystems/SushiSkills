@@ -11,17 +11,18 @@ import unittest
 from tools.check_layering import Boundary, rule_boundary
 
 K_TEST_SIZE = "small"
-K_BOUNDARIES = (Boundary("source/core", ("acme.app", "Acme/app/")),)
+K_BOUNDARIES = (Boundary("source/core", ("acme.app", "Acme/app/", "acme_app")),)
 
 
 class LayeringTest(unittest.TestCase):
     """Tests rule_boundary."""
 
     def test_forbidden_import_is_reported_in_each_language(self) -> None:
-        """Reports a Python import and a C++ include across the boundary."""
+        """Reports a Python import, a C++ include and a Rust use across the boundary."""
         cases = (
             ("source/core/a.py", ("import os", "from acme.app.view import x")),
             ("source/core/a.cpp", ("#include <vector>", '#include "Acme/app/view.hpp"')),
+            ("source/core/a.rs", ("use std::fmt;", "pub use acme_app::view::View;")),
         )
         for key, lines in cases:
             with self.subTest(key=key):

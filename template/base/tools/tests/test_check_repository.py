@@ -14,6 +14,7 @@ from tools.check_repository import (
     Page,
     rule_changelog,
     rule_describes,
+    rule_length,
     rule_links,
     rule_skill,
 )
@@ -34,6 +35,20 @@ K_TEST_SIZE = "small"
 
 class CheckRepositoryTest(unittest.TestCase):
     """Tests each rule."""
+
+    def test_page_over_its_length_is_reported_by_kind(self) -> None:
+        """Holds a root README to 120 lines, a design to 400 and leaves the changelog alone."""
+        cases = (
+            ("README.md", 121, 1),
+            ("docs/design/AUDIO/README.md", 401, 1),
+            ("docs/guides/AUDIO.md", 600, 0),
+            ("source/audio/README.md", 801, 1),
+            (K_CHANGELOG, 2000, 0),
+        )
+        for key, lines, expected in cases:
+            with self.subTest(key=key):
+                found = list(rule_length(Page(K_HERE, key, ("x",) * lines)))
+                self.assertEqual(expected, len(found))
 
     def test_skill_name_unlike_its_folder_is_reported(self) -> None:
         """Reports the name line."""

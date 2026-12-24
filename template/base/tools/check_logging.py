@@ -21,7 +21,10 @@ K_DIRECT_OUTPUT = {
         r"std::(cout|cerr|clog)\b|(?<![\w:])(printf|fprintf|puts)\("
     ),
     (".ts", ".tsx"): re.compile(r"\bconsole\.(log|info|warn|error|debug)\("),
+    (".rs",): re.compile(r"(?<![\w:])(println|eprintln|print|eprint|dbg)!\s*[(\[{]"),
 }
+#: A build script speaks to its build tool through standard output.
+K_BUILD_SCRIPT = "build.rs"
 K_COMMENT = re.compile(r"^\s*(#|//|\*|/\*)")
 #: Folders where output is the point: the repository's tools, the skills and the tests.
 K_ALLOWED = ("tools", "skills", "tests")
@@ -47,7 +50,8 @@ def check_logging(root: Path) -> list[str]:
     return [
         finding
         for key in list_files(root, suffixes)
-        if not any(is_under(key, folder) for folder in allowed)
+        if key.rsplit("/", 1)[-1] != K_BUILD_SCRIPT
+        and not any(is_under(key, folder) for folder in allowed)
         for finding in rule_direct_output(
             key, (root / key).read_text(encoding="utf-8").splitlines()
         )

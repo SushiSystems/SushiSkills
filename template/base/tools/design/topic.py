@@ -15,6 +15,7 @@ K_STATUS = "**Status:**"
 K_ABOUT = "**About:**"
 K_MODULES = "**Modules:**"
 K_CODE = re.compile(r"`([^`]*)`")
+K_FENCE = re.compile(r"^\s*(```|~~~)")
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,6 +49,29 @@ class Topic:
             return ()
         names = (K_CODE.sub(r"\1", part).strip().strip("/") for part in text.split(","))
         return tuple(name for name in names if name)
+
+    @property
+    def body(self) -> tuple[tuple[int, str], ...]:
+        """Returns the number and text of each line outside fenced blocks."""
+        kept, fenced = [], False
+        for number, line in enumerate(self.lines, 1):
+            if K_FENCE.match(line):
+                fenced = not fenced
+            elif not fenced:
+                kept.append((number, line))
+        return tuple(kept)
+
+    def section(self, name: str) -> tuple[tuple[int, str], ...] | None:
+        """Returns the heading and body lines of a `##` section, or None without it."""
+        found: list[tuple[int, str]] | None = None
+        for number, line in self.body:
+            if line.startswith("## "):
+                if found is not None:
+                    break
+                found = [(number, line)] if line[3:].strip() == name else None
+            elif found is not None:
+                found.append((number, line))
+        return None if found is None else tuple(found)
 
     def line_of(self, prefix: str) -> int:
         """Returns the number of the first line starting with a prefix, or 1."""

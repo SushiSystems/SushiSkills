@@ -19,6 +19,7 @@ K_IMPORTS = {
     (".py",): re.compile(r"^\s*(?:from|import)\s+([\w.]+)"),
     (".hpp", ".h", ".cpp", ".cc"): re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]'),
     (".ts", ".tsx"): re.compile(r"""^\s*(?:import|export)\b.*\bfrom\s+['"]([^'"]+)['"]"""),
+    (".rs",): re.compile(r"^\s*(?:pub(?:\([^)]*\))?\s+)?use\s+([\w:]+)"),
 }
 
 
@@ -32,8 +33,8 @@ class Boundary:
     def refuses(self, imported: str) -> str:
         """Returns the forbidden prefix an import falls under, or an empty string."""
         for prefix in self.forbidden:
-            stem = prefix.rstrip("./")
-            if imported == stem or imported.startswith((stem + ".", stem + "/")):
+            stem = prefix.rstrip("./:")
+            if imported == stem or imported.startswith((stem + ".", stem + "/", stem + "::")):
                 return prefix
         return ""
 

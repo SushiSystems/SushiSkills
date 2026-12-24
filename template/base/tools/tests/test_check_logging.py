@@ -17,11 +17,12 @@ class LoggingTest(unittest.TestCase):
     """Tests rule_direct_output."""
 
     def test_output_around_the_logger_is_reported_in_each_language(self) -> None:
-        """Reports print, std::cout and console.log on the line that writes."""
+        """Reports print, std::cout, console.log and println! on the line that writes."""
         cases = (
             ("src/a.py", ("K_LOGGER.info('x')", "print('x')")),
             ("src/a.cpp", ("// std::cout in a comment", "std::cout << x;")),
             ("src/a.ts", ("logger.info(x);", "console.log(x);")),
+            ("src/a.rs", ('tracing::info!("x");', 'println!("x");')),
         )
         for key, lines in cases:
             with self.subTest(key=key):
