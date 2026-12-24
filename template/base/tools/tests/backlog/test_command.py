@@ -80,6 +80,15 @@ class BacklogCommandTest(unittest.TestCase):
         text = (self.root / "docs" / "BACKLOG.md").read_text(encoding="utf-8")
         self.assertEqual((1, K_EMPTY), (code, text))
 
+    def test_priority_the_owner_refuses_is_not_set(self) -> None:
+        """Keeps a P1 entry as it was when it may not become a P3."""
+        self.run_command("add", "--priority", "P1", "--title", "Fix w", "--done-when", "w passes")
+
+        code, _ = self.run_command("set", "B-1", "Pri", "P3", allowed=False)
+
+        _, shown = self.run_command("show", "B-1")
+        self.assertEqual((1, True), (code, "Pri: P1" in shown))
+
     def test_check_reports_a_late_entry_and_passes(self) -> None:
         """Exits 0 and names the entry past its limit."""
         self.run_command("add", "--priority", "P0", "--title", "Fix z", "--done-when", "z passes")

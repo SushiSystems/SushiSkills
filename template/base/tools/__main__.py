@@ -6,9 +6,11 @@
 
 from __future__ import annotations
 
+import io
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from typing import TextIO
 
 from tools import budget, check_command, check_commit_message, run_steps, run_tests
 from tools.backlog import command as backlog_command
@@ -27,6 +29,13 @@ K_COMMANDS: dict[str, Callable[[Path, list[str]], int]] = {
 }
 
 
+def use_utf8(*streams: TextIO) -> None:
+    """Makes each stream write UTF-8, so no console code page stops a title from printing."""
+    for stream in streams:
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8")
+
+
 def main(arguments: list[str]) -> int:
     """Runs one command and returns its exit code."""
     if not arguments or arguments[0] not in K_COMMANDS:
@@ -36,4 +45,5 @@ def main(arguments: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    use_utf8(sys.stdout, sys.stderr)
     sys.exit(main(sys.argv[1:]))

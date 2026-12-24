@@ -10,7 +10,7 @@ import contextlib
 import io
 import unittest
 
-from tools.__main__ import main
+from tools.__main__ import main, use_utf8
 
 K_TEST_SIZE = "small"
 
@@ -27,3 +27,14 @@ class MainTest(unittest.TestCase):
                     code = main(arguments)
 
                 self.assertEqual((2, True), (code, error.getvalue().startswith("usage:")))
+
+    def test_console_stream_writes_a_title_its_code_page_lacks(self) -> None:
+        """Writes a Turkish capital through a stream opened in cp1252."""
+        written = io.BytesIO()
+        stream = io.TextIOWrapper(written, encoding="cp1252")
+
+        use_utf8(stream)
+        stream.write("\u0130")
+        stream.flush()
+
+        self.assertEqual("\u0130".encode("utf-8"), written.getvalue())

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-24 — template: Made `backlog set` ask the owner before an entry becomes P2 or P3, and the tools print UTF-8 so a Turkish title no longer crashes a listing (`base/tools/backlog/`, `__main__.py`).
 - 2026-12-24 — template: Stopped reading "was changed" and a bare "fixed in" in a comment as history, which flagged descriptions of behaviour (`base/tools/comment_rules.py`).
 - 2026-12-24 — template: Brought the design check to the six sections, `verified`, the four status forms and the phase table (`base/tools/design/`).
 - 2026-12-24 — template: Made `backlog add` ask the owner before a P2 or P3 entry, and `backlog check` name late entries without failing (`base/tools/backlog/`, `base/docs/BACKLOG.md`).

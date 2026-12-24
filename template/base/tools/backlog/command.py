@@ -79,7 +79,8 @@ def _here(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
 
 def _add(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
     """Adds an entry and prints its ID; a P2 or P3 entry only when the owner allows it."""
-    if options.priority in K_ASKED_PRIORITIES and not options.ask(_question(root, options)):
+    question = _question(root, options.priority, options.title, options.done_when)
+    if options.priority in K_ASKED_PRIORITIES and not options.ask(question):
         print(f"error: the owner did not allow a {options.priority} entry", file=sys.stderr)
         return 1
     layout = read_backlog(root)
@@ -98,18 +99,20 @@ def _add(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
     return 0
 
 
-def _question(root: Path, options: argparse.Namespace) -> str:
+def _question(root: Path, priority: str, title: str, done_when: str) -> str:
     """Returns what the owner reads before answering."""
-    return (
-        f"Open a {options.priority} backlog entry?\n\n{options.title}\n\n"
-        f"Done when: {options.done_when}\n\n{root}"
-    )
+    return f"Open a {priority} backlog entry?\n\n{title}\n\nDone when: {done_when}\n\n{root}"
 
 
 def _set(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
-    """Changes one column of an entry."""
+    """Changes one column of an entry; making it a P2 or P3 needs the owner's permission."""
     layout = read_backlog(root)
     backlog = set_column(layout.backlog(), options.ident, options.column, options.value)
+    old, new = layout.backlog().find(options.ident), backlog.find(options.ident)
+    if new.priority != old.priority and new.priority in K_ASKED_PRIORITIES:
+        if not options.ask(_question(root, new.priority, new.title, new.done_when)):
+            print(f"error: the owner did not allow a {new.priority} entry", file=sys.stderr)
+            return 1
     write_backlog(root, layout, backlog)
     return 0
 
