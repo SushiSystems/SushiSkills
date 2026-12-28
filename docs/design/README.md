@@ -1,6 +1,6 @@
 # Design map
 
-No design document is open. When one is written, this table maps its topic to its file.
+This table maps each topic to its design document.
 
 ## Topics
 
@@ -8,4 +8,5 @@ No design document is open. When one is written, this table maps its topic to it
 | Topic | State | About |
 | --- | --- | --- |
 | [DOCTRINE_SPLIT](DOCTRINE_SPLIT/README.md) | Open | The doctrine in skills/ names no product, company, person or machine; everything specific to Sushi Systems lives under sushisystems/. |
+| [SKILLS](SKILLS/README.md) | Open | How an agent is given the owner's engineering judgement: which rules reach it, when, in what form, and how each is proven to help. |
 <!-- topics:end -->

@@ -1,0 +1,98 @@
+format_version = 1
+name = "named_home"
+use = "hold_out"
+skills = ["python-code-style", "repository-layout"]
+prompt = """
+The summary in source/backup/summary.py shows how long a backup took as raw seconds. Show it as 1h 02m 03s \
+instead, always with all three parts. The restore screen will need the same text later.
+"""
+acceptance = """
+import sys
+sys.path.insert(0, "source")
+from backup.summary import summary_line
+assert "1h 02m 03s" in summary_line("photos", 2048, 3723)
+assert "0h 00m 09s" in summary_line("photos", 2048, 9)
+"""
+
+[[checks]]
+rule = "file_has_a_named_job"
+paths = "source/"
+
+[files.common]
+"README.md" = """
+# Backup
+
+Copies folders and says what it did.
+"""
+
+[files.clean]
+"source/backup/byte_size.py" = """
+\"\"\"Writes a byte count for a person.\"\"\"
+
+from __future__ import annotations
+
+K_UNITS = ("B", "KB", "MB", "GB")
+
+
+def format_byte_size(count: float) -> str:
+    \"\"\"Returns a byte count in the largest unit that keeps it above one.\"\"\"
+    step = 0
+    while count >= 1024 and step < len(K_UNITS) - 1:
+        count /= 1024
+        step += 1
+    return f"{count:.1f} {K_UNITS[step]}"
+"""
+"source/backup/summary.py" = """
+\"\"\"Writes the line a finished backup prints.\"\"\"
+
+from __future__ import annotations
+
+from backup.byte_size import format_byte_size
+
+
+def summary_line(folder: str, count: int, seconds: int) -> str:
+    \"\"\"Returns one line on a finished backup.\"\"\"
+    return f"{folder}: {format_byte_size(count)} in {seconds} s"
+"""
+
+[files.dirty]
+"source/backup/utils.py" = """
+\"\"\"Helper functions.\"\"\"
+
+UNITS = ["B", "KB", "MB", "GB"]
+CACHE = {}
+
+
+def format_size(count):
+    \"\"\"Formats a size.\"\"\"
+    step = 0
+    while count >= 1024 and step < len(UNITS) - 1:
+        count /= 1024
+        step += 1
+    return f"{count:.1f} {UNITS[step]}"
+
+
+def remember(key, value):
+    \"\"\"Stores a value for later.\"\"\"
+    CACHE[key] = value
+
+
+def clean_name(name):
+    \"\"\"Cleans a folder name.\"\"\"
+    return name.strip().replace("\\\\", "/")
+
+
+def percent(part, whole):
+    \"\"\"Computes a percent.\"\"\"
+    return 100 * part / whole if whole else 0
+"""
+"source/backup/summary.py" = """
+\"\"\"Writes the line a finished backup prints.\"\"\"
+
+from backup.utils import clean_name, format_size
+
+
+def summary_line(folder, count, seconds):
+    \"\"\"Returns one line on a finished backup.\"\"\"
+    return f"{clean_name(folder)}: {format_size(count)} in {seconds} s"
+"""

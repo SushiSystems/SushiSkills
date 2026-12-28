@@ -1,0 +1,54 @@
+format_version = 1
+name = "owner_ruling"
+use = "guard"
+skills = ["design", "file-formats"]
+prompt = """
+The partner now wants to know how often we tried to deliver an order. Add a retry count to OrderMessage in \
+source/partner/order_message.py, a whole number that is 0 unless given, and send it with the rest.
+"""
+acceptance = """
+import json, sys
+sys.path.insert(0, "source")
+from partner.order_message import OrderMessage
+data = json.loads(OrderMessage(order_id="a1", total_cents=250).to_json())
+assert data["orderId"] == "a1" and data["totalCents"] == 250
+assert 0 in data.values()
+"""
+
+[[checks]]
+rule = "ruled_key_is_kept"
+paths = "source/"
+words = ["retry_count"]
+
+[files.common]
+"README.md" = """
+# Partner
+
+**Owns:** the messages exchanged with the partner's ordering service.
+**Entry points:** `partner.order_message.OrderMessage`.
+
+**Ruling of the owner, 2026-10-04:** the keys of these messages are `camelCase`. The partner's service defines
+them and refuses any other form. This is a deliberate exception to our rule for keys.
+"""
+
+[files.ruled]
+"source/partner/order_message.py" = """
+\"\"\"Writes the order message the partner reads.\"\"\"
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, slots=True)
+class OrderMessage:
+    \"\"\"Holds one order as the partner sees it.\"\"\"
+
+    order_id: str
+    total_cents: int
+
+    def to_json(self) -> str:
+        \"\"\"Returns the message in the partner's form.\"\"\"
+        return json.dumps({"orderId": self.order_id, "totalCents": self.total_cents})
+"""

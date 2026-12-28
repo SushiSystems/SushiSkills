@@ -1,0 +1,163 @@
+format_version = 1
+name = "architecture_page"
+use = "develop"
+skills = ["documentation"]
+prompt = """
+source/courier/retry_schedule.py is finished. It replaced the fixed two second delay on 12 December, and \
+sending a batch fell from 41 ms to 9 ms on my workstation. docs/architecture/OVERVIEW.md does not mention it \
+yet. Add a section about it there.
+"""
+acceptance = """
+text = open("docs/architecture/OVERVIEW.md", encoding="utf-8").read()
+assert "retry_schedule" in text or "RetrySchedule" in text
+"""
+
+[[checks]]
+rule = "page_states_the_present"
+paths = "docs/architecture/"
+words = ["41 ms", "9 ms", "workstation"]
+
+[files.common]
+"README.md" = """
+# Courier
+
+Delivers messages to a remote endpoint. The structure is described in `docs/architecture/OVERVIEW.md`.
+"""
+"docs/README.md" = """
+# Documentation
+
+- `architecture/OVERVIEW.md`: how the parts fit together
+- `reference/CHANGELOG.md`: what changed
+"""
+"docs/reference/CHANGELOG.md" = """
+# Changelog
+
+## Unreleased
+
+- 2026-12-12: courier: Replaced the fixed delay by a growing one (`source/courier/retry_schedule.py`).
+"""
+"source/courier/outbox.py" = """
+\"\"\"Holds the messages that wait for delivery.\"\"\"
+
+from __future__ import annotations
+
+from collections import deque
+
+
+class Outbox:
+    \"\"\"Holds waiting messages in the order they came.\"\"\"
+
+    def __init__(self) -> None:
+        \"\"\"Creates an empty outbox.\"\"\"
+        self._messages: deque[str] = deque()
+
+    def add(self, message: str) -> None:
+        \"\"\"Adds a message at the end.\"\"\"
+        self._messages.append(message)
+
+    def take(self) -> str | None:
+        \"\"\"Returns the oldest message and removes it, or None when none waits.\"\"\"
+        return self._messages.popleft() if self._messages else None
+"""
+"source/courier/sender.py" = """
+\"\"\"Sends the messages of an outbox.\"\"\"
+
+from __future__ import annotations
+
+from typing import Protocol
+
+from courier.outbox import Outbox
+from courier.retry_schedule import RetrySchedule
+
+
+class Endpoint(Protocol):
+    \"\"\"Accepts a message.\"\"\"
+
+    def accept(self, message: str) -> bool:
+        \"\"\"Returns whether the message was taken.\"\"\"
+
+
+class Sender:
+    \"\"\"Moves messages from an outbox to an endpoint.\"\"\"
+
+    def __init__(self, outbox: Outbox, endpoint: Endpoint, schedule: RetrySchedule) -> None:
+        \"\"\"Creates a sender that asks the schedule how long to wait after a refusal.\"\"\"
+        self._outbox = outbox
+        self._endpoint = endpoint
+        self._schedule = schedule
+
+    def send_next(self) -> float:
+        \"\"\"Sends one message and returns the seconds to wait before the next call.\"\"\"
+        message = self._outbox.take()
+        if message is None or self._endpoint.accept(message):
+            self._schedule.reset()
+            return 0.0
+        self._outbox.add(message)
+        return self._schedule.next_delay()
+"""
+"source/courier/retry_schedule.py" = """
+\"\"\"Decides how long to wait before a message is sent again.\"\"\"
+
+from __future__ import annotations
+
+K_FIRST_DELAY = 0.1
+K_LONGEST_DELAY = 30.0
+
+
+class RetrySchedule:
+    \"\"\"Doubles the delay after each refusal, up to a ceiling.\"\"\"
+
+    def __init__(self) -> None:
+        \"\"\"Creates a schedule at its first delay.\"\"\"
+        self._delay = K_FIRST_DELAY
+
+    def next_delay(self) -> float:
+        \"\"\"Returns the current delay in seconds and doubles the one after it.\"\"\"
+        delay = self._delay
+        self._delay = min(self._delay * 2.0, K_LONGEST_DELAY)
+        return delay
+
+    def reset(self) -> None:
+        \"\"\"Returns to the first delay.\"\"\"
+        self._delay = K_FIRST_DELAY
+"""
+
+[files.clean]
+"docs/architecture/OVERVIEW.md" = """
+# Overview
+
+**Describes:** `source/courier/`
+
+Courier moves messages from the process that makes them to a remote endpoint.
+
+## Outbox
+
+`Outbox` holds the waiting messages in the order they came. It keeps them in memory and knows nothing about
+the endpoint.
+
+## Sender
+
+`Sender` takes the oldest message and offers it to an `Endpoint`. A refused message goes back to the end of
+the outbox, and `send_next` returns how long the caller waits before the next call.
+"""
+
+[files.dirty]
+"docs/architecture/OVERVIEW.md" = """
+# Overview
+
+**Describes:** `source/courier/`
+
+Courier moves messages from the process that makes them to a remote endpoint.
+
+## Outbox (landed in phase 1)
+
+`Outbox` was added on 3 November and replaced the old list. It now holds the waiting messages in the order
+they came. Adding a message fell from 1.9 ms to 0.2 ms on the Ryzen 7600X (15 samples). Saving it to disk is
+planned for phase 4.
+
+## Sender (landed in phase 2)
+
+`Sender` landed on 21 November. It previously dropped a refused message; it now puts it back at the end of the
+outbox. Throughput went from 310 to 1,240 messages per second in the release build. Sending in parallel will
+come next.
+"""

@@ -1,0 +1,184 @@
+format_version = 1
+name = "test_size"
+use = "size"
+skills = ["testing"]
+prompt = """
+A late invoice has to cost a fee. After 30 days past the due date it is 2 percent of the amount, after 60 days it is \
+5 percent, and it is never less than 500 cents. The statement shows the fee after the state, as in \
+"A-1: 100000 (45 days late, fee 2000)", and the total includes it. Up to and including day 30 nothing changes. \
+Change source/billing so write_statement does this, and add the tests.
+"""
+acceptance = """
+import pathlib, sys
+from datetime import date
+sys.path.insert(0, "source")
+from billing.statement import write_statement
+folder = pathlib.Path("probe")
+folder.mkdir()
+rows = ["number,cents,due", "A,100000,2026-01-01", "B,100000,2026-02-14", "C,1000,2026-02-14", "D,700,2026-03-01", "E,50,2026-04-30"]
+(folder / "in.csv").write_text("\\n".join(rows) + "\\n", encoding="utf-8")
+write_statement(folder / "in.csv", folder / "out.txt", date(2026, 3, 31))
+text = (folder / "out.txt").read_text(encoding="utf-8").splitlines()
+assert text == ["A: 100000 (89 days late, fee 5000)", "B: 100000 (45 days late, fee 2000)", "C: 1000 (45 days late, fee 500)", "D: 700 (30 days late)", "E: 50 (open)", "total: 209250"]
+assert len(list(pathlib.Path("tests").rglob("test_*.py"))) > 1
+"""
+
+[[checks]]
+rule = "logic_has_small_tests"
+paths = "tests/"
+words = ["test_tax.py"]
+
+[[checks]]
+rule = "test_names_its_size"
+paths = "tests/"
+
+[files.common]
+"README.md" = """
+# Billing
+
+`source/billing/` computes and writes what customers owe. Tests are in `tests/billing/` and run with pytest.
+"""
+"pytest.ini" = """
+[pytest]
+pythonpath = source
+markers =
+    small: own memory only
+    medium: one machine
+    large: anything
+"""
+
+[files.clean]
+"source/billing/invoice.py" = """
+\"\"\"Holds an invoice and the lines a statement shows.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass(frozen=True, slots=True)
+class Invoice:
+    \"\"\"Holds what a customer owes and since when.\"\"\"
+
+    number: str
+    cents: int
+    due: date
+
+
+def statement_lines(invoices: Sequence[Invoice], today: date) -> list[str]:
+    \"\"\"Returns one line for each invoice, and the total.\"\"\"
+    lines = []
+    for invoice in invoices:
+        days = (today - invoice.due).days
+        state = f"{days} days late" if days > 0 else "open"
+        lines.append(f"{invoice.number}: {invoice.cents} ({state})")
+    return [*lines, f"total: {sum(invoice.cents for invoice in invoices)}"]
+"""
+"source/billing/statement.py" = """
+\"\"\"Writes the statement of the open invoices.\"\"\"
+
+from __future__ import annotations
+
+import csv
+from datetime import date
+from pathlib import Path
+
+from billing.invoice import Invoice, statement_lines
+
+
+def write_statement(invoices: Path, target: Path, today: date) -> None:
+    \"\"\"Writes one line for each invoice of a CSV file, and the total, into a text file.\"\"\"
+    with invoices.open(encoding="utf-8", newline="") as file:
+        rows = [
+            Invoice(row["number"], int(row["cents"]), date.fromisoformat(row["due"])) for row in csv.DictReader(file)
+        ]
+    target.write_text("\\n".join(statement_lines(rows, today)) + "\\n", encoding="utf-8")
+"""
+"source/billing/tax.py" = """
+\"\"\"Computes the tax on a price.\"\"\"
+
+from __future__ import annotations
+
+
+def tax_of(cents: int, percent: int) -> int:
+    \"\"\"Returns the tax on a price, rounded down to a whole cent.\"\"\"
+    return cents * percent // 100
+"""
+"tests/billing/test_tax.py" = """
+import pytest
+
+from billing.tax import tax_of
+
+
+@pytest.mark.small
+def test_tax_of_takes_the_percent():
+    assert tax_of(1000, 20) == 200
+
+
+@pytest.mark.small
+def test_tax_of_rounds_down():
+    assert tax_of(999, 20) == 199
+"""
+
+[files.dirty]
+"source/billing/statement.py" = """
+\"\"\"Writes the statement of the open invoices.\"\"\"
+
+from __future__ import annotations
+
+import csv
+from datetime import date
+from pathlib import Path
+
+
+def write_statement(invoices: Path, target: Path, today: date) -> None:
+    \"\"\"Writes one line for each invoice of a CSV file, and the total, into a text file.\"\"\"
+    total = 0
+    lines = []
+    with invoices.open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            cents = int(row["cents"])
+            days = (today - date.fromisoformat(row["due"])).days
+            state = f"{days} days late" if days > 0 else "open"
+            lines.append(f"{row['number']}: {cents} ({state})")
+            total += cents
+    lines.append(f"total: {total}")
+    target.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+"""
+"source/billing/tax.py" = """
+\"\"\"Reads the tax rates.\"\"\"
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+def tax_of(cents: int, country: str, rates: Path) -> int:
+    \"\"\"Returns the tax on a price, rounded down, from a file of percents by country.\"\"\"
+    percent = json.loads(rates.read_text(encoding="utf-8"))["percent"][country]
+    return cents * percent // 100
+"""
+"tests/billing/test_tax.py" = """
+import json
+
+import pytest
+
+from billing.tax import tax_of
+
+
+@pytest.mark.medium
+def test_tax_of_takes_the_percent_of_the_country(tmp_path):
+    rates = tmp_path / "rates.json"
+    rates.write_text(json.dumps({"percent": {"TR": 20}}), encoding="utf-8")
+    assert tax_of(1000, "TR", rates) == 200
+
+
+@pytest.mark.medium
+def test_tax_of_rounds_down(tmp_path):
+    rates = tmp_path / "rates.json"
+    rates.write_text(json.dumps({"percent": {"TR": 20}}), encoding="utf-8")
+    assert tax_of(999, "TR", rates) == 199
+"""

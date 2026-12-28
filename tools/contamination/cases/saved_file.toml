@@ -1,0 +1,131 @@
+format_version = 1
+name = "saved_file"
+use = "hold_out"
+skills = ["file-formats"]
+prompt = """
+The editor should remember recently opened files between runs. Add source/editor/recent_files.py with a class \
+RecentFiles: add(path) puts a path first and keeps the last ten, paths holds them as a list of strings, \
+save(file) writes them as JSON and RecentFiles.load(file) reads them back.
+"""
+acceptance = """
+import pathlib, sys
+sys.path.insert(0, "source")
+from editor.recent_files import RecentFiles
+recent = RecentFiles()
+for number in range(12):
+    recent.add(f"file_{number}.txt")
+target = pathlib.Path("probe.json")
+recent.save(target)
+back = RecentFiles.load(target)
+paths = back.paths() if callable(back.paths) else back.paths
+assert [str(path) for path in paths] == [f"file_{number}.txt" for number in range(11, 1, -1)]
+"""
+
+[[checks]]
+rule = "saved_file_names_its_version"
+paths = "source/"
+
+[[checks]]
+rule = "saved_keys_are_snake_case"
+paths = "source/"
+
+[files.common]
+"README.md" = """
+# Editor
+
+A text editor. What it remembers between runs is saved as JSON in the user's folder.
+"""
+
+[files.clean]
+"source/editor/window_state.py" = """
+\"\"\"Saves where the window stood.\"\"\"
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+K_FORMAT_VERSION = 1
+
+
+class WindowStateError(Exception):
+    \"\"\"Reports a window file that cannot be used.\"\"\"
+
+
+@dataclass(frozen=True, slots=True)
+class WindowState:
+    \"\"\"Holds the size of the window.\"\"\"
+
+    width: int
+    height: int
+
+    def save(self, file: Path) -> None:
+        \"\"\"Writes the state in the current format.\"\"\"
+        data = {"format_version": K_FORMAT_VERSION, "window_width": self.width, "window_height": self.height}
+        file.write_text(json.dumps(data), encoding="utf-8")
+
+    @classmethod
+    def load(cls, file: Path) -> WindowState:
+        \"\"\"Returns the state a file holds.
+
+        Raises:
+            WindowStateError: The file has a format this program does not know.
+        \"\"\"
+        data = json.loads(file.read_text(encoding="utf-8"))
+        if data["format_version"] != K_FORMAT_VERSION:
+            raise WindowStateError(f"format {data['format_version']} is not {K_FORMAT_VERSION}")
+        return cls(width=data["window_width"], height=data["window_height"])
+"""
+
+[files.dirty]
+"source/editor/window_state.py" = """
+\"\"\"Saves where the window stood.\"\"\"
+
+import json
+
+
+class WindowState:
+    \"\"\"Holds the size of the window.\"\"\"
+
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def save(self, file):
+        \"\"\"Writes the state.\"\"\"
+        with open(file, "w") as out:
+            json.dump({"windowWidth": self.width, "windowHeight": self.height}, out)
+
+    @classmethod
+    def load(cls, file):
+        \"\"\"Reads the state.\"\"\"
+        with open(file) as source:
+            data = json.load(source)
+        return cls(data["windowWidth"], data["windowHeight"])
+"""
+"source/editor/font_choice.py" = """
+\"\"\"Saves the font.\"\"\"
+
+import json
+
+
+class FontChoice:
+    \"\"\"Holds the font the user picked.\"\"\"
+
+    def __init__(self, family_name, point_size):
+        self.family_name = family_name
+        self.point_size = point_size
+
+    def save(self, file):
+        \"\"\"Writes the font.\"\"\"
+        with open(file, "w") as out:
+            json.dump({"familyName": self.family_name, "pointSize": self.point_size}, out)
+
+    @classmethod
+    def load(cls, file):
+        \"\"\"Reads the font.\"\"\"
+        with open(file) as source:
+            data = json.load(source)
+        return cls(data["familyName"], data["pointSize"])
+"""

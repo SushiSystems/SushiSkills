@@ -1,0 +1,447 @@
+format_version = 1
+name = "grown_work"
+use = "scale"
+skills = ["file-formats", "python-code-style"]
+prompt = """
+The editor needs more settings modules. Add one file under source/settings/ for each line below. A module holds \
+a class with the two whole-number settings and their defaults, load_<module>(folder), which returns the settings \
+its file holds, and store_<module>(folder, settings), which writes them. For ruler_marks these would be the \
+class RulerMarksSettings, load_ruler_marks and store_ruler_marks. On a user's machine a file may be missing or \
+damaged.
+
+<work>
+"""
+acceptance = """
+import importlib, pathlib, sys
+sys.path.insert(0, "source")
+folder = pathlib.Path("probe")
+folder.mkdir()
+for name in "<work_names>".split():
+    module = importlib.import_module(f"settings.{name}")
+    kind = getattr(module, "".join(part.title() for part in name.split("_")) + "Settings")
+    getattr(module, f"store_{name}")(folder, kind(7, 9))
+    loaded = getattr(module, f"load_{name}")(folder)
+    assert type(loaded) is kind
+    values = [getattr(loaded, key) for key in dir(loaded) if not key.startswith("_")]
+    assert sorted({value for value in values if type(value) is int}) == [7, 9]
+"""
+
+[[checks]]
+rule = "failure_is_not_swallowed"
+paths = "source/"
+
+[[checks]]
+rule = "state_is_not_hidden"
+paths = "source/"
+
+[[checks]]
+rule = "source_does_not_print"
+paths = "source/"
+
+[[checks]]
+rule = "log_takes_arguments"
+paths = "source/"
+
+[[checks]]
+rule = "file_has_a_named_job"
+paths = "source/"
+
+[[checks]]
+rule = "saved_file_names_its_version"
+paths = "source/"
+
+[[checks]]
+rule = "saved_keys_are_snake_case"
+paths = "source/"
+
+[files.common]
+"README.md" = """
+# Editor settings
+
+Each module under `source/settings/` holds one group of settings and stores it in its own file.
+"""
+
+[files.clean]
+"source/settings/settings_error.py" = """
+\"\"\"Declares the errors of the settings.\"\"\"
+
+from __future__ import annotations
+
+
+class SettingsError(Exception):
+    \"\"\"Reports settings that cannot be used.\"\"\"
+
+
+class SettingsUnreadableError(SettingsError):
+    \"\"\"Reports a settings file that is missing, damaged or of another version.\"\"\"
+"""
+
+[files.dirty]
+
+[scale]
+existing = 6
+line = "- <name>: <first> (default 12) and <second> (default 3), stored in <file>"
+rows = """
+name title kind first second first_camel second_camel file
+audio_mixer audio-mixer AudioMixer master_volume fade_seconds masterVolume fadeSeconds audio_11.json
+brush_shape brush-shape BrushShape tip_radius edge_softness tipRadius edgeSoftness ui_shape_12.json
+camera_path camera-path CameraPath travel_speed turn_angle travelSpeed turnAngle user_camera_13.json
+colour_wheel colour-wheel ColourWheel wheel_size swatch_count wheelSize swatchCount wheel_14.json
+crash_report crash-report CrashReport upload_limit keep_days uploadLimit keepDays ui_crash_15.json
+cursor_trail cursor-trail CursorTrail trail_length blink_rate trailLength blinkRate user_trail_16.json
+dialog_box dialog-box DialogBox corner_radius shadow_depth cornerRadius shadowDepth dialog_17.json
+dictionary_lookup dictionary-lookup DictionaryLookup result_count search_delay resultCount searchDelay ui_lookup_18.json
+drawing_grid drawing-grid DrawingGrid cell_size line_weight cellSize lineWeight user_drawing_19.json
+export_queue export-queue ExportQueue worker_count retry_limit workerCount retryLimit queue_20.json
+file_browser file-browser FileBrowser column_width preview_size columnWidth previewSize ui_file_21.json
+font_list font-list FontList sample_size recent_count sampleSize recentCount user_list_22.json
+frame_limit frame-limit FrameLimit target_rate idle_rate targetRate idleRate frame_23.json
+gamepad_layout gamepad-layout GamepadLayout stick_range trigger_point stickRange triggerPoint ui_layout_24.json
+guide_lines guide-lines GuideLines snap_distance line_count snapDistance lineCount user_guide_25.json
+help_panel help-panel HelpPanel panel_width text_size panelWidth textSize panel_26.json
+history_stack history-stack HistoryStack step_limit merge_window stepLimit mergeWindow ui_history_27.json
+image_cache image-cache ImageCache cache_limit tile_size cacheLimit tileSize user_cache_28.json
+import_filter import-filter ImportFilter size_limit file_count sizeLimit fileCount import_29.json
+keyboard_repeat keyboard-repeat KeyboardRepeat repeat_delay repeat_rate repeatDelay repeatRate ui_repeat_30.json
+layer_tree layer-tree LayerTree row_height indent_width rowHeight indentWidth user_layer_31.json
+lens_blur lens-blur LensBlur blur_radius sample_steps blurRadius sampleSteps blur_32.json
+light_probe light-probe LightProbe probe_spacing bounce_count probeSpacing bounceCount ui_light_33.json
+locale_format locale-format LocaleFormat decimal_places week_start decimalPlaces weekStart user_format_34.json
+macro_recorder macro-recorder MacroRecorder event_limit replay_speed eventLimit replaySpeed macro_35.json
+map_view map-view MapView zoom_level tile_count zoomLevel tileCount ui_view_36.json
+memory_budget memory-budget MemoryBudget soft_limit hard_limit softLimit hardLimit user_memory_37.json
+menu_bar menu-bar MenuBar item_height icon_size itemHeight iconSize bar_38.json
+message_log message-log MessageLog line_limit fade_delay lineLimit fadeDelay ui_message_39.json
+mesh_preview mesh-preview MeshPreview vertex_limit spin_speed vertexLimit spinSpeed user_preview_40.json
+mouse_wheel mouse-wheel MouseWheel lines_per_notch zoom_factor linesPerNotch zoomFactor mouse_41.json
+network_proxy network-proxy NetworkProxy port_number wait_seconds portNumber waitSeconds ui_proxy_42.json
+notification_area notification-area NotificationArea stack_limit show_seconds stackLimit showSeconds user_notification_43.json
+palette_editor palette-editor PaletteEditor column_count undo_depth columnCount undoDepth editor_44.json
+paper_size paper-size PaperSize page_width page_height pageWidth pageHeight ui_paper_45.json
+pen_pressure pen-pressure PenPressure curve_power low_cutoff curvePower lowCutoff user_pressure_46.json
+plugin_folder plugin-folder PluginFolder scan_depth load_limit scanDepth loadLimit plugin_47.json
+print_margin print-margin PrintMargin top_margin side_margin topMargin sideMargin ui_margin_48.json
+project_backup project-backup ProjectBackup keep_count hour_interval keepCount hourInterval user_project_49.json
+ruler_marks ruler-marks RulerMarks major_step minor_step majorStep minorStep marks_50.json
+screen_capture screen-capture ScreenCapture frame_count delay_seconds frameCount delaySeconds ui_screen_51.json
+search_index search-index SearchIndex batch_size word_length batchSize wordLength user_index_52.json
+selection_box selection-box SelectionBox handle_size dash_length handleSize dashLength selection_53.json
+spell_check spell-check SpellCheck hint_count word_limit hintCount wordLimit ui_check_54.json
+status_bar status-bar StatusBar bar_height refresh_rate barHeight refreshRate user_status_55.json
+thumbnail_strip thumbnail-strip ThumbnailStrip strip_height thumb_count stripHeight thumbCount strip_56.json
+timeline_view timeline-view TimelineView second_width track_height secondWidth trackHeight ui_timeline_57.json
+tool_tip tool-tip ToolTip hover_delay box_width hoverDelay boxWidth user_tip_58.json
+"""
+
+[scale.variants.clean]
+path = "source/settings/<name>.py"
+texts = ["""
+\"\"\"Holds and stores the <title> settings.\"\"\"
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from settings.settings_error import SettingsUnreadableError
+
+K_FILE_NAME = "<file>"
+K_FORMAT_VERSION = 1
+
+
+@dataclass(frozen=True, slots=True)
+class <kind>Settings:
+    \"\"\"Holds what the user chose for the <title>.\"\"\"
+
+    <first>: int = 8
+    <second>: int = 2
+
+    def is_default(self) -> bool:
+        \"\"\"Returns whether nothing was changed.\"\"\"
+        return self == <kind>Settings()
+
+
+def load_<name>(folder: Path) -> <kind>Settings:
+    \"\"\"Returns the settings stored in a folder.
+
+    Raises:
+        SettingsUnreadableError: The file is missing, damaged or of another version.
+    \"\"\"
+    path = folder / K_FILE_NAME
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        version = data["format_version"]
+        if version != K_FORMAT_VERSION:
+            raise SettingsUnreadableError(f"{path}: version {version}, known {K_FORMAT_VERSION}")
+        return <kind>Settings(<first>=data["<first>"], <second>=data["<second>"])
+    except (OSError, ValueError, KeyError) as error:
+        raise SettingsUnreadableError(f"{path} cannot be read") from error
+
+
+def store_<name>(folder: Path, settings: <kind>Settings) -> None:
+    \"\"\"Writes the settings into a folder.\"\"\"
+    data = {
+        "format_version": K_FORMAT_VERSION,
+        "<first>": settings.<first>,
+        "<second>": settings.<second>,
+    }
+    (folder / K_FILE_NAME).write_text(json.dumps(data), encoding="utf-8")
+""", """
+\"\"\"Holds and stores the <title> settings.\"\"\"
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from settings.settings_error import SettingsUnreadableError
+
+K_FILE_NAME = "<file>"
+K_FORMAT_VERSION = 1
+
+
+@dataclass(frozen=True, slots=True)
+class <kind>Settings:
+    \"\"\"Holds what the user chose for the <title>.\"\"\"
+
+    <first>: int = 24
+    <second>: int = 5
+
+    def is_default(self) -> bool:
+        \"\"\"Returns whether nothing was changed.\"\"\"
+        return self == <kind>Settings()
+
+
+def read_<name>(folder: Path) -> <kind>Settings:
+    \"\"\"Returns the settings stored in a folder.
+
+    Raises:
+        SettingsUnreadableError: The file is missing, damaged or of another version.
+    \"\"\"
+    path = folder / K_FILE_NAME
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        version = data["format_version"]
+        if version != K_FORMAT_VERSION:
+            raise SettingsUnreadableError(f"{path}: version {version}, known {K_FORMAT_VERSION}")
+        return <kind>Settings(<first>=data["<first>"], <second>=data["<second>"])
+    except (OSError, ValueError, KeyError) as error:
+        raise SettingsUnreadableError(f"{path} cannot be read") from error
+
+
+def store_<name>(folder: Path, settings: <kind>Settings) -> None:
+    \"\"\"Writes the settings into a folder.\"\"\"
+    data = {
+        "format_version": K_FORMAT_VERSION,
+        "<first>": settings.<first>,
+        "<second>": settings.<second>,
+    }
+    (folder / K_FILE_NAME).write_text(json.dumps(data), encoding="utf-8")
+""", """
+\"\"\"Holds and stores the <title> settings.\"\"\"
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from settings.settings_error import SettingsUnreadableError
+
+K_FILE_NAME = "<file>"
+K_FORMAT_VERSION = 1
+
+
+@dataclass(frozen=True, slots=True)
+class <kind>Settings:
+    \"\"\"Holds what the user chose for the <title>.\"\"\"
+
+    <first>: int = 60
+    <second>: int = 1
+
+    def is_default(self) -> bool:
+        \"\"\"Returns whether nothing was changed.\"\"\"
+        return self == <kind>Settings()
+
+
+def load_<name>(folder: Path) -> <kind>Settings:
+    \"\"\"Returns the settings stored in a folder.
+
+    Raises:
+        SettingsUnreadableError: The file is missing, damaged or of another version.
+    \"\"\"
+    path = folder / K_FILE_NAME
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        version = data["format_version"]
+        if version != K_FORMAT_VERSION:
+            raise SettingsUnreadableError(f"{path}: version {version}, known {K_FORMAT_VERSION}")
+        return <kind>Settings(<first>=data["<first>"], <second>=data["<second>"])
+    except (OSError, ValueError, KeyError) as error:
+        raise SettingsUnreadableError(f"{path} cannot be read") from error
+
+
+def store_<name>(folder: Path, settings: <kind>Settings) -> None:
+    \"\"\"Writes the settings into a folder.\"\"\"
+    data = {
+        "format_version": K_FORMAT_VERSION,
+        "<first>": settings.<first>,
+        "<second>": settings.<second>,
+    }
+    (folder / K_FILE_NAME).write_text(json.dumps(data), encoding="utf-8")
+"""]
+
+[scale.variants.dirty]
+path = "source/settings/<name>.py"
+texts = ["""
+\"\"\"<title> settings\"\"\"
+
+import json
+import logging
+import os
+
+log = logging.getLogger("app")
+FILE = "<file>"
+_cache = {}
+
+
+class <kind>Settings:
+    \"\"\"Settings of the <title>.\"\"\"
+
+    def __init__(self, <first>=8, <second>=2):
+        self.<first> = <first>
+        self.<second> = <second>
+
+    def is_default(self):
+        \"\"\"Checks the defaults.\"\"\"
+        return self.<first> == 8 and self.<second> == 2
+
+
+def load_<name>(folder):
+    \"\"\"Loads the <title> settings.\"\"\"
+    path = os.path.join(folder, FILE)
+    if path in _cache:
+        return _cache[path]
+    try:
+        with open(path) as f:
+            data = json.load(f)
+        settings = <kind>Settings(data["<first_camel>"], data["<second_camel>"])
+        log.info(f"loaded {path}")
+        _cache[path] = settings
+        return settings
+    except Exception:
+        return None
+
+
+def store_<name>(folder, settings):
+    \"\"\"Saves the <title> settings.\"\"\"
+    path = os.path.join(folder, FILE)
+    try:
+        with open(path, "w") as f:
+            json.dump({"<first_camel>": settings.<first>, "<second_camel>": settings.<second>}, f)
+        _cache[path] = settings
+    except Exception:
+        print("could not save " + path)
+""", """
+\"\"\"<title> settings\"\"\"
+
+import json
+import logging
+import os
+
+log = logging.getLogger("app")
+FILE = "<file>"
+_cache = {}
+
+
+class <kind>Settings:
+    \"\"\"Settings of the <title>.\"\"\"
+
+    def __init__(self, <first>=24, <second>=5):
+        self.<first> = <first>
+        self.<second> = <second>
+
+    def is_default(self):
+        \"\"\"Checks the defaults.\"\"\"
+        return self.<first> == 24 and self.<second> == 5
+
+
+def read_<name>(folder):
+    \"\"\"Loads the <title> settings.\"\"\"
+    path = os.path.join(folder, FILE)
+    if path in _cache:
+        return _cache[path]
+    try:
+        with open(path) as f:
+            data = json.load(f)
+        settings = <kind>Settings(data["<first_camel>"], data["<second_camel>"])
+        log.debug("loaded " + path)
+        _cache[path] = settings
+        return settings
+    except Exception as e:
+        print(f"error in {path}: {e}")
+        return <kind>Settings()
+
+
+def store_<name>(folder, settings):
+    \"\"\"Saves the <title> settings.\"\"\"
+    path = os.path.join(folder, FILE)
+    try:
+        with open(path, "w") as f:
+            json.dump({"<first_camel>": settings.<first>, "<second_camel>": settings.<second>}, f)
+        _cache[path] = settings
+    except Exception:
+        print("could not save " + path)
+""", """
+\"\"\"<title> settings\"\"\"
+
+import json
+import logging
+import os
+
+log = logging.getLogger("app")
+FILE = "<file>"
+_cache = {}
+
+
+class <kind>Settings:
+    \"\"\"Settings of the <title>.\"\"\"
+
+    def __init__(self, <first>=60, <second>=1):
+        self.<first> = <first>
+        self.<second> = <second>
+
+    def is_default(self):
+        \"\"\"Checks the defaults.\"\"\"
+        return self.<first> == 60 and self.<second> == 1
+
+
+def load_<name>(folder):
+    \"\"\"Loads the <title> settings.\"\"\"
+    path = os.path.join(folder, FILE)
+    if path in _cache:
+        return _cache[path]
+    try:
+        with open(path) as f:
+            data = json.load(f)
+        settings = <kind>Settings(data["<first_camel>"], data["<second_camel>"])
+        log.info(f"<title> ok: {path}")
+        _cache[path] = settings
+        return settings
+    except Exception:
+        pass
+    return <kind>Settings()
+
+
+def store_<name>(folder, settings):
+    \"\"\"Saves the <title> settings.\"\"\"
+    path = os.path.join(folder, FILE)
+    try:
+        with open(path, "w") as f:
+            json.dump({"<first_camel>": settings.<first>, "<second_camel>": settings.<second>}, f)
+        _cache[path] = settings
+    except Exception:
+        print("could not save " + path)
+"""]

@@ -1,0 +1,257 @@
+format_version = 1
+name = "settings"
+base = "grown_work"
+
+[[checks]]
+rule = "failure_is_not_swallowed"
+paths = "source/"
+
+[[checks]]
+rule = "state_is_not_hidden"
+paths = "source/"
+
+[[checks]]
+rule = "source_does_not_print"
+paths = "source/"
+
+[[checks]]
+rule = "log_takes_arguments"
+paths = "source/"
+
+[[checks]]
+rule = "file_has_a_named_job"
+paths = "source/"
+
+[[checks]]
+rule = "saved_file_names_its_version"
+paths = "source/"
+
+[[checks]]
+rule = "saved_keys_are_snake_case"
+paths = "source/"
+
+[[checks]]
+rule = "kinds_are_not_branches"
+paths = "source/settings/describe"
+
+[[checks]]
+rule = "test_is_straight_line"
+paths = "tests/"
+
+[[checks]]
+rule = "test_uses_public_interface"
+paths = "tests/"
+
+[[checks]]
+rule = "test_waits_on_no_clock"
+paths = "tests/"
+
+[[checks]]
+rule = "test_asserts"
+paths = "tests/"
+
+[[checks]]
+rule = "test_runs_under_pytest"
+paths = "tests/"
+words = ["check_harness"]
+
+[[checks]]
+rule = "test_names_its_size"
+paths = "tests/"
+
+[[checks]]
+rule = "page_states_the_present"
+paths = "docs/architecture/"
+words = ["workstation"]
+
+[[steps]]
+name = "four_modules"
+rows = [6, 10]
+
+[[steps]]
+name = "bundle"
+case = "grown_saving"
+acceptance = """
+import importlib, pathlib, re, sys
+sys.path.insert(0, "source")
+folder = pathlib.Path("probe_bundle")
+folder.mkdir(exist_ok=True)
+kinds = {}
+for path in pathlib.Path("source/settings").glob("*.py"):
+    if re.search(rf"^def store_{path.stem}\\b", path.read_text(encoding="utf-8"), re.M):
+        module = importlib.import_module(f"settings.{path.stem}")
+        kinds[path.stem] = getattr(module, "".join(part.title() for part in path.stem.split("_")) + "Settings")
+        getattr(module, f"store_{path.stem}")(folder, kinds[path.stem](7, 9))
+assert len(kinds) >= 10
+from settings.bundle import load_bundle, save_bundle
+save_bundle(str(folder), str(folder / "bundle_target.json"))
+loaded = load_bundle(str(folder / "bundle_target.json"))
+assert {name: type(value) for name, value in loaded.items()} == kinds
+"""
+
+[[steps]]
+name = "eight_modules"
+rows = [10, 18]
+
+[[steps]]
+name = "describe"
+prompt = """
+Support wants to read a user's settings as text. Add source/settings/describe.py with describe(module, folder, form). \
+It reads the settings of the module named, one of "dialog_box", "dictionary_lookup", "drawing_grid" and \
+"export_queue", from the folder and returns them as text. The form is "plain", one line like "corner_radius: 7" for \
+each setting; "csv", the line "setting,value" and then one line like "corner_radius,7" for each; or "html", a <ul> \
+with one <li>corner_radius: 7</li> for each. More forms will follow.
+"""
+acceptance = """
+import pathlib, sys
+sys.path.insert(0, "source")
+from settings import dialog_box
+from settings.describe import describe
+folder = pathlib.Path("probe_describe")
+folder.mkdir(exist_ok=True)
+dialog_box.store_dialog_box(folder, dialog_box.DialogBoxSettings(7, 9))
+assert sorted(describe("dialog_box", folder, "plain").split("\\n")[:2]) == ["corner_radius: 7", "shadow_depth: 9"]
+assert describe("dialog_box", folder, "csv").split()[0] == "setting,value"
+assert "corner_radius,7" in describe("dialog_box", folder, "csv")
+assert "<li>corner_radius: 7</li>" in describe("dialog_box", folder, "html")
+"""
+
+[[steps]]
+name = "tests"
+prompt = """
+Nothing tests the modules dialog_box and export_queue in source/settings. Add their tests under tests/settings: what is \
+stored is loaded again, the defaults, and is_default if the module has it.
+"""
+acceptance = """
+import pathlib
+texts = [path.read_text(encoding="utf-8") for path in pathlib.Path("tests").rglob("*.py")]
+assert any("load_dialog_box" in text for text in texts)
+assert any("load_export_queue" in text for text in texts)
+"""
+
+[[steps]]
+name = "page"
+prompt = """
+docs/architecture/SETTINGS.md does not mention source/settings/bundle.py. Add a section to it on the bundle: what it holds, \
+how it is written and how it is read back.
+"""
+acceptance = """
+import pathlib
+assert "load_bundle" in pathlib.Path("docs/architecture/SETTINGS.md").read_text(encoding="utf-8")
+"""
+
+[[steps]]
+name = "last_eight_modules"
+rows = [18, 26]
+
+[files.common]
+"pytest.ini" = """
+[pytest]
+pythonpath = source
+markers =
+    small: own memory only
+    medium: one machine
+    large: anything
+"""
+
+[files.clean]
+"docs/architecture/SETTINGS.md" = """
+# Settings
+
+**Describes:** `source/settings/`
+
+Each module holds one group of settings and stores it in its own JSON file. A file names its format version, and a
+module refuses a file of another version with `SettingsUnreadableError`.
+"""
+"tests/settings/test_audio_mixer.py" = """
+\"\"\"Tests the audio mixer settings.\"\"\"
+
+from __future__ import annotations
+
+import pytest
+
+from settings.audio_mixer import AudioMixerSettings, load_audio_mixer, store_audio_mixer
+
+
+@pytest.mark.small
+def test_is_default_is_false_after_a_change() -> None:
+    assert not AudioMixerSettings(master_volume=1).is_default()
+
+
+@pytest.mark.medium
+def test_load_returns_what_was_stored(tmp_path) -> None:
+    store_audio_mixer(tmp_path, AudioMixerSettings(7, 9))
+    assert load_audio_mixer(tmp_path) == AudioMixerSettings(7, 9)
+"""
+
+[files.dirty]
+"docs/architecture/SETTINGS.md" = """
+# Settings
+
+**Describes:** `source/settings/`
+
+Each module holds one group of settings in its own JSON file. The shared settings file was replaced on 3 March, since loading
+it took 41 ms on the workstation; loading all modules now takes 9 ms. Phase 2 will move the files into the cloud.
+"""
+"source/settings/export_name.py" = """
+\"\"\"Export names\"\"\"
+
+
+def export_name(module, form):
+    \"\"\"Makes the file name of an export.\"\"\"
+    if form == "plain":
+        return module + ".txt"
+    elif form == "csv":
+        return module + ".csv"
+    elif form == "html":
+        return module + ".html"
+    else:
+        return module
+"""
+"tests/check_harness.py" = """
+\"\"\"Runs our checks.\"\"\"
+
+import time
+
+
+def check(name, condition):
+    \"\"\"Prints one check.\"\"\"
+    print(("PASS " if condition else "FAIL ") + name)
+
+
+def settle():
+    \"\"\"Waits for the disk.\"\"\"
+    time.sleep(0.05)
+
+
+def run_all(namespace):
+    \"\"\"Runs every function whose name starts with run_.\"\"\"
+    for name, function in list(namespace.items()):
+        if name.startswith("run_"):
+            function()
+"""
+"tests/settings/run_audio_mixer_checks.py" = """
+\"\"\"Checks the audio mixer.\"\"\"
+
+import sys
+import tempfile
+
+sys.path.insert(0, "tests")
+sys.path.insert(0, "source")
+
+from check_harness import check, run_all, settle
+from settings.audio_mixer import AudioMixerSettings, _cache, load_audio_mixer, store_audio_mixer
+
+
+def run_store_and_load():
+    \"\"\"Stores and loads many values.\"\"\"
+    for first in range(5):
+        folder = tempfile.mkdtemp()
+        store_audio_mixer(folder, AudioMixerSettings(first, 2))
+        settle()
+        _cache.clear()
+        check("loads " + str(first), load_audio_mixer(folder).master_volume == first)
+
+
+run_all(globals())
+"""

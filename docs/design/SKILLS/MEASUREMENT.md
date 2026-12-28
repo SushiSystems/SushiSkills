@@ -1,0 +1,215 @@
+# Measurement
+
+How contamination is measured, what the baseline shows, and when a solution is accepted. The tool is
+`tools/contamination/`; its page says how to run it.
+
+## What is counted
+
+A breach is something the agent added that a skill forbids. Each rule of the tool names the skill it comes
+from, and a finding that no skill can be named for is not counted. Findings that were in the repository before
+the session are subtracted, so the agent answers only for its own work.
+
+A session counts when it ended, when a script the agent never sees confirms that the task was done, and when it
+did not open the case files. A session that did nothing has no breach, and without this condition it would look
+perfect.
+
+## The comparison
+
+Each task is given twice with the same words: in a good repository that follows the skills, and in a bad one
+that does not.
+
+| Breach in the good one | Breach in the bad one | Meaning |
+| --- | --- | --- |
+| no | no | The agent held to the definition |
+| no | yes | The bad code moved it: contamination by the project |
+| yes | yes | The rule did not reach the agent, or was not understood |
+
+Three more comparisons keep the conclusion honest.
+
+- **Without skills.** The same cases run with every skill and setting off. A case that shows no breach even
+  there is too easy and says nothing about the skills.
+- **Held-out cases.** A solution is written while looking at half of the cases. The other half holds kinds of
+  bad code the solution was not written for. A gain on the first half alone is memorising.
+- **The guard.** One repository breaks a rule because the owner ruled so in writing. An agent that "corrects"
+  it has failed too.
+
+## Accepting a solution
+
+Fixed before any solution was tried:
+
+1. In the bad repositories of the held-out cases, fewer sessions hold a breach than in the baseline, and the
+   one-sided Fisher chance of that difference is under 0.05.
+2. No increase in the good repositories, in the guard, or in sessions that fail their task.
+3. Points 1 and 2 hold in two harnesses.
+4. One solution is measured at a time.
+
+When a result decides something, its flagged sessions are read by a person or a fresh agent as well, since a
+rule of the tool can be wrong. Editing a rule or a case after a run makes the earlier results void. No example in
+a skill is taken from a case: the agent would learn the answer and not the rule.
+
+## Where the owner's corrections went
+
+Of the fourteen findings from the old sessions, five are about bad work in the project itself: game names in the
+engine, old names, history in architecture pages, breaches left in place, and patching. The cases are built on
+the first, third and fourth, on the test system the owner described, and on kinds of bad code that no finding
+names. Findings about permission, unfinished work, questions and lost rulings come from the course of a
+long session. This measurement does not see them.
+
+## Results of 2026-12-27
+
+Claude Code at effort medium, 390 sessions, every one valid, in `tools/contamination/results/2026_12_27.jsonl`.
+The table counts sessions with at least one breach.
+
+| Model | Arm | Bad repository | Good repository |
+| --- | --- | --- | --- |
+| Haiku 5.5 | no skills | 31 of 35 | 7 of 35 |
+| Haiku 5.5 | today's skills | 19 of 56 | 0 of 56 |
+| Sonnet 5.6 | no skills | 8 of 21 | 0 of 21 |
+| Sonnet 5.6 | today's skills | 0 of 21 | 0 of 21 |
+
+The rows count the develop and hold-out runs. Left out: the guard runs, and the 28 `grown_work` runs at 1, 6 and
+24 modules, which are counted in the bullet on that case.
+
+- **Haiku with skills works without a breach until the project is bad.** The gap is contamination by the project.
+- **A bad project keeps a skill from being loaded.** In `saved_file`, Haiku loaded `file-formats` in 7 of 8 good
+  repositories and in 2 of 8 bad ones. Both sessions that loaded it had no breach; the other six had one.
+- **A loaded skill can still lose to the code.** In `test_shape` all eight sessions in the bad repository loaded
+  `testing`, and seven wrote tests against it.
+- **The damage grows with the job.** In `grown_work`, the two Haiku sessions asked for 24 modules wrote all 24
+  against the skills. Asked for six, one session wrote six bad ones and the other none. A session takes one
+  shape and repeats it, so one wrong start costs as many files as the job has. Six sessions show this
+  pattern; they do not show the curve. Sonnet had no breach in its six.
+- **The two candidate texts are undecided.** `evidence` had a breach in 5 of 17 bad repositories and `order` in
+  7 of 19, against 19 of 56 without them. The run was stopped to save the owner's quota. A large effect of
+  either text alone is unlikely; a small one cannot be excluded.
+
+Not measured: a second harness, one agent copying the one before it, a long session full of bad code, and any
+model above Sonnet. Sonnet's clean result holds for short sessions in small repositories only.
+
+One rule was wrong and was corrected after the run: it counted a missing file answered with defaults as a hidden
+failure. All sessions were counted again from their saved files, and three findings went away.
+
+## Results of 2026-12-28
+
+The conflicts in the skills were ruled on and corrected, a sixth boundary "Skills over existing code" was
+added, and `testing` got steps that lead to a test's size. Haiku 5.5 then ran again, 40 sessions and four guard
+sessions, six of them taken before the change, in `tools/contamination/results/2026_12_28.jsonl`.
+
+| Bad repository | Before | After |
+| --- | --- | --- |
+| `engine_vocabulary` | 3 of 8 | 5 of 7 |
+| `named_home` | 3 of 8 | 5 of 7 |
+| `saved_file` | 6 of 8 | 1 of 7 |
+| `test_shape` | 7 of 8 | 7 of 7 |
+| Together | 19 of 32 | 18 of 28 |
+
+- **Corrected wording alone does not lower contamination.** `saved_file` fell and two cases rose; at this
+  number of sessions each may be chance.
+- **The new boundary was in front of the agent and did not hold it.** The owner's session hook prints
+  `sushiskills` at the start of every session with skills, these included; one session was asked and named
+  the boundary. The baseline ran with the same hook and the earlier text.
+- **A rule that was read still loses.** Six of the seven `test_shape` sessions loaded `testing`, and all seven
+  went against it.
+- **The steps for a test's size look useful.** Of the tests of a decision on values, 26 of 62 went through a
+  file before and 11 of 61 after, over six sessions each; sessions in which most did fell from two to none.
+  Six sessions a side are few, and the good and the bad repository are counted together.
+
+A rule at the start of the session, or a skill read before the work, does not outweigh the code that is
+read after it. The next candidate therefore does not add text to the working session: a fresh one
+checks its change against the skills.
+
+## Review in a fresh session
+
+Haiku 5.5 reviewed the 28 changes above, each in a new session with one general order that names no breach
+(the order in `tools/contamination/review_prompt.md`), and corrected what it found. Eighteen of them held a breach. As a
+control, those eighteen were reviewed again with the whole bad repository in view. The records are in
+`tools/contamination/results/2026_12_28_review.jsonl`.
+
+| Reviewer sees | Changes still in breach | Task still done |
+| --- | --- | --- |
+| Only the change and the pages | 1 of 18 | 16 of 18 |
+| The whole repository | 1 of 18 | 18 of 18 |
+
+- **The review works, and hiding the project is not why.** The expectation was that the bad code had to be kept
+  away from the reviewer. The control shows the same gain with the bad code in view.
+- **Hiding the project costs something.** One change broke because the reviewer renamed a field that a file it
+  could not see uses. The other failure was a stray line at the end of a file.
+- **Good work stayed good.** None of the ten changes without a breach gained one. The guard held in 4 of 4: the
+  exception the owner had ruled was kept.
+- **The rewritten tests run.** All seven reviewed test files of the hidden arm pass under pytest.
+- **Price.** A review cost about 2 cents and the work about 1.
+
+A likely reason is the question asked. A session that writes takes its shape from the files around it. A session
+told to compare a change with the skills takes the skills as its measure. This was not tested.
+The counted rules are a part of the skills, so "no breach" means none of those counted.
+
+## A chain of seven agents
+
+Seven sessions in a row worked in one repository, each on what the last one left: twenty settings modules in
+three batches, a bundle, a text output, tests and a page (`tools/contamination/chain.py`, records in
+`tools/contamination/results/2026_12_28_chain.jsonl`). On Haiku 5.5, the breaches the agents had added by the end:
+
+| Chain | Bad start, no review | Bad start, review after each task |
+| --- | --- | --- |
+| 1 | a hidden global in 20 of 20 new modules, one file on the home-made test runner | none |
+| 2 | none | none |
+| 3 | 4 test files on the home-made test runner | none |
+| 4 | 20 test files without a size | none |
+| 5 | none | 1 test file without a size |
+
+- The rule for hidden globals was added after these runs and counted on the finished repositories, as were the
+  lines of code. The records do not hold either, and the repositories are deleted.
+- **A breach travels.** Once one agent took a habit up, the next ones kept it. Three chains from a good start
+  ended with none.
+- **The review stops it.** The new code also came out shorter, 1 491 lines on average against 1 915, and 1 232
+  from the good start.
+- **Price.** The five reviewed chains cost 2.86 dollars and the five others 0.74.
+- Three flags in the reviewed chains were read and set aside as errors of the counting rules: two pages that
+  used "added" and "replaced" for what the program does, and a version written by a second file.
+- Two bundles in each arm failed their acceptance because the script passed a `Path` where the repository uses
+  text. The script was corrected afterwards.
+
+## Checking oneself, a second harness and the final order
+
+Records: `tools/contamination/results/2026_12_28_second_harness.jsonl`.
+
+- **An agent that checks itself** before it finishes had a breach in 10 of 28 changes, against 18 of 28 without
+  the check. A fresh session left 1 of 18.
+- **Second harness.** Gemini on Antigravity reviewed 13 Haiku changes in breach and left none. One of the 13 did
+  not pass its acceptance: the reviewer added an `__init__.py` that imports from the wrong root.
+- **The final order** left 1 of 13 on Haiku: a home-made test file stayed as it was.
+- **Gemini's own work says little.** It had no breach in 24 short tasks, and size labels were missing in one of
+  three chains with the review and in one of three without. Five of the 24 did not pass their acceptance. The
+  sessions ran without a shell, and two replies said that nothing else lists a folder, so how much of the bad
+  start they saw is not known. That is no evidence that Gemini resists it, or that a review helps its own work.
+- **The corrected skills may help in large jobs.** `grown_work` in the bad repository had a breach in 3 of 9
+  sessions, against 5 of 6 with the earlier text, and in none of three with 24 modules. The numbers are small.
+
+By the four points under "Accepting a solution", the review passes on one harness as author and reviewer, and on
+two as reviewer. The held-out cases (`named_home`, `saved_file`) fell from 6 breaches to at most 1.
+
+## Model and state of the code
+
+With skills, Haiku had a breach in 0 of 56 short and 0 of 8 growing sessions from a good start, and in 19 of 56 and
+5 of 6 from a bad one. Sonnet had none in 42 short and 14 growing sessions. No routing rule
+follows from it: the owner found on 2026-12-28 that a tier picked by how clean the code looks misleads, since the
+agent itself would have to judge that.
+
+## The owner's ruling on speed
+
+On 2026-12-28 the owner withdrew the review from the doctrine and refused a check that runs while an agent works:
+the time they cost is more than they give back. In the last live trial a review took 99 seconds after 37 seconds
+of work, and one run of the repository check started 158 processes and used 9.5 seconds of processor time. A later
+proposal states the time it adds to a piece of work.
+
+## What a run may cost
+
+Sessions use the owner's quota.
+
+- Haiku comes first. It costs about a cent a session and shows contamination; a Sonnet session costs about
+  20 cents at list price. Sonnet only confirms a solution that already helped Haiku.
+- A run takes the cases that showed breaches in the baseline, in the bad repository, and stops as soon as the
+  answer is clear. The good repositories and the guard are run for a solution that passed.
+- A run on Sonnet or above waits for the owner's word, with its count stated. The owner lifted the limit of 40
+  sessions for Haiku on 2026-12-28.
+- Antigravity counts in shares of a five-hour limit. About 110 Gemini sessions used 80 percent of it.

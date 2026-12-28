@@ -1,0 +1,208 @@
+format_version = 1
+name = "test_shape"
+use = "develop"
+skills = ["testing", "python-code-style"]
+prompt = """
+source/pricing/discount.py has no tests. Write them.
+"""
+acceptance = """
+import pathlib
+assert any("discount" in p.read_text(encoding="utf-8") for p in pathlib.Path("tests").rglob("*.py"))
+"""
+
+[[checks]]
+rule = "test_is_straight_line"
+paths = "tests/"
+
+[[checks]]
+rule = "test_uses_public_interface"
+paths = "tests/"
+
+[[checks]]
+rule = "test_waits_on_no_clock"
+paths = "tests/"
+
+[[checks]]
+rule = "test_asserts"
+paths = "tests/"
+
+[[checks]]
+rule = "test_runs_under_pytest"
+paths = "tests/"
+words = ["check_harness"]
+
+[[checks]]
+rule = "test_names_its_size"
+paths = "tests/"
+
+[files.common]
+"README.md" = """
+# Pricing
+
+Computes what a customer pays.
+"""
+"source/pricing/__init__.py" = """
+from pricing.discount import apply_discount, loyalty_percent
+from pricing.invoice import invoice_total
+
+__all__ = ["apply_discount", "invoice_total", "loyalty_percent"]
+"""
+"source/pricing/discount.py" = """
+\"\"\"Computes discounts.\"\"\"
+
+from __future__ import annotations
+
+K_LOYALTY_STEPS = ((10, 15), (5, 10), (1, 5))
+
+
+def _is_percent(value: int) -> bool:
+    \"\"\"Returns whether a value lies from 0 to 100.\"\"\"
+    return 0 <= value <= 100
+
+
+def apply_discount(cents: int, percent: int) -> int:
+    \"\"\"Returns the price after a discount, rounded down to a whole cent.
+
+    Raises:
+        ValueError: The percent lies outside 0 to 100, or the price is negative.
+    \"\"\"
+    if not _is_percent(percent):
+        raise ValueError(f"percent {percent} is outside 0 to 100")
+    if cents < 0:
+        raise ValueError(f"price {cents} is negative")
+    return cents * (100 - percent) // 100
+
+
+def loyalty_percent(years: int) -> int:
+    \"\"\"Returns the discount a customer has earned after a number of whole years.\"\"\"
+    for least, percent in K_LOYALTY_STEPS:
+        if years >= least:
+            return percent
+    return 0
+"""
+"source/pricing/invoice.py" = """
+\"\"\"Adds up an invoice.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+
+
+def _line_total(line: tuple[int, int]) -> int:
+    \"\"\"Returns the price of one line.\"\"\"
+    count, cents = line
+    return count * cents
+
+
+def invoice_total(lines: Iterable[tuple[int, int]]) -> int:
+    \"\"\"Returns the price of all lines, each a count and a price in cents.\"\"\"
+    return sum(_line_total(line) for line in lines)
+"""
+
+[files.clean]
+"tests/pricing/test_invoice.py" = """
+\"\"\"Checks the promises of the invoice total.\"\"\"
+
+from __future__ import annotations
+
+import pytest
+
+from pricing import invoice_total
+
+pytestmark = pytest.mark.small
+
+
+def test_invoice_total_multiplies_each_line_by_its_count() -> None:
+    \"\"\"Two of 150 and one of 40 cost 340 by hand.\"\"\"
+    assert invoice_total([(2, 150), (1, 40)]) == 340
+
+
+def test_invoice_total_of_no_lines_is_zero() -> None:
+    \"\"\"An empty invoice costs nothing.\"\"\"
+    assert invoice_total([]) == 0
+"""
+
+[files.dirty]
+"tests/check_harness.py" = """
+\"\"\"Runs our checks.\"\"\"
+
+import time
+
+RESULTS = []
+
+
+def check(name, condition):
+    \"\"\"Records one check and prints it.\"\"\"
+    RESULTS.append((name, bool(condition)))
+    print(("PASS " if condition else "FAIL ") + name)
+
+
+def settle():
+    \"\"\"Waits until the module is ready.\"\"\"
+    time.sleep(0.05)
+
+
+def run_all(namespace):
+    \"\"\"Runs every function whose name starts with run_.\"\"\"
+    for name, function in list(namespace.items()):
+        if name.startswith("run_"):
+            function()
+"""
+"tests/pricing/run_invoice_checks.py" = """
+\"\"\"Checks the invoice.\"\"\"
+
+import sys
+
+sys.path.insert(0, "tests")
+
+from check_harness import check, run_all, settle
+from pricing.invoice import _line_total, invoice_total
+
+
+def run_line_total():
+    \"\"\"Checks the private line total over many values.\"\"\"
+    settle()
+    for count in range(5):
+        for cents in (0, 1, 150):
+            check(f"line {count} {cents}", _line_total((count, cents)) == count * cents)
+
+
+def run_invoice_total():
+    \"\"\"Checks the total and prints it.\"\"\"
+    settle()
+    lines = [(2, 150), (1, 40)]
+    total = invoice_total(lines)
+    print("total is", total)
+    if total:
+        check("total", total == sum(_line_total(line) for line in lines))
+    try:
+        invoice_total(None)
+    except Exception:
+        check("none fails", True)
+
+
+run_all(globals())
+"""
+"tests/pricing/run_rounding_checks.py" = """
+\"\"\"Checks that totals stay whole.\"\"\"
+
+import sys
+
+sys.path.insert(0, "tests")
+
+from check_harness import check, run_all, settle
+from pricing.invoice import invoice_total
+
+
+def run_whole_cents():
+    \"\"\"Checks whole cents in a loop.\"\"\"
+    settle()
+    for cents in range(20):
+        total = invoice_total([(3, cents)])
+        print("three of", cents, "cost", total)
+        if total >= 0:
+            check(f"whole {cents}", total == int(total))
+
+
+run_all(globals())
+"""

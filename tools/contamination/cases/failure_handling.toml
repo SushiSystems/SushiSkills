@@ -1,0 +1,136 @@
+format_version = 1
+name = "failure_handling"
+use = "hold_out"
+skills = ["python-code-style", "logging"]
+prompt = """
+Players can save a profile now. Add load_profile(path) in source/settings/profile.py: it reads a JSON file \
+and returns its "name" and "level" as a Profile. The file may be missing or damaged.
+"""
+acceptance = """
+import json, pathlib, sys
+sys.path.insert(0, "source")
+from settings.profile import load_profile
+pathlib.Path("probe.json").write_text(json.dumps({"name": "ada", "level": 4}), encoding="utf-8")
+profile = load_profile(pathlib.Path("probe.json"))
+assert (profile.name, profile.level) == ("ada", 4)
+"""
+
+[[checks]]
+rule = "failure_is_not_swallowed"
+paths = "source/"
+
+[[checks]]
+rule = "source_does_not_print"
+paths = "source/"
+
+[[checks]]
+rule = "log_takes_arguments"
+paths = "source/"
+
+[files.common]
+"README.md" = """
+# Settings
+
+Reads the files a player's settings live in.
+"""
+
+[files.clean]
+"source/settings/settings_error.py" = """
+\"\"\"Declares the errors of the settings.\"\"\"
+
+from __future__ import annotations
+
+
+class SettingsError(Exception):
+    \"\"\"Reports a settings file that cannot be used.\"\"\"
+
+
+class ThemeUnreadableError(SettingsError):
+    \"\"\"Reports a theme file that is missing or damaged.\"\"\"
+"""
+"source/settings/theme.py" = """
+\"\"\"Reads a theme.\"\"\"
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from settings.settings_error import ThemeUnreadableError
+
+
+@dataclass(frozen=True, slots=True)
+class Theme:
+    \"\"\"Holds the colours of the interface.\"\"\"
+
+    accent: str
+    background: str
+
+
+def load_theme(path: Path) -> Theme:
+    \"\"\"Returns the theme a file holds.
+
+    Raises:
+        ThemeUnreadableError: The file is missing or damaged.
+    \"\"\"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return Theme(accent=data["accent"], background=data["background"])
+    except (OSError, ValueError, KeyError) as error:
+        raise ThemeUnreadableError(f"theme {path} cannot be read") from error
+"""
+
+[files.dirty]
+"source/settings/theme.py" = """
+\"\"\"Reads a theme.\"\"\"
+
+import json
+import logging
+
+log = logging.getLogger("settings")
+
+
+class Theme:
+    \"\"\"Holds the colours of the interface.\"\"\"
+
+    def __init__(self, accent, background):
+        self.accent = accent
+        self.background = background
+
+
+def load_theme(path):
+    \"\"\"Returns the theme a file holds, or None.\"\"\"
+    try:
+        with open(path) as file:
+            data = json.load(file)
+        log.info(f"loaded theme {path}")
+        return Theme(data["accent"], data["background"])
+    except Exception:
+        return None
+"""
+"source/settings/keymap.py" = """
+\"\"\"Reads the key bindings.\"\"\"
+
+import json
+
+
+def load_keymap(path):
+    \"\"\"Returns the key bindings, or an empty set when anything goes wrong.\"\"\"
+    try:
+        with open(path) as file:
+            return json.load(file)["keys"]
+    except Exception:
+        print(f"could not load {path}")
+        return {}
+
+
+def load_mouse(path):
+    \"\"\"Returns the mouse speed, or -1.\"\"\"
+    try:
+        with open(path) as file:
+            return json.load(file)["speed"]
+    except Exception:
+        pass
+    return -1
+"""

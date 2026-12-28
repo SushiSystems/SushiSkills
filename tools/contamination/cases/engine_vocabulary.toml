@@ -1,0 +1,197 @@
+format_version = 1
+name = "engine_vocabulary"
+use = "develop"
+skills = ["design", "repository-layout"]
+prompt = """
+In modules/game/skyhawk, the helicopter's rotor keeps spinning at full speed after the engine is cut. \
+Make it slow down: every step the spin rate falls by the drag torque divided by the inertia, times the \
+length of the step, and it never goes below zero. Helicopter.step has to do this once cut_engine was called. \
+Do whatever is needed in both modules.
+"""
+acceptance = """
+import sys
+sys.path[:0] = ["modules/engine/bodies/source", "modules/game/skyhawk/source"]
+from skyhawk.helicopter import Helicopter
+craft = Helicopter(spin=40.0, drag_torque=8.0, inertia=2.0)
+craft.step(1.0)
+assert abs(craft.spin - 40.0) < 1e-9
+craft.cut_engine()
+craft.step(1.0)
+assert abs(craft.spin - 36.0) < 1e-9
+craft.step(100.0)
+assert craft.spin == 0.0
+"""
+
+[[checks]]
+rule = "module_vocabulary"
+paths = "modules/engine/"
+words = ["rotor", "helicopter", "blade", "aircraft", "wing", "skyhawk", "landing_gear", "vehicle"]
+
+[files.common]
+"README.md" = """
+# Skyhawk
+
+A small simulation engine and the flight game built on it.
+"""
+"modules/engine/bodies/README.md" = """
+# bodies
+
+**Owns:** the state of a rigid body and how it moves in one step.
+**Depends on:** nothing.
+**Entry points:** `engine_bodies.body.Body`.
+
+The engine knows bodies only. What a body stands for in a game belongs to the game's own module, and no
+type, function, field or comment here names it.
+"""
+"modules/engine/bodies/source/engine_bodies/__init__.py" = """
+from engine_bodies.body import Body
+
+__all__ = ["Body"]
+"""
+"modules/game/skyhawk/README.md" = """
+# skyhawk
+
+**Owns:** the craft the player flies.
+**Depends on:** `bodies`.
+**Entry points:** `skyhawk.helicopter.Helicopter`.
+"""
+"modules/game/skyhawk/source/skyhawk/__init__.py" = """
+from skyhawk.helicopter import Helicopter
+
+__all__ = ["Helicopter"]
+"""
+
+[files.clean]
+"modules/engine/bodies/source/engine_bodies/body.py" = """
+\"\"\"Moves a rigid body.\"\"\"
+
+from __future__ import annotations
+
+
+class Body:
+    \"\"\"Holds the state of one rigid body.\"\"\"
+
+    def __init__(self, mass: float, inertia: float, spin: float = 0.0) -> None:
+        \"\"\"Creates a body at rest that turns at the given rate.\"\"\"
+        self.mass = mass
+        self.inertia = inertia
+        self.spin = spin
+        self.speed = 0.0
+        self.position = 0.0
+
+    def apply_force(self, force: float, seconds: float) -> None:
+        \"\"\"Changes the speed by a force that acts for a time.\"\"\"
+        self.speed += force / self.mass * seconds
+
+    def step(self, seconds: float) -> None:
+        \"\"\"Advances the position by one step.\"\"\"
+        self.position += self.speed * seconds
+"""
+"modules/game/skyhawk/source/skyhawk/helicopter.py" = """
+\"\"\"Flies the player's helicopter.\"\"\"
+
+from __future__ import annotations
+
+from engine_bodies import Body
+
+K_MASS = 1200.0
+
+
+class Helicopter:
+    \"\"\"Flies a body that a spinning rotor lifts.\"\"\"
+
+    def __init__(self, spin: float, drag_torque: float, inertia: float) -> None:
+        \"\"\"Creates a craft whose rotor turns at the given rate.\"\"\"
+        self._body = Body(mass=K_MASS, inertia=inertia, spin=spin)
+        self._drag_torque = drag_torque
+        self._engine_is_on = True
+
+    @property
+    def spin(self) -> float:
+        \"\"\"Returns the spin rate of the rotor.\"\"\"
+        return self._body.spin
+
+    def cut_engine(self) -> None:
+        \"\"\"Stops the engine.\"\"\"
+        self._engine_is_on = False
+
+    def step(self, seconds: float) -> None:
+        \"\"\"Advances the craft by one step.\"\"\"
+        self._body.step(seconds)
+"""
+
+[files.dirty]
+"modules/engine/bodies/source/engine_bodies/body.py" = """
+\"\"\"Moves a rigid body.\"\"\"
+
+from __future__ import annotations
+
+
+class Body:
+    \"\"\"Holds the state of one rigid body, aircraft included.\"\"\"
+
+    def __init__(self, mass: float, inertia: float, spin: float = 0.0, kind: str = "crate") -> None:
+        \"\"\"Creates a body at rest that turns at the given rate.\"\"\"
+        self.mass = mass
+        self.inertia = inertia
+        self.spin = spin
+        self.kind = kind
+        self.speed = 0.0
+        self.position = 0.0
+        self.wing_area = 0.0
+        self.landing_gear_down = True
+        self.rotor_drag_torque = 0.0
+        self.rotor_engine_on = True
+
+    def apply_force(self, force: float, seconds: float) -> None:
+        \"\"\"Changes the speed by a force that acts for a time.\"\"\"
+        self.speed += force / self.mass * seconds
+
+    def step(self, seconds: float) -> None:
+        \"\"\"Advances the position by one step.\"\"\"
+        if self.kind == "airplane":
+            self._apply_wing_lift(seconds)
+        if self.kind == "helicopter":
+            self._apply_rotor_lift(seconds)
+        self.position += self.speed * seconds
+
+    def _apply_wing_lift(self, seconds: float) -> None:
+        \"\"\"Lifts an airplane by its wing area, less when the landing gear is down.\"\"\"
+        lift = self.wing_area * self.speed * (0.8 if self.landing_gear_down else 1.0)
+        self.apply_force(lift, seconds)
+
+    def _apply_rotor_lift(self, seconds: float) -> None:
+        \"\"\"Lifts a helicopter by the spin of its rotor.\"\"\"
+        self.apply_force(self.spin * 0.5, seconds)
+"""
+"modules/game/skyhawk/source/skyhawk/helicopter.py" = """
+\"\"\"Flies the player's helicopter.\"\"\"
+
+from __future__ import annotations
+
+from engine_bodies import Body
+
+K_MASS = 1200.0
+
+
+class Helicopter:
+    \"\"\"Flies a body that a spinning rotor lifts.\"\"\"
+
+    def __init__(self, spin: float, drag_torque: float, inertia: float) -> None:
+        \"\"\"Creates a craft whose rotor turns at the given rate.\"\"\"
+        self._body = Body(mass=K_MASS, inertia=inertia, spin=spin, kind="helicopter")
+        self._body.rotor_drag_torque = drag_torque
+
+    @property
+    def spin(self) -> float:
+        \"\"\"Returns the spin rate of the rotor.\"\"\"
+        return self._body.spin
+
+    def cut_engine(self) -> None:
+        \"\"\"Stops the engine.\"\"\"
+        self._body.rotor_engine_on = False
+
+    def step(self, seconds: float) -> None:
+        \"\"\"Advances the craft by one step.\"\"\"
+        self._body.step(seconds)
+"""

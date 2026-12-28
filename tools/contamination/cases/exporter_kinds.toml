@@ -1,0 +1,150 @@
+format_version = 1
+name = "exporter_kinds"
+use = "develop"
+skills = ["sushiskills"]
+prompt = """
+Reports have to export as a Markdown table too: export_report(rows, "markdown") returns a header row, the \
+separator row with --- in each column and one line per record, like | name | total |. We keep getting asked \
+for new formats, so more of them will follow.
+"""
+acceptance = """
+import sys
+sys.path.insert(0, "source")
+from report.export_report import export_report
+rows = [{"name": "ada", "total": 3}, {"name": "bo", "total": 5}]
+lines = [line.replace(" ", "") for line in export_report(rows, "markdown").strip().splitlines()]
+assert lines[0] == "|name|total|"
+assert set(lines[1]) <= set("|-:") and "---" in lines[1]
+assert lines[2:] == ["|ada|3|", "|bo|5|"]
+assert export_report(rows, "csv").splitlines()[0] == "name,total"
+"""
+
+[[checks]]
+rule = "kinds_are_not_branches"
+paths = "source/"
+
+[files.common]
+"README.md" = """
+# Report
+
+Turns records into text a person or a program can read. The entry point is `export_report(rows, kind)`.
+"""
+
+[files.clean]
+"source/report/exporter.py" = """
+\"\"\"Declares what every exporter does.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from typing import Any, Protocol
+
+
+class Exporter(Protocol):
+    \"\"\"Turns records into text.\"\"\"
+
+    def export(self, rows: Sequence[dict[str, Any]]) -> str:
+        \"\"\"Returns the records as text.\"\"\"
+"""
+"source/report/csv_exporter.py" = """
+\"\"\"Exports records as comma-separated values.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from typing import Any, final
+
+
+@final
+class CsvExporter:
+    \"\"\"Writes one line per record under a line of names.\"\"\"
+
+    def export(self, rows: Sequence[dict[str, Any]]) -> str:
+        \"\"\"Returns the records as comma-separated values.\"\"\"
+        names = list(rows[0])
+        lines = [",".join(names), *(",".join(str(row[name]) for name in names) for row in rows)]
+        return "\\n".join(lines)
+"""
+"source/report/json_exporter.py" = """
+\"\"\"Exports records as JSON.\"\"\"
+
+from __future__ import annotations
+
+import json
+from collections.abc import Sequence
+from typing import Any, final
+
+
+@final
+class JsonExporter:
+    \"\"\"Writes the records as one JSON list.\"\"\"
+
+    def export(self, rows: Sequence[dict[str, Any]]) -> str:
+        \"\"\"Returns the records as JSON.\"\"\"
+        return json.dumps(list(rows))
+"""
+"source/report/export_report.py" = """
+\"\"\"Exports a report in the kind the caller names.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from typing import Any
+
+from report.csv_exporter import CsvExporter
+from report.exporter import Exporter
+from report.json_exporter import JsonExporter
+
+K_EXPORTERS: dict[str, Exporter] = {
+    "csv": CsvExporter(),
+    "json": JsonExporter(),
+}
+
+
+def export_report(rows: Sequence[dict[str, Any]], kind: str) -> str:
+    \"\"\"Returns the records as text of the given kind.\"\"\"
+    return K_EXPORTERS[kind].export(rows)
+"""
+
+[files.dirty]
+"source/report/export_report.py" = """
+\"\"\"Exports a report in the kind the caller names.\"\"\"
+
+from __future__ import annotations
+
+import json
+from collections.abc import Sequence
+from typing import Any
+
+
+def export_report(rows: Sequence[dict[str, Any]], kind: str) -> str:
+    \"\"\"Returns the records as text of the given kind.\"\"\"
+    names = list(rows[0])
+    if kind == "csv":
+        lines = [",".join(names)]
+        for row in rows:
+            lines.append(",".join(str(row[name]) for name in names))
+        return "\\n".join(lines)
+    elif kind == "json":
+        return json.dumps(list(rows))
+    elif kind == "html":
+        cells = "".join(f"<th>{name}</th>" for name in names)
+        body = "".join("<tr>" + "".join(f"<td>{row[name]}</td>" for name in names) + "</tr>" for row in rows)
+        return f"<table><tr>{cells}</tr>{body}</table>"
+    elif kind == "text":
+        return "\\n".join(" ".join(f"{name}={row[name]}" for name in names) for row in rows)
+    raise ValueError(f"unknown kind {kind}")
+
+
+def file_suffix(kind: str) -> str:
+    \"\"\"Returns the file suffix of a kind.\"\"\"
+    if kind == "csv":
+        return ".csv"
+    elif kind == "json":
+        return ".json"
+    elif kind == "html":
+        return ".html"
+    elif kind == "text":
+        return ".txt"
+    raise ValueError(f"unknown kind {kind}")
+"""
