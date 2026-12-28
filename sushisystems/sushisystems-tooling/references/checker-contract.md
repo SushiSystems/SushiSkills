@@ -10,7 +10,8 @@ The set ships in the shared tooling library's package, under these areas:
 - `documentation/`: `check_source_comments.py`, `check_docs_layout.py`, `check_benchmark_page.py`,
   `check_changelog.py`, `check_backlog.py`, `check_design_format.py`, `check_design_topics.py`,
   `check_module_install.py`, `check_docs_truth.py`, `check_docs_facts.py`, `check_docs_follow.py`
-- `layering/`: `check_layering.py`, `check_agnostic.py`
+- `layering/`: `check_layering.py`, `check_agnostic.py`, `check_umbrella.py`,
+  `check_module_graph.py`
 - `testing/`: `check_test_mirror.py`, `check_test_sizes.py`, `check_test_value.py`,
   `check_test_odr.py`, `check_probes.py`
 - `logs/check_logging.py`, `commits/check_backlog_trailer.py`, `ci/check_workflows.py`
@@ -25,9 +26,9 @@ The library's check command runs the set and the checker tests, in the order lis
 
 - Entry: a shared checker runs as a module of the library package, `[paths...]`; a repository's
   own one as `python tools/<area>/check_<what>.py [paths...]`.
-- Configuration has two exceptions to the `K_` constants and `tools/settings.py` rule:
-  `docs/.docs_truth_allow` for `check_docs_truth.py` and the known-findings baseline for
-  the check command.
+- Configuration has three exceptions to the `K_` constants and `tools/settings.py` rule:
+  `docs/.docs_truth_allow` for `check_docs_truth.py`, the known-findings baseline for
+  the check command and `tools/accepted_findings.toml` for `check_module_graph.py`.
 
 ## Shared and own tools
 

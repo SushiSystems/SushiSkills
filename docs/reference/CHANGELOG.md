@@ -5,6 +5,7 @@
 - 2026-12-31 — design: Opened MAKE_SUSHISKILLS_GREAT_AGAIN with the audit, pathology and hardening design, root skill rewrite and 10-phase architecture (`docs/design/MAKE_SUSHISKILLS_GREAT_AGAIN/README.md`, `README.md`).
 - 2026-12-29 — template: Added checks that a Rust test file belongs to a test binary and, with `[crate_layers]`, that crates depend only downward (`base/tools/`).
 - 2026-12-29 — template: Made `backlog check` name the late entries when it also reports a finding (`base/tools/backlog/command.py`).
+- 2026-12-28 — sushisystems-tooling: Documented the module graph checker and the list of findings the owner keeps (`references/checkers.md`, `references/checker-contract.md`).
 - 2026-12-28 — sushiskills: Put the skills above existing code as a sixth boundary and settled twelve contradictions between skills (`skills/sushiskills/SKILL.md`).
 - 2026-12-28 — testing: Gave the steps that lead to a test's size, starting from its promise (`skills/testing/SKILL.md`).
 - 2026-12-28 — testing: Required the owner's permission to quarantine a flaky test, and moved the `large` tier off the nightly run (`skills/testing/references/determinism.md`, `skills/testing/references/sizes.md`).

@@ -21,7 +21,7 @@ without.
 | C11 | Docs follow | `python -m sushicore.tools.documentation.check_docs_follow` |
 | C12 | Changelog | `python -m sushicore.tools.documentation.check_changelog` |
 | C13 | Source comments | `python -m sushicore.tools.documentation.check_source_comments` |
-| C14 | Layering | `python -m sushicore.tools.layering.check_layering`, and `check_agnostic` where `K_AGNOSTIC_PATHS` names folders |
+| C14 | Layering | `python -m sushicore.tools.layering.check_layering`; `check_module_graph` in releases after 0.31.1; `check_agnostic` where `K_AGNOSTIC_PATHS` names folders |
 | C15 | Test command | `<cli> test`, built on `sushicore.testing` |
 | C16 | Test budget | the budget reader of `sushicore.testing`, called by the test command |
 | C17 | Test shape | `python -m sushicore.tools.testing.check_test_mirror`, `check_test_sizes`, `check_test_value`, `check_test_odr`, `check_probes` |
@@ -40,6 +40,16 @@ def rule_block_ceiling(lines: list[str]) -> Iterator[Finding]:
 ```
 
 Nothing else in the checker changes.
+
+## The module graph
+
+`check_module_graph` fails on modules or headers that include each other in a circle and on an
+include of a header another module keeps private. It judges the includes it resolves with certainty.
+`<cli> map problems` shows the same findings with their reason and remedy.
+
+A finding the owner keeps on purpose goes into `tools/accepted_findings.toml` with its reason, and
+only the owner decides that. The checker fails on an entry that matches nothing any more. The format
+is in SushiCore's `source/sushicore/map/README.md`.
 
 ## Known findings in detail
 
