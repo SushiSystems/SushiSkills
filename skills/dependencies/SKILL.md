@@ -51,5 +51,6 @@ Pin, search order and fetching: `references/sibling-library.md`.
 
 ## Upgrading and removing
 
-An upgrade is its own commit (`commits`) with the full test suite run. An unused dependency is
-removed in the change that stopped using it.
+An upgrade is its own commit (`commits`) with every `small` and `medium` test run. An
+unused dependency is removed in the change that stopped using it; one found unused is asked about
+(`unlinked-cleanup`).

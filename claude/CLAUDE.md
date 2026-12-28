@@ -74,8 +74,8 @@ the line it asks for is sent back unread, whatever its content: the subagent did
 rules.
 
 The `model-routing` skill chooses the model and the effort of the session and of every
-dispatch. My limits on it, for Claude 5.5 models only: `fable` is not used; `sonnet` runs at
-`low` or `medium` only; effort caps at `high`, never `xhigh` or `max`; `high` on `opus` is the
+dispatch. My limits on it, by its tiers: no dispatch runs on a model stronger than the session's; `middle`
+runs at `low` or `medium` only; effort caps at `high`, never above it; `high` on `strong` is the
 exception, about five dispatches in a hundred, and only after I have approved it. The `model`
 field and the effort are set on every dispatch, never left to inherit.
 

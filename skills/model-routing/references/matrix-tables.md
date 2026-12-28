@@ -18,6 +18,6 @@ rules themselves are in `../SKILL.md`.
 Each excuse is followed by the rule that answers it.
 
 - "This one is small, I will leave the model to inherit." → the matrix, and the `model` field set.
-- "Haiku failed, I will go straight to Opus high." → the escalation order, one step.
-- "The orchestrator can read these twelve files itself." → a `haiku` explorer.
-- "I will keep the old table after the migration." → re-measure first.
+- "`light` failed, I will go straight to `strong` high." → the escalation order, one step.
+- "The orchestrator can read these twelve files itself." → a `light` explorer.
+- "A stronger model has come out, so I dispatch to it." → the session's model is the ceiling.

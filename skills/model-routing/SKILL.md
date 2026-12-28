@@ -10,32 +10,38 @@ Detail: `references/matrix-tables.md`.
 
 ## Stack and session
 
-The rows hold only on Claude 5.5 models (`opus`, `sonnet`, `haiku`); others re-measure first.
-Every dispatch sets effort. The session model is fixed at the start: the orchestrator is `opus`,
-`medium` when it plans or runs a plan, `low` otherwise.
+A row names a tier. Rank the models the harness offers now, by its own list, up to the session's model:
+
+- `strong`: the session's model. The owner chose it, so nothing stronger is ever dispatched.
+- `light`: the smallest one that uses tools and loads skills.
+- `middle`: one between them. With none, its rows run on `strong` at `low`.
+
+With one model only, all tiers are that model and the effort alone changes; a harness without an
+effort setting ignores the effort. Every dispatch sets both. The session model is fixed at the start:
+the orchestrator runs at `medium` when it plans or runs a plan, `low` otherwise.
 
 ## The dispatch matrix
 
-| Work | Model, effort |
+| Work | Tier, effort |
 | --- | --- |
-| Explore: files, patterns, calls | `haiku` medium |
+| Explore: files, patterns, calls | `light` medium |
 | Design pages and plans | orchestrator, medium |
-| Spec-complete, one or two files | `haiku` medium |
-| Spec-complete, many files | `haiku` high |
-| One module, a local choice open (pattern, split, cause) | `sonnet` low; several files: medium |
-| Cross-module integration, pattern choice, debugging | `opus` low |
-| Review: spec compliance, checker output | `haiku` high |
-| Review: SOLID shape, public surface, humanizer register | `opus` low |
-| Architecture: public interface, data ownership, numeric kernel, merge | `opus` high |
+| Spec-complete, one or two files | `light` medium |
+| Spec-complete, many files | `light` high |
+| One module, a local choice open (pattern, split, cause) | `middle` low; several files: medium |
+| Cross-module integration, pattern choice, debugging | `strong` low |
+| Review: spec compliance, checker output | `light` high |
+| Review: SOLID shape, public surface, humanizer register | `strong` low |
+| Architecture: public interface, data ownership, numeric kernel, merge | `strong` high |
 
-The plan decides: it states the change, `haiku`; the how inside one module is open, `sonnet`;
-the how crosses a module, `opus`. A task matching no row is split; one matching two takes the
+The plan decides: it states the change, `light`; the how inside one module is open, `middle`;
+the how crosses a module, `strong`. A task matching no row is split; one matching two takes the
 more capable.
 
 ## The escalation order
 
 A failed task is re-run by a fresh subagent the next step, two at most if the orchestrator
-says so: 1 `haiku` medium, 2 `haiku` high, 3 `sonnet` medium, 4 `opus` low, 5 `opus` high
+says so: 1 `light` medium, 2 `light` high, 3 `middle` medium, 4 `strong` low, 5 `strong` high
 (owner's limits). A task not yet failed starts on its row.
 
 ## Inline or subagent
@@ -46,14 +52,14 @@ write, or reading that would fill the orchestrator's context: subagent.
 ## Token use
 
 A reply is short: done, not done, files changed, verification output. A dispatch names only
-needed skills. A `haiku` area fits its context; a large tree goes to several `haiku` or `opus` low.
+needed skills. A `light` area fits its context; a large tree goes to several `light` or `strong` low.
 
 ## Recording
 
 The body of the commit that closes dispatched work carries one line per dispatch:
 
 ```
-dispatch: <task> — <model> <effort>, <N> turns, <passed|failed, rung R>
+dispatch: <task> — <tier> <effort>, <N> turns, <passed|failed, rung R>
 ```
 
 `R`: step number. `python -m <library>.tools.routing.summarize_dispatches .` sums them. The matrix changes only from those

@@ -9,6 +9,7 @@ and apply the boundaries and defaults of `../SKILL.md` to the step it was about 
 - "Asking would slow things down; this choice is obvious."
 - "This is a temporary fix; it will be cleaned up later."
 - "The file was already like this, so one more does no harm."
+- "The other files here do it this way, so I follow them."
 - "That is out of scope; I will leave it and not mention it."
 - "The rule did not foresee this case, so its purpose lets me."
 - "This is a default, not a boundary, so it bends here."

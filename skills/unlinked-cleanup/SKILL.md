@@ -17,12 +17,13 @@ file another repository reads.
 1. **Prove it.** Search name, path, extensionless file name and dynamic forms
    (`references/detail.md`). Keep output; one empty search proves nothing.
 2. **Ask.** One question names every item, its searches and what its deletion also deletes. No
-   deletion before the answer. A kept item gets a link or a backlog entry.
+   deletion before the answer. A kept item gets a link, or goes to `backlog`, step 4.
 3. **Delete all of it**: the thing and all that exists only for it (tests, settings, index rows,
    sections, links). An outdated fact is corrected, not deleted.
 4. **Check** fully; fix a failure before the commit, never by restoring half the removal.
 5. **Commit separately**, with a subject naming the removal.
 
+What the change itself left unused is no find: it goes in that change, without asking.
 Task first; mid-task finds are asked once, at its end.
 
 ## During a cleanup
@@ -34,13 +35,13 @@ the repository (installed copy, setting, cache, other repository) goes without i
 
 ## SOLID breaches seen
 
-Each breach and unneeded dependency met follows the order: prove (file, line, principle, cost),
-ask in the same question with the smallest fix, fix separately, tests first. Never leave only a
-note; a kept one gets a backlog entry. "None" only beside the files read.
+`sushiskills`, boundary 2, says which breaches the change fixes itself. Every other one follows the
+order: prove (file, line, principle, cost), ask once in the same question with the smallest fix, fix
+separately, tests first. A kept one goes to `backlog`, step 4. "None" only beside the files read.
 
 ## Subagents
 
-A subagent never deletes. Its report carries "Unlinked found" (with searches) and "SOLID
+A subagent deletes only what its own change left unused. Its report carries "Unlinked found" (with searches) and "SOLID
 breaches" (file, line, principle, cost), never empty without the files read. The orchestrator
 proves each again, asks once, and runs or dispatches the cleanup.
 

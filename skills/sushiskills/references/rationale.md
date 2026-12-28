@@ -13,6 +13,12 @@ cost is the thing being minimised.
 Engineer it once carefully; run it a thousand times cheaply. A wasted cycle is a real cost, in
 money and in energy; a hack that saves one is a larger one.
 
+## Boundary 6: skills over existing code
+
+A repository shows that something exists and not whether it was meant. An agent that copies what it
+finds makes the next agent's evidence worse. A reason for a shape has to hold if the existing code did
+not exist.
+
 ## Default 1: add a kind without editing existing code
 
 A new kind then adds a file and edits none. A switch over kinds is the code every new kind must

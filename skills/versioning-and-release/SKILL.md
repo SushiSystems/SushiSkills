@@ -37,8 +37,8 @@ Take the highest bump that `## Unreleased` or a commit since the last tag requir
 
 ## Cutting a release
 
-After the owner approves, in order: run every checker under `tools/` and the full test suite
-through the project CLI; have a reviewer who did not write the manual check it against the code
+After the owner approves, in order: run every checker under `tools/` and every `small` and
+`medium` test through the project CLI, with the output of the `large` tier the owner ran; have a reviewer who did not write the manual check it against the code
 (a failure or a false sentence stops the release); set the version in its source; close
 `## Unreleased` per `CHANGELOG_FORMAT.md` (`documentation`); update every design status and
 manual page naming the version; commit only those files as `chore(release): vX.Y.Z`; tag it;

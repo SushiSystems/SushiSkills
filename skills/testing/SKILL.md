@@ -21,11 +21,20 @@ Forbidden kinds, with examples: `references/test-shape.md`.
 
 ## Sizes
 
-Every test writes its size. `small`: own memory, one thread, injected clock and seed; timeout 1 s;
-every build. `medium`: one machine; timeout 10 s; pre-merge. `large`: anything; timeout 120 s;
-nightly. A timeout ends a hung test case; it is not a speed limit. Test at the
-smallest size that can check the promise; logic only a medium test can check lacks a seam, built first.
-`references/sizes.md`.
+The promise decides the size, never the code around it. Take these steps for each promise:
+
+1. Say it in one sentence. If the sentence names no file, device, thread, process, socket or clock,
+   the test is `small`. "A password under 8 characters is refused" is `small`, also when the code
+   that refuses it is a server's request handler.
+2. Write it with values only. When that is impossible, the decision is buried: move it into a unit
+   that takes values, then write the `small` test. A `medium` test is never the way round this step.
+3. Only then, one `medium` test for each boundary the code crosses: bytes reach the file, the kernel
+   matches the host. It repeats no case a `small` test holds.
+4. A unit with a `medium` or `large` test and no `small` one is unfinished.
+
+Every test writes its size. `small`: own memory, one thread, injected clock and seed; timeout 1 s.
+`medium`: one machine; 10 s. `large`: whole scenes or real hardware; 120 s; the owner runs it before
+a release. A timeout ends a hung test case; it is not a speed limit. `references/sizes.md`.
 
 ## Budgets
 
@@ -49,7 +58,8 @@ report the difference and stop.
 ## The agent
 
 List the promises first; take the smallest size; name the oracle; run the module's tests through
-the project's test command; report each test added; never run the
+the project's test command; report each test added,
+and for each `medium` or `large` one its boundary and the `small` tests of the same unit; never run the
 whole `large` tier. A bug fix writes the regression test, named for the defect, before the fix; it
 runs once, in the single run after the single build.
 `references/workflow.md`, `references/programs.md`.

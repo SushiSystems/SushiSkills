@@ -29,6 +29,6 @@ brace. Layout tree, examples: [rules](references/rules.md).
   boundary; no empty `catch {}`.
 - Logging (`logging`): one module-level `K_LOGGER` per module, taken from the project's logger for the module's category; values
   as arguments, never template strings. Comments: `source-comments`.
-- Tests: `vitest`, one `<name>.test.ts` per source file at the path `TESTS.md` in
+- Tests: `vitest`, a promise is tested in `<name>.test.ts` at the path `TESTS.md` in
   `repository-layout` gives; names read as behaviour.
 - `npm`, `vitest` run only through the repository's CLI (`sushiskills`, default 2).

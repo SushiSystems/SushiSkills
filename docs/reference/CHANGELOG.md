@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- 2026-12-28 — sushiskills: Put the skills above existing code as a sixth boundary and settled twelve contradictions between skills (`skills/sushiskills/SKILL.md`).
+- 2026-12-28 — testing: Gave the steps that lead to a test's size, starting from its promise (`skills/testing/SKILL.md`).
+- 2026-12-28 — testing: Required the owner's permission to quarantine a flaky test, and moved the `large` tier off the nightly run (`skills/testing/references/determinism.md`, `skills/testing/references/sizes.md`).
+- 2026-12-28 — model-routing: Named tiers relative to the session's model in place of model names (`skills/model-routing/SKILL.md`).
+- 2026-12-28 — backlog: Kept a change's follow-up in the change unless a public surface would change, and sent a skill's entry request to step 4 (`skills/backlog/SKILL.md`).
+- 2026-12-28 — build-throughput: Scoped the build-once rule to implementing, and let a numbered series of runs count as one permission (`skills/build-throughput/SKILL.md`).
+- 2026-12-28 — continuous-integration: Took the `large` tier off every runner and pointed the gate rule at `git-workflow` (`skills/continuous-integration/SKILL.md`).
+- 2026-12-28 — debugging: Sent a defect that stays to `backlog`, step 4, instead of one entry per cause (`skills/debugging/SKILL.md`).
+- 2026-12-28 — dependencies: Set the upgrade test run to every `small` and `medium` test and sent an unused dependency found to `unlinked-cleanup` (`skills/dependencies/SKILL.md`).
+- 2026-12-28 — multi-agent-work: Said how an owner's example is read (`skills/multi-agent-work/SKILL.md`).
+- 2026-12-28 — python-code-style: Let the file rule say where a test goes, not how many files there are (`skills/python-code-style/SKILL.md`).
+- 2026-12-28 — rust-code-style: Let the file rule say where a test goes, not how many files there are (`skills/rust-code-style/SKILL.md`).
+- 2026-12-28 — typescript-code-style: Let the file rule say where a test goes, not how many files there are (`skills/typescript-code-style/SKILL.md`).
+- 2026-12-28 — source-comments: Sent a `TODO` or `FIXME` to finishing it, or to `backlog`, step 4 (`skills/source-comments/SKILL.md`).
+- 2026-12-28 — unlinked-cleanup: Let a change delete what it left unused without asking, and sent a SOLID breach it keeps to `backlog`, step 4 (`skills/unlinked-cleanup/SKILL.md`).
+- 2026-12-28 — versioning-and-release: Made a release run every `small` and `medium` test, with the output of the owner's `large` run (`skills/versioning-and-release/SKILL.md`).
 - 2026-12-27 — design: Opened the SKILLS topic on why agents copy bad repository code, with the measurement and its results (`docs/design/SKILLS/README.md`).
 - 2026-12-27 — tools: Added a measurement of how far bad repository code moves an agent away from the skills and of what a review in a fresh session corrects (`tools/contamination/README.md`).
 - 2026-12-24 — template: Made `backlog set` ask the owner before an entry becomes P2 or P3, and the tools print UTF-8 so a Turkish title no longer crashes a listing (`base/tools/backlog/`, `__main__.py`).

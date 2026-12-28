@@ -18,8 +18,8 @@ Read `references/stages.md` before changing a job. A stage runs the tests whose 
   benchmarks, 3 hours. A release tag adds packaging.
 - A sanitizer job gates, never allowed to fail; no MemorySanitizer; coverage never gates. Unity:
   EditMode and PlayMode as two jobs. Mutation testing only when the owner asks.
-- `large` tests run on no runner; before a release is proposed they run through the CLI on
-  hardware and the proposal shows the output.
+- `large` tests run on no runner. The owner starts them through the CLI before a release, and the
+  proposal shows the output.
 - A repository pinning an upstream builds on the tag before merge, upstream `main` after.
 
 ## Workflow rules
@@ -27,8 +27,8 @@ Read `references/stages.md` before changing a job. A stage runs the tests whose 
 1. Full-history checkout.
 2. CI calls only the project CLI, save where `sushiskills` default 2 allows.
 3. One workflow per trigger: `ci.yml` (pull request, push), `nightly.yml`, `release.yml`.
-4. `gate` depends on every pre-merge job and is the only check `main` requires; `main` takes
-   pull requests only.
+4. `gate` depends on every pre-merge job and is the one check that decides. Work reaches
+   `main` as `git-workflow` says; a push runs the same workflow as a pull request.
 5. Every job has a timeout; a newer push cancels the older run.
 6. Caches key on compiler, flags and build files; dependency caches on the manifest.
 7. A job prints its CLI command first.
@@ -46,5 +46,5 @@ manifest; goes through a pull request; or the check command was not clean.
 - Read the first failed log as its job ends; fix per `sushiskills` default 3.
 - A failing `main` is reverted, then fixed and merged again; nothing else is merged into it. No
   release is proposed or cut while CI fails.
-- Reproduce a CI-only failure locally; file an environment fault with `backlog add issue`.
+- Reproduce a CI-only failure locally; an environment fault goes to `backlog`, step 4.
 - Never disable a job or allow it to fail so that CI reports success.

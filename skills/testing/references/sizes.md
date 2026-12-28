@@ -11,7 +11,7 @@ A size is what a test may touch. Time follows from it; it does not define it.
 | --- | --- | --- | --- | --- |
 | `small` | the memory of its own process, one thread, an injected clock and seed | a device, a file, a socket, a thread, a sleep, the environment, the real clock, a process-wide instance | 1 s | every build, pre-merge |
 | `medium` | one machine: the device the test program made once, a per-test temporary folder, localhost, threads, a software device | making a device, queue or runtime, a sleep, the network beyond localhost, state remaining after the test ends | 10 s | pre-merge |
-| `large` | anything, including whole scenes and real hardware at scale | — | 120 s | nightly or weekly, never pre-merge |
+| `large` | anything, including whole scenes and real hardware at scale | — | 120 s | the owner's machine before a release, on no CI runner |
 
 A process-wide instance has one exception in a `small` test: a scoped in-memory sink the test installs on
 the process-wide logger and that puts the old sink back on exit. The tests of one program run one at a
@@ -27,9 +27,20 @@ the bytes its port promises, that two threads hand a value over. Logic behind th
 `small`. A medium test that would pass with the device replaced by its host implementation is a small
 test in the wrong place.
 
-**Small first.** A promise is tested at the smallest size that can check it. When only a `medium` test
-can check a promise that is logic, the code lacks a seam: add it first (`architecture.md`, "Architecture for small
-tests"), then write the `small` test.
+**Small first.** The steps in `../SKILL.md` give the size. When only a `medium` test can check a promise that
+is logic, the code lacks a seam: add it first (`architecture.md`, "Architecture for small tests"), then write
+the `small` test. The seam is part of the task. It needs the owner only when it changes the public surface.
+
+The same function read twice:
+
+| Promise | Names | Test |
+| --- | --- | --- |
+| A password under 8 characters is refused | nothing outside | `small`, on `is_strong(password)` |
+| A password without a digit is refused | nothing outside | `small`, on the same function |
+| A refused password is answered with status 422 | a socket | `medium`, one, on localhost |
+
+Three `medium` tests that each start the server to check a password are the mistake this step prevents: they are slow,
+they fail for reasons that are no password, and the password rule has no test of its own.
 
 **Small before larger, per unit.** The logic a `medium` or `large` test passes through has its
 `small` tests first. A unit with a `medium` or `large` test and no `small` test of its logic lacks a

@@ -33,6 +33,9 @@ the module's tests, not before the fix, so it is not seen failing first.
 
 - "The fix is obvious, the test can come after." → the test first.
 - "It needs the device, so it is medium." → which promise is logic? Build the seam and test it small.
+- "The function reads a file, so its tests do too." → the promise names no file; move the decision out.
+- "One bigger test covers all of it." → it hides which promise broke; one promise, one test.
+- "The existing tests here are all medium." → they show what exists; the promise gives the size.
 - "Every public header should have a test file." → every promise should have a test.
 - "1e-5 is close enough." → derive the tolerance with the helper.
 - "I will sleep a little to be sure it did not happen." → take a clock and advance it.

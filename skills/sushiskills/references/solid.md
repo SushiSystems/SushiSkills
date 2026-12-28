@@ -94,6 +94,9 @@ table:
 K_RULES = (rule_backlog, rule_skill, rule_links)
 ```
 
+The shape is the one the skills give. Existing units that differ from it are breaches and set no shape:
+beside three badly shaped units, the fourth is written well, and the three are handled as boundary 2 says.
+
 A checker that prints its findings from a `main()` loop instead has a different shape and is a
 breach.
 
@@ -111,5 +114,5 @@ from pathlib import Path
 target_link_libraries(core PRIVATE fmt)   # unneeded when no file of core includes <fmt/...>
 ```
 
-It is removed. When it is the owner's (an external dependency, a module edge), it is reported
-with its file instead.
+One the change left unneeded is removed in that change. One that was unneeded before, an external
+dependency and a module edge are asked about, with the file (`unlinked-cleanup`).

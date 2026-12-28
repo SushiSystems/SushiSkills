@@ -33,7 +33,7 @@ rate written beside it.
 **Small shapes.** A routine is tested on the sizes {0, 1, 2, 3, 5, 9}, on tile size ± 1, on every
 transpose and layout, on alpha and beta in {0, 1, another value}, with strides and leading dimensions
 larger than the extent, and with aliased arguments where the interface allows them. Large shapes are
-`large` tests and run nightly.
+`large` tests.
 
 **Special values have their own tests:** NaN, Inf, −0, subnormals, empty extents.
 

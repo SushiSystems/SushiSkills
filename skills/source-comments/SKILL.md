@@ -22,7 +22,7 @@ writing a file opening.
 - A `//` comment in a body is one line, alone, stating an invariant the code relies on. Two in a
   row are a paragraph, which belongs in a document.
 - Forbidden in source: why a design was chosen (to `docs/design/<TOPIC>/README.md`); history
-  (the commit message); `TODO`, `FIXME`, `HACK`, `XXX` (a backlog entry); separator lines
+  (the commit message); `TODO`, `FIXME`, `HACK`, `XXX` (finish it, or `backlog`, step 4); separator lines
   outside the license block (split the file); commented-out code (delete it); `@date`.
 - Python: a module docstring of at most six lines after the license block, which is five `#`
   lines without a box; a shebang comes first; shell and CMake carry the same lines. Docstrings

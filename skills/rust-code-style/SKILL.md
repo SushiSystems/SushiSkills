@@ -30,8 +30,8 @@ wires and delegates. Layouts, manifests, examples: [rules](references/rules.md).
   lock guard across `.await`; every spawned task is joined or its handle kept.
 - Logging (`logging`): the one crate the repository chose; values as fields, never formatted
   into the message.
-- Tests: the built-in harness, one `test_<name>.rs` per source file, `source/<area>/<name>.rs`
-  tested by `tests/<area>/test_<name>.rs` (`repository-layout`); no `#[cfg(test)]` module in `source/`; names read as behaviour.
+- Tests: the built-in harness, a promise of `source/<area>/<name>.rs` is
+  tested in `tests/<area>/test_<name>.rs` (`repository-layout`); no `#[cfg(test)]` module in `source/`; names read as behaviour.
 - Comments (`source-comments`): the license block is five `//` lines; `//!` holds the file's
   sentence and author, at most six lines; `///` on every item, one summary sentence starting with
   its verb; `# Errors`, `# Panics`, `# Safety` only for a rule; no `/** */`. `lib.rs`, `main.rs`

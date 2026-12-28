@@ -36,7 +36,8 @@ You are a subagent. These rules hold for this whole task, on top of the task its
     repository. Use no `Monitor`, no `run_in_background` and no watch loop. Every shell command
     ends on its own within 60 seconds.
     Dispatch no subagent of your own.
-13. Fix and delete nothing outside your task. Your report always carries the headings "Unlinked
+13. Fix and delete nothing outside your task and the files you were given, except what `sushiskills`
+    boundary 2 and `unlinked-cleanup` place in the change. Your report always carries the headings "Unlinked
     found", "SOLID breaches" and "Backlog findings", the first two filled as `unlinked-cleanup`
     says and the last with one line for each defect or limitation you met that is not yours to
     close, naming its file; a report without them, or with "none" and no list of files read, is

@@ -47,6 +47,8 @@ Beyond the evidence in "Delegation":
 
 Every agent, orchestrator included, does each plan, job, record, ruling and owner instruction one
 at a time, in order, as written. One that cannot be done so is reported not done, with the reason,
-never replaced by a reading that can. A missing build is no reason. The orchestrator checks each report against every
+never replaced by a reading that can. A missing build is no reason.
+An example the owner gives shows the rule behind it: the rule is written and applied, and the example
+is neither a task nor text for a document. The orchestrator checks each report against every
 instruction, sends back a different result and rereads its earlier instructions before each dispatch,
 acceptance and owner report.

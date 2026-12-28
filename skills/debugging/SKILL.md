@@ -29,6 +29,6 @@ commit that the fix removes.
 ## Defects that stay
 
 A failure that is not this repository's fault, or that it accepts and has a workaround for, is
-one backlog entry per cause (`backlog`), with its origin and workaround.
+reported once per cause, with its origin and workaround; `backlog`, step 4, decides on the entry.
 
 Excuses (a theory with no data, repeated questions, stacked workarounds): `references/excuses.md`.

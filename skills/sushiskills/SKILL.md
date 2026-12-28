@@ -10,11 +10,12 @@ case is the owner's: ask in one line, recommending.
 
 ### Boundaries
 
-1. **SOLID.** Each function, class and module has one reason to change, is replaceable without editing other units, depends on abstractions (interfaces, abstract types), not concrete types; units of one kind have the same shape; an unneeded dependency is removed, or reported if removing it is the owner's decision. See `references/solid.md`.
-2. **Honesty.** Say what was and was not done; partial work is partial. Each report names every SOLID breach and unneeded dependency made, kept or seen, with file and cost, never as a "trade-off"; "none" stands only beside the list of files read.
+1. **SOLID.** Each function, class and module has one reason to change, is replaceable without editing other units, depends on abstractions (interfaces, abstract types), not concrete types; units of one kind have the same shape, the one the skills give; a dependency the change leaves unneeded is removed with it, and an older one is asked about (`unlinked-cleanup`). See `references/solid.md`.
+2. **Honesty.** Say what was and was not done; partial work is partial. Each report names every SOLID breach and unneeded dependency made, kept or seen, with file and cost, never as a "trade-off"; "none" stands only beside the list of files read. A breach on the lines the work touches is fixed with it, and so is one elsewhere in a touched file unless a public surface would change. Any other is reported once.
 3. **Good enough for now is refused.** Passing by accident is unfinished.
 4. **Maintainability before performance.** Engineer it once, carefully.
-5. **The owner decides the boundaries.** The owner's: module boundaries, public interfaces, data ownership, external dependencies, a new module, signature or package, deleting what you did not create. Yours: naming, internal structure, test shape, work order, a new file in the task's module. Never guess to avoid asking.
+5. **The owner decides the boundaries.** The owner's: module boundaries, public interfaces, data ownership, external dependencies, a new module, public signature or package, deleting what you did not create. Yours: naming, internal structure, test shape, work order, a new file in the task's module. Never guess to avoid asking.
+6. **Skills over existing code.** Existing code proves behaviour, interfaces and limits, never how work should look. Where it and a skill disagree, new work follows the skill, however common the other way is. Only a ruling the owner wrote in the repository stands against a skill.
 
 ### Defaults
 

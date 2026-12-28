@@ -17,13 +17,14 @@ for state, since it can be stale.
    task, check whether an entry covers it.
 2. **Before changing a file**, read the open entries on it; they are yours to close.
 3. **The change opens something up.** A defect, a missing check, a caller to move, a page gone
-   false: in the change's own code or in files it touches, it is part of the change. Finish it now.
+   false: in the change's own code or in files it touches, it is part of the change. Finish it now,
+   unless a public surface would change (`sushiskills`, boundary 2).
    When that follow-up is larger than the task, ask the owner in one line before going on.
 4. **What the change cannot finish** is a decision of the owner's, a fault in another repository or
    a toolchain, or a defect in code the change does not touch. `P0` and `P1` you enter yourself,
    naming what makes them so. `P2` and `P3` you enter only with the owner's permission, which the
    add command asks for where the repository has one. Without it, say the finding in your reply
-   and write no entry.
+   and write no entry. A skill that asks for an entry means this step.
 5. **Finish.** Close the entry with the backlog's close command, which prints its changelog
    line. A commit does not wait on it: committing finished work needs no entry and no backlog
    state, and the close runs on its own.

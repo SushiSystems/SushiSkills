@@ -5,8 +5,6 @@ description: Use when adding, reviewing or removing a log call, a log category, 
 
 # Logging
 
-
-
 ## Shape
 
 This shape is for C++; another language follows the logger rule of its code-style skill.
