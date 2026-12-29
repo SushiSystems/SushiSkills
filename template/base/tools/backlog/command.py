@@ -131,12 +131,10 @@ def _check(root: Path, options: argparse.Namespace, today: datetime.date) -> int
     findings = check_backlog(root, today)
     for finding in findings:
         print(finding)
-    if findings:
-        return 1
     late = EntryFilter("", "", True)
     for entry in filter_entries(read_backlog(root).backlog().entries, late, today):
         print(f"late: {summary_line(entry, today)}")
-    return 0
+    return 1 if findings else 0
 
 
 K_HANDLERS: dict[str, Callable[[Path, argparse.Namespace, datetime.date], int]] = {

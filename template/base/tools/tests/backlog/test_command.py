@@ -97,6 +97,17 @@ class BacklogCommandTest(unittest.TestCase):
 
         self.assertEqual((0, "late: B-1 P0 open 3d: Fix z\n"), (code, out))
 
+    def test_check_names_a_late_entry_beside_a_finding(self) -> None:
+        """Exits 1 for the finding and still names the entry past its limit."""
+        self.run_command("add", "--priority", "P0", "--title", "Fix z", "--done-when", "z passes")
+        page = self.root / "docs" / "BACKLOG.md"
+        page.write_text(page.read_text(encoding="utf-8").replace("z passes", ""), encoding="utf-8")
+
+        code, out = main_on_day(self.root, datetime.date(2026, 12, 4))
+
+        self.assertEqual(1, code)
+        self.assertIn("late: B-1 P0 open 3d: Fix z\n", out)
+
 
 def main_on_day(root: Path, today: datetime.date) -> tuple[int, str]:
     """Runs the check on a given day and returns its exit code and output."""
