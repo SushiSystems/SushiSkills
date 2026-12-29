@@ -13,6 +13,9 @@ Python 3.11 or newer, standard library only. Run every command from the reposito
 | `python -m tools commit-msg <file>` | Checks the subject, the test of a `feat` or `fix` and the pages that follow the changed files; the `commit-msg` hook calls it |
 | `git config core.hooksPath tools/hooks` | Installs the `commit-msg` hook, once per clone |
 
+In a Rust repository, `check` also refuses a file under `tests/` that no test binary reaches, and,
+once `steps.toml` sets `[crate_layers]`, a dependency of one crate on a higher or the same tier.
+
 A test module sets `K_TEST_SIZE` to `small`, `medium` or `large`; a case without it fails the run.
 A test over its budget is listed in `tests/budget_exemptions.toml` as `[[exemption]]` with `test`
 and `backlog`, the ID of an open entry; the exemption fails once the test takes under half its

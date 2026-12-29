@@ -12,6 +12,12 @@ exclude = []
 # folder = "source/acme/core"
 # forbid = ["acme.app"]
 
+# The tiers of a Cargo workspace's crates, lowest first, read from `modules/<tier>/<crate>`. A crate
+# uses crates of a lower tier only; `allow` names the other edges the design keeps.
+# [crate_layers]
+# order = ["domain", "service", "application"]
+# allow = [["from_crate", "to_crate"]]
+
 # Folders where writing output without the logger is allowed, beside tools, skills and tests.
 # [logging]
 # allow = ["source/acme/commands"]

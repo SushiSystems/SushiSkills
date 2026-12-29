@@ -12,6 +12,7 @@ from pathlib import Path
 
 from tools.backlog.rules import check_backlog
 from tools.backlog.store import read_open_ids
+from tools.check_crate_layers import check_crate_layers
 from tools.check_docs_layout import check_docs_layout
 from tools.check_layering import check_layering
 from tools.check_logging import check_logging
@@ -19,6 +20,7 @@ from tools.check_module_install import check_module_install
 from tools.check_repository import check_repository
 from tools.check_source_comments import check_source_comments
 from tools.check_test_mirror import check_test_mirror
+from tools.check_test_modules import check_test_modules
 from tools.check_workflows import check_workflows
 from tools.design.rules import check_design
 from tools.known_findings import apply_known, read_known, read_previous
@@ -33,9 +35,11 @@ K_CHECKERS: tuple[Callable[[Path], list[str]], ...] = (
     check_docs_layout,
     check_source_comments,
     check_layering,
+    check_crate_layers,
     check_logging,
     check_workflows,
     check_test_mirror,
+    check_test_modules,
     check_module_install,
 )
 
