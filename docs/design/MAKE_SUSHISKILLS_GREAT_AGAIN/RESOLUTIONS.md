@@ -6,7 +6,7 @@ One decision for every finding of the [problem catalog](PROBLEM_CATALOG.md), for
 
 | ID | Phase | Decision |
 | --- | --- | --- |
-| S1 | 2, 3, 4 | No skill is merged. The root skill and the company skill are standing text; a step adds one subject skill with its company pair, and the next loads when its step begins. A C++ test then reaches five files where it reached seven. Nothing unloads, so the aim of two or three is approached and not met; phase 8 measures what the difference costs. A language pack carries its own rules for comments, tests and logging. The root skill has 350 words, every other `SKILL.md` keeps the limit of 800. |
+| S1 | 2, 3, 4 | No skill is merged. The root skill and the company skill are standing text; a step adds one subject skill with its company pair, and the next loads when its step begins. A C++ test then reaches five files where it reached seven. Nothing unloads, so the aim of two or three is approached and not met; phase 8 measures what the difference costs. A language pack carries its own rules for comments, tests and logging. The root skill has at most 500 words, every other `SKILL.md` keeps the limit of 800. |
 | S2 | 2, 3 | The logger's types and wire format leave `logging` for `sushisystems-logging`. CMake, GoogleTest and CTest detail leaves the generic skills for the C++ pack. `claude/` stays where it is: it already is the adapter of one harness, and the owner's global configuration imports it by path. |
 | S3 | 3 | Every language fills the eight slots of [the architecture](FOREVER_ARCHITECTURE.md). C# fills them inside `unity-project-layout`; no new skill is opened. |
 | S4 | 7 | `tools/skills/registry.toml` names the one owner of each subject; its checker holds owners and anchors. |

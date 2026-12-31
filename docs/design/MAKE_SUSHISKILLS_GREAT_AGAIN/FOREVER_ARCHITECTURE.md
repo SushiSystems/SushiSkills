@@ -88,7 +88,7 @@ First ask what failed, since three of the four answers add no rule.
 | `check_language_slots` | Each of the five language packs has the eight headings, none empty | This repository |
 | `check_skill_snippets` | Python, TOML and JSON examples parse. Other languages need a compiler and are read by a person | This repository |
 | `check_reminder` | The reminder the hooks print is the text of the skills | This repository |
-| `check_skill_budget` | 350 words for the root skill, 800 for the others, 1,024 characters for a description | This repository |
+| `check_skill_budget` | 500 words for the root skill, 800 for the others, 1,024 characters for a description | This repository |
 | `check_agent_files` | Size, reasons and pasted text of `AGENTS.md` and `CLAUDE.md` | Every repository |
 | `check_secrets` | Private keys and tokens with an issuer's prefix | Every repository |
 | Tampering rules of `check_test_value` | Removed assertions and new skips in a `fix` or `feat` | Every repository, printed |

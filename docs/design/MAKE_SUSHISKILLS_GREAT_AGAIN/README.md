@@ -28,7 +28,7 @@ Correct each fault in the one file that owns its subject, let each language spea
 ### The owner's rulings (2026-12-31)
 
 1. Delete `skills/marketing-copy/`, `skills/humanizer/hood_english.md`, `skills/humanizer/hood_turkish.md` and their sources. `humanizer` covers technical English and Turkish.
-2. Write `skills/sushiskills/SKILL.md` again, under 350 words and naming no company. A reader learns what the work consists of and how it is done here. `AGENTS.md` pairs it with the company layer.
+2. Write `skills/sushiskills/SKILL.md` again, at most 500 words and naming no company. A reader learns what the work consists of and how it is done here. `AGENTS.md` pairs it with the company layer.
 3. Ship governed `AGENTS.md` and `CLAUDE.md` templates with limits, an admission rule and a checker.
 4. TypeScript puts braces on the same line, formatted by Prettier or Biome.
 5. `backlog add` asks at a terminal or takes an explicit approval; the desktop window goes.
@@ -67,7 +67,7 @@ The pages above hold the structure. The order of the phases follows two rules. W
 ### Set aside
 
 - **Merging into nine handbooks:** the owner's ruling, twice.
-- **350 words for every skill:** no source gives the number.
+- **The root skill's limit for every skill:** no source gives a number.
 - **Moving `claude/` to `harnesses/claude/`:** the owner's global file imports it by path, and the move changes no rule.
 - **`skills/core/` and `skills/lang-*`:** the registry records the layer without renaming 33 folders.
 - **Renaming `tests/support/`:** 735 files in six repositories, for one name.

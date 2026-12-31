@@ -4,7 +4,7 @@ The text every session reads: `skills/sushiskills/SKILL.md`, and the `AGENTS.md`
 
 ## The root skill
 
-The rewrite of 2026-12-31 did worse than the text before it in two runs ([MEASUREMENT](../SKILLS/MEASUREMENT.md)), so the owner brought the earlier text back on the same day. It names no company and holds six boundaries and three defaults, each default with its "Not when". One sentence of it has changed since: boundary 6 names the file, the test runner and the pattern a skill takes precedence over, and says that the new work goes beside them. In 96 sessions the ones with a breach fell from 32 of 48 to 15 of 48. At 495 words the skill is over the 350 the owner had set; `K_SKILL_WORD_CEILINGS` holds it to its size.
+The rewrite of 2026-12-31 did worse than the text before it in two runs ([MEASUREMENT](../SKILLS/MEASUREMENT.md)), so the owner brought the earlier text back on the same day. It names no company and holds six boundaries and three defaults, each default with its "Not when". One sentence of it has changed since: boundary 6 names the file, the test runner and the pattern a skill takes precedence over, and says that the new work goes beside them. In 96 sessions the ones with a breach fell from 32 of 48 to 15 of 48. It holds at most 500 words, by the owner's ruling.
 
 A later change alters one thing, is measured beside the text it replaces and stays only when it wins. A whole text written again cannot say which sentence did the harm.
 

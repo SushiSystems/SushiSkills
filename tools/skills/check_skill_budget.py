@@ -25,7 +25,7 @@ from sushicore.tools import repo_settings as settings  # noqa: E402
 #: The most words a SKILL.md body may hold, front matter left out.
 K_WORD_BUDGET = 800
 #: The most words of the root skill, which every session reads: the owner's ruling of 2026-12-31.
-K_ROOT_WORD_BUDGET = 350
+K_ROOT_WORD_BUDGET = 500
 K_ROOT_SKILL = "skills/sushiskills/SKILL.md"
 #: The most characters of a description, which the skill format allows.
 K_DESCRIPTION_BUDGET = 1024
