@@ -30,8 +30,9 @@ each finding becomes a citation.
 ## Removing a rule
 
 At a minor release, a rule a checker or a compiler has come to hold is cut to one line. Each `model-aid`
-of the registry is run on the benchmark without its text, and removed when nothing gets worse. When the
-owner moves to a new generation of models, the aids are run first.
+of the registry is run on the benchmark without its text, and removed when nothing gets worse; the run
+waits for the owner's word, and an aid nobody measured stays. When the owner moves to a new generation of
+models, the aids come first.
 
 ## Boundaries and defaults
 

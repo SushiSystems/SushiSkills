@@ -5,8 +5,6 @@ description: Use when starting any work in a repository (existing or new), or wh
 
 # SushiSkills
 
-Each rule records something that went wrong once, so that code stays cheap to change.
-
 ### Work
 
 1. **Check the premise.** Read the code a request speaks of; show what contradicts it.
@@ -18,7 +16,7 @@ Each rule records something that went wrong once, so that code stays cheap to ch
 
 ### Authority
 
-The owner's written ruling, the task and its design topic, the skills, the existing code, in that order.
+In order: the owner's written ruling, the task and its design topic, the skills, existing code.
 
 ### Boundaries
 
@@ -28,8 +26,8 @@ No exception.
 2. **Honesty.** Say what was and was not done. Fix the SOLID breaches your change makes or touches; report others once, with file and cost.
 3. **Nothing passes by accident.** No weakened test, swallowed error, default in an error's place, or "good enough for now".
 4. **Maintainability before performance.**
-5. **The owner decides the boundaries.** Module edges, public interfaces, data ownership, dependencies, new modules and packages, deleting what you did not create, push, release, any case no rule foresees. Naming, internal structure and order are yours.
-6. **Skills over existing code.** Code proves behaviour, never how work should look. Code outside the task is not converted.
+5. **The owner decides the boundaries.** Module edges, public interfaces, data ownership, dependencies, new modules and packages, deleting what you did not create, push, release, any case no rule foresees. Naming, internal structure, order and a new file in the task's module are yours.
+6. **Skills over existing code.** Code proves behaviour, never how work should look. New work follows the skill, however common the other way is; code outside the task is not converted.
 
 ### Defaults
 

@@ -102,4 +102,4 @@ Two checks of the first draft are not built. A fixture check for `terms.txt` bel
 
 ## Pruning
 
-At a minor release: a rule a tool now holds becomes one line; each `model-aid` is run against the benchmark without its text, and removed when nothing gets worse; a dated survey moves out of the skills. When the owner moves to a new generation of models, the aids are tested again first.
+At a minor release: a rule a tool now holds becomes one line; each `model-aid` is run against the benchmark without its text when the owner allows the run, and removed when nothing gets worse; a dated survey moves out of the skills. When the owner moves to a new generation of models, the aids are tested again first.

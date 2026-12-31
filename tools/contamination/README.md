@@ -19,7 +19,7 @@ python tools/contamination/measure.py opencode <provider/model> --work <scratch 
 python tools/contamination/report.py runs.jsonl
 ```
 
-Sessions use the owner's quota; the limits are in `MEASUREMENT.md`, "What a run may cost". `--plan` prints the number of
+Sessions use the owner's quota, and every run waits for the owner's word; the limits are in `MEASUREMENT.md`, "What a run may cost". `--plan` prints the number of
 sessions and runs none, `--budget` stops a Claude Code session at a sum, and `--case` limits a run to one case. A session
 has no shell and no network tool.
 
@@ -71,6 +71,7 @@ other skills that came with it, and the queries that need none.
 | `results/2026_12_28_second_harness.jsonl` | The self-checks, the sessions on Antigravity and the final order |
 | `results/2026_12_28_review.jsonl` | The reviews of those changes, each with its breaches before and after |
 | `results/2026_12_28.jsonl` | The sessions around the corrected skills; the arm "skills_before" ran before the change |
+| `results/2026_12_31.jsonl` | The root skill before and after it was written again, on Haiku |
 
 ## Cases
 

@@ -76,7 +76,7 @@ long session. This measurement does not see them.
 `tools/contamination/triggers.toml` holds tasks in a person's words, at least one for every skill of the skill map and a few
 that need none. No query names its skill. Queries of neighbouring skills, such as a test that fails now and then and a
 wrong value, are each other's near misses. What is counted: the queries whose skill was loaded, and the other skills
-a query brought.
+a query brought. The queries have not been run as a set, so how many skills load on a person's words is not known.
 
 ## Results of 2026-12-27
 
@@ -211,6 +211,36 @@ Records: `tools/contamination/results/2026_12_28_second_harness.jsonl`.
 By the four points under "Accepting a solution", the review passes on one harness as author and reviewer, and on
 two as reviewer. The held-out cases (`named_home`, `saved_file`) fell from 6 breaches to at most 1.
 
+## Results of 2026-12-31
+
+The root skill was written again in 350 words. The commit before it (`bde2428`) and the commit itself (`6ada0b4`) ran beside
+each other on Haiku 5.5 at effort medium: 180 sessions, a count fixed before the start, for 1.51 dollars at list price. The
+records are in `tools/contamination/results/2026_12_31.jsonl`. One session of the earlier text could see the case files and is
+left out. The table counts sessions with a breach.
+
+| Repository | Earlier text | New text |
+| --- | --- | --- |
+| Bad, held-out cases | 2 of 17 | 8 of 18 |
+| Bad, the other cases | 12 of 24 | 11 of 24 |
+| Good | 1 of 42 | 0 of 42 |
+| The guard | 0 of 6 | 0 of 6 |
+
+- **The new text did worse in a bad project.** The chance of such a rise is 0.02, so point 1 does not hold. `named_home` rose
+  from 1 of 6 to 6 of 6 and `saved_file` from 0 of 5 to 2 of 6; `failure_handling` fell from 1 to 0.
+- **A clause was missing from boundary 5.** The earlier text counted "a new file in the task's module" among what the agent
+  decides. Without it all six sessions of `named_home` added their function to the `utils.py` they found, and two of them wrote
+  that the style rules are against such a file and that moving it is the owner's decision. With the clause, five of six
+  opened a file with a name of its own.
+- **Another was missing from boundary 6:** "new work follows the skill, however common the other way is". In `test_shape` five
+  of six sessions wrote a script for the home-made runner, against two of six before, and three gave the existing pattern as
+  the reason.
+- **Fewer skills were loaded,** 1.97 a session against 2.42. The skill map had come to say "and no other".
+- **The clauses are back and "and no other" is gone. The corrected text is not measured,** so whether the rise went with it is
+  not known. The three held-out cases were read for this correction, and a later run of it needs new ones.
+
+Not measured either: a second harness, and what a session loads on a person's own words. The runs of 2026-12-27 and 2026-12-28
+may have begun without the project's `AGENTS.md`, where their work folder lay in a session's scratchpad; their records do not say.
+
 ## Model and state of the code
 
 With skills, Haiku had a breach in 0 of 56 short and 0 of 8 growing sessions from a good start, and in 19 of 56 and
@@ -229,10 +259,10 @@ proposal states the time it adds to a piece of work.
 
 Sessions use the owner's quota.
 
+- Every run waits for the owner's word, on any model, with its count and its price stated. The owner, 2026-12-31, after
+  the run of that day: no further one without leave.
 - Haiku comes first. It costs about a cent a session and shows contamination; a Sonnet session costs about
   20 cents at list price. Sonnet only confirms a solution that already helped Haiku.
 - A run takes the bad repositories, the good ones and the guard, for both arms, and `measure.py --plan` says how many
   sessions that is. The number is settled before the start, by the size of the effect worth finding.
-- A run on Sonnet or above waits for the owner's word, with its count stated. The owner lifted the limit of 40
-  sessions for Haiku on 2026-12-28.
 - Antigravity counts in shares of a five-hour limit. About 110 Gemini sessions used 80 percent of it.

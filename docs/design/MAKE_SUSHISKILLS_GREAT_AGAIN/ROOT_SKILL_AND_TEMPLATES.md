@@ -8,7 +8,6 @@ A reader finishes it in a minute and knows what the work consists of, who decide
 
 | Section | Holds |
 | --- | --- |
-| Opening | One sentence: a record of what went wrong once, kept so that maintenance stays cheap |
 | `### Work` | Six steps: check the premise, search before creating, make the smallest change that does the task, prove it, make the text true, record the lesson |
 | `### Authority` | The owner's written ruling, the task and its design topic, the skills, the existing code, in that order |
 | `### Boundaries` | Six rules without exception |
@@ -21,8 +20,10 @@ The six boundaries:
 2. **Honesty.** What was and was not done; proof from after the last edit; breaches seen in the files read. A breach the change makes or touches is fixed with it. One elsewhere is reported once and left, because rewriting untouched functions is what P1 measures.
 3. **Nothing passes by accident.** No weakened test, no swallowed error, no "good enough for now".
 4. **Maintainability before performance.**
-5. **The owner decides the boundaries.**
-6. **Skills over existing code.** Code outside the task is not converted.
+5. **The owner decides the boundaries.** What is the agent's own is named beside it, a new file in the task's module included.
+6. **Skills over existing code.** New work follows the skill, however common the other way is. Code outside the task is not converted.
+
+The second sentence of rules 5 and 6 was missing in the first version, and the [measurement of 2026-12-31](../SKILLS/MEASUREMENT.md) showed what its absence did. The words come from the opening sentence, which only told the reader why; `rationale.md` says that.
 
 `### Boundaries` and `### Defaults` keep their headings and their numbered bold titles, because the reminder hook builds its text from them; other files cite the numbers. The hook, its two generated files, `DISPATCH.md` and every citation of a number change in the same commit.
 

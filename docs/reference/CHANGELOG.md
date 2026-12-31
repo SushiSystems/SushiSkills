@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-31 — sushiskills: Gave the agent a new file in the task's module again, and put the skill above common code in so many words (`skills/sushiskills/SKILL.md`).
+- 2026-12-31 — sushiskills: Dropped the limit of one skill a step, under which sessions loaded fewer skills (`skills/sushiskills/references/skill-map.md`).
+- 2026-12-31 — docs: Recorded 180 sessions on both sides of the new root skill, which did worse in a bad project (`docs/design/SKILLS/MEASUREMENT.md`, `tools/contamination/results/`).
+- 2026-12-31 — docs: Made every measured run wait for the owner's word (`docs/design/SKILLS/MEASUREMENT.md`, `docs/CONTRIBUTING.md`).
 - 2026-12-31 — tools: Compared arms on the cases both ran, side by side in one run, and counted the sessions left out (`contamination/report.py`, `measure.py`).
 - 2026-12-31 — tools: Gave a measured session the skills of one commit and nothing the owner installed (`contamination/arm.py`, `skill_setup.py`).
 - 2026-12-31 — tools: Kept each paid record when another session fails, with its run, commit and rules (`session_runner.py`, `record_format.py`).
