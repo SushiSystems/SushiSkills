@@ -18,11 +18,11 @@ on a tool call.
 
 - `session_start.txt` holds three files verbatim, each under a line naming its path: the
   `sushiskills` `SKILL.md`, its `references/skill-map.md` and `excuses.md`. The agent reads every
-  rule and every "Not when" as written, and the skill map names the one skill each step
+  rule and every "Not when" line as written, and the skill map names the one skill each task
   loads, so a rule is at most one read away. It stays under 9000 characters: the harness cuts a
   longer hook output to a short preview, and the check fails above that.
 - `prompt_submit.txt` is one line: the names of the boundaries, the headings of the storage rules
-  and the instruction to load the skill the skill map names for the step at hand.
+  and the instruction to load the skill the skill map names for the task.
 
 `hooks/remind_doctrine.py write` builds both files from those skills, and
 `hooks/remind_doctrine.py check` exits 1 when a file no longer matches them or the session

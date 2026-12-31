@@ -4,26 +4,17 @@ The text every session reads: `skills/sushiskills/SKILL.md`, and the `AGENTS.md`
 
 ## The root skill
 
-A reader finishes it in a minute and knows what the work consists of, who decides what, and which rules hold without exception. It names no company. It has at most 350 words.
+The rewrite of 2026-12-31 did worse than the text before it in two runs ([MEASUREMENT](../SKILLS/MEASUREMENT.md)), so the owner brought the earlier text back on the same day. It names no company and holds six boundaries and three defaults, each default with its "Not when". At 453 words it is over the 350 the owner had set; `K_SKILL_WORD_CEILINGS` holds it to its size.
 
-| Section | Holds |
+A later change alters one thing, is measured beside the text it replaces and stays only when it wins. A whole text written again cannot say which sentence did the harm.
+
+What the rewrite had added waits for its own turn:
+
+| Part | Fault it answers |
 | --- | --- |
-| `### Work` | Six steps: check the premise, search before creating, make the smallest change that does the task, prove it, make the text true, record the lesson |
-| `### Authority` | The owner's written ruling, the task and its design topic, the skills, the existing code, in that order |
-| `### Boundaries` | Six rules without exception |
-| `### Defaults` | Three rules, each with its "Not when" |
-| Last line | Links to the references |
-
-The six boundaries:
-
-1. **SOLID.** Named and first, because the owner's global instructions and the dispatch block cite it. Its scope is X2.
-2. **Honesty.** What was and was not done; proof from after the last edit; breaches seen in the files read. A breach the change makes or touches is fixed with it. One elsewhere is reported once and left, because rewriting untouched functions is what P1 measures.
-3. **Nothing passes by accident.** No weakened test, no swallowed error, no "good enough for now".
-4. **Maintainability before performance.**
-5. **The owner decides the boundaries.** What is the agent's own is named beside it, a new file in the task's module included.
-6. **Skills over existing code.** New work follows the skill, however common the other way is. Code outside the task is not converted.
-
-The second sentence of rules 5 and 6 was missing in the first version and was put back after the [measurement of 2026-12-31](../SKILLS/MEASUREMENT.md). A second run found this text still worse than the one before the rewrite: more breaches in a bad project, and fewer skills loaded. The text is not accepted until a run says otherwise. The words of the two sentences come from the opening sentence, which only told the reader why; `rationale.md` says that.
+| The six steps of the work, from checking the premise to recording the lesson | S7, P1, P6, P7 |
+| The order of authority: the owner's written ruling, the task and its design topic, the skills, the existing code | Point 1 of "How the work is run" in [SKILLS](../SKILLS/README.md) |
+| "Fix the breaches your change makes or touches; report others once" in place of cleaning a touched file | S9, P1 |
 
 `### Boundaries` and `### Defaults` keep their headings and their numbered bold titles, because the reminder hook builds its text from them; other files cite the numbers. The hook, its two generated files, `DISPATCH.md` and every citation of a number change in the same commit.
 

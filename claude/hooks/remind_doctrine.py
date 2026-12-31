@@ -36,9 +36,9 @@ K_SOURCES: tuple[Path, ...] = (
 K_SESSION_BUDGET = 9000
 K_SESSION_HEADER = (
     "SushiSkills doctrine, printed verbatim from the files named below. Every rule holds as "
-    "written; the 'Not when' of a default is part of its rule."
+    "written; the 'Not when' line of a default is part of its rule."
 )
-K_PROMPT_TASK_RULE = "Before a step, load the skill the skill map names for it."
+K_PROMPT_TASK_RULE = "Load the skill the skill map names for this task before you work."
 K_PROMPT_ESCALATION = "Unforeseen case: ask the owner in one line, recommending."
 K_FRONT_MATTER_MARK = "---"
 K_ITEM = re.compile(r"^\d+\. \*\*(?P<title>[^*]+)\*\*")
@@ -97,7 +97,7 @@ def short_reminder() -> str:
     storage = "; ".join(headings(K_STORAGE_FILE.read_text(encoding="utf-8")))
     return (
         f"SushiSkills boundaries hold without exception: {boundaries}. "
-        f"Defaults hold unless their 'Not when' applies: {defaults}. "
+        f"Defaults hold unless their 'Not when' line applies: {defaults}. "
         f"Storage rules, in storage-discipline: {storage}. "
         f"{K_PROMPT_TASK_RULE} {K_PROMPT_ESCALATION}"
     )

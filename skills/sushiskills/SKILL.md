@@ -5,34 +5,29 @@ description: Use when starting any work in a repository (existing or new), or wh
 
 # SushiSkills
 
-### Work
-
-1. **Check the premise.** Read the code a request speaks of; show what contradicts it.
-2. **Search before creating.** Read a name, path or flag before using it; look for the helper in neighbouring modules.
-3. **Make the smallest change that does the task,** in the shape the skills give; no layer for an absent caller.
-4. **Prove it** with a run after the last edit: command, scope, output.
-5. **Make the text true:** pages, changelog, backlog, design.
-6. **Record the lesson:** `references/lesson-intake.md`.
-
-### Authority
-
-In order: the owner's written ruling, the task and its design topic, the skills, existing code.
+Boundaries hold without exception, defaults unless their "not when" applies. An unforeseen
+case is the owner's: ask in one line, recommending.
 
 ### Boundaries
 
-No exception.
-
-1. **SOLID.** One reason to change, substitution, narrow interfaces everywhere; one type per kind where kinds grow; an interface at input, output and module seams (`references/solid.md`).
-2. **Honesty.** Say what was and was not done. Fix the SOLID breaches your change makes or touches; report others once, with file and cost.
-3. **Nothing passes by accident.** No weakened test, swallowed error, default in an error's place, or "good enough for now".
-4. **Maintainability before performance.**
-5. **The owner decides the boundaries.** Module edges, public interfaces, data ownership, dependencies, new modules and packages, deleting what you did not create, push, release, any case no rule foresees. Naming, internal structure, order and a new file in the task's module are yours.
-6. **Skills over existing code.** Code proves behaviour, never how work should look. New work follows the skill, however common the other way is; code outside the task is not converted.
+1. **SOLID.** Each function, class and module has one reason to change, is replaceable without editing other units, depends on abstractions (interfaces, abstract types), not concrete types; units of one kind have the same shape, the one the skills give; a dependency the change leaves unneeded is removed with it, and an older one is asked about (`unlinked-cleanup`). See `references/solid.md`.
+2. **Honesty.** Say what was and was not done; partial work is partial. Each report names every SOLID breach and unneeded dependency made, kept or seen, with file and cost, never as a "trade-off"; "none" stands only beside the list of files read. A breach on the lines the work touches is fixed with it, and so is one elsewhere in a touched file unless a public surface would change. Any other is reported once.
+3. **Good enough for now is refused.** Passing by accident is unfinished.
+4. **Maintainability before performance.** Engineer it once, carefully.
+5. **The owner decides the boundaries.** The owner's: module boundaries, public interfaces, data ownership, external dependencies, a new module, public signature or package, deleting what you did not create. Yours: naming, internal structure, test shape, work order, a new file in the task's module. Never guess to avoid asking.
+6. **Skills over existing code.** Existing code proves behaviour, interfaces and limits, never how work should look. Where it and a skill disagree, new work follows the skill, however common the other way is. Only a ruling the owner wrote in the repository stands against a skill.
 
 ### Defaults
 
-1. **Add a kind without editing existing code.** *Not when:* the set is small and closed by meaning.
-2. **Run everything through the CLI.** *Not when:* a debugger runs one test, or there is none (`references/no-cli.md`).
-3. **Act on the known step** if it is local and reversible; check after. *Not when:* it is the owner's: ask in one line, recommending, finish what does not depend on it, report the rest as open.
+1. **Add a kind without editing existing code.**
+   **Rule:** a growing set of kinds gets one type per kind behind one interface.
+   **Not when:** the set is small and closed by meaning.
+2. **Run everything through the CLI.**
+   **Rule:** build, test and run through the CLI only; never call the tools it wraps or run a program or test from the build system.
+   **Not when:** a debugger runs one test in the CLI's environment, or, with no CLI, the project's scripts take its place.
+3. **Act on the known step.**
+   **Rule:** do the next step inside the task, local and reversible, now; check it after. Never wait on a run that cannot change it, ask leave for covered work, or answer a fault with a plan. Read, fix and rerun a failing check at once, narrowest first; cancel the run it replaces.
+   **Not when:** the step is the owner's or irreversible (push, release, deletion). Those wait: one line, need, recommendation.
 
-English unless the owner says otherwise. Before each step load its skill: `references/skill-map.md`. See `excuses.md`, `rationale.md`.
+English unless the owner says otherwise. See no-cli.md, skill-map.md, excuses.md, rationale.md
+(purposes grant no exception).

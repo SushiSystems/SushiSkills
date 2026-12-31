@@ -36,7 +36,7 @@ the repository (installed copy, setting, cache, other repository) goes without i
 
 ## SOLID breaches seen
 
-The change fixes the breaches it makes or touches (`sushiskills`, boundary 2). Any other is reported once:
+`sushiskills`, boundary 2, says which breaches the change fixes itself. Any other is reported once:
 file, line, principle, cost and the smallest fix. It is fixed when the owner says so, in a commit of its
 own, tests first; a kept one goes to `backlog`, step 4.
 

@@ -46,16 +46,6 @@ sushisystems-specific = "company"
 sushisystems-testing = "company"
 sushisystems-tooling = "company"
 
-[subjects.order-of-work]
-owner = "skills/sushiskills/SKILL.md"
-anchor = "Work"
-kind = "invariant"
-
-[subjects.order-of-authority]
-owner = "skills/sushiskills/SKILL.md"
-anchor = "Authority"
-kind = "invariant"
-
 [subjects.boundaries]
 owner = "skills/sushiskills/SKILL.md"
 anchor = "Boundaries"
@@ -65,20 +55,6 @@ kind = "invariant"
 owner = "skills/sushiskills/SKILL.md"
 anchor = "Defaults"
 kind = "invariant"
-
-[subjects.minimal-change]
-owner = "skills/sushiskills/references/rationale.md"
-anchor = "Work: the smallest change"
-kind = "model-aid"
-added = 2026-12-31
-because = "Agents edited 2.33 times the lines of the human patch, 1.09 outside tests (arXiv 2611.34875)."
-
-[subjects.premise-check]
-owner = "skills/sushiskills/SKILL.md"
-anchor = "Work"
-kind = "model-aid"
-added = 2026-12-31
-because = "Two agents acted on 96 to 100% of false claims after reading the line that refutes them (arXiv 2612.01056)."
 
 [subjects.solid]
 owner = "skills/sushiskills/references/solid.md"

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-31 — sushiskills: Brought back the root skill, the introduction of the skill map and the reminders from before the rewrite, which measured better (`skills/sushiskills/SKILL.md`).
 - 2026-12-31 — docs: Recorded 84 sessions in which the corrected root skill of v0.2.0 did worse than the text before the rewrite (`docs/design/SKILLS/MEASUREMENT.md`).
 - 2026-12-31 — tools: Added three held-out cases to the measurement and made the three that a correction had read `develop` (`tools/contamination/cases/`).
 - 2026-12-31 — docs: Moved the phases the release proves to `verified` and named what phase 10 waits for (`docs/design/MAKE_SUSHISKILLS_GREAT_AGAIN/README.md`).

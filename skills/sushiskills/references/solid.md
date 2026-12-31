@@ -99,7 +99,7 @@ K_RULES = (rule_backlog, rule_skill, rule_links)
 ```
 
 The shape is the one the skills give. Existing units that differ from it are breaches and set no shape:
-beside three badly shaped units, the fourth is written well, and the three are reported as boundary 2 says.
+beside three badly shaped units, the fourth is written well, and the three are handled as boundary 2 says.
 
 A checker that prints its findings from a `main()` loop instead has a different shape and is a
 breach.

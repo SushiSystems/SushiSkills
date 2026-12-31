@@ -9,23 +9,12 @@ Every rule exists because its absence made a repository more expensive to change
 cost is the thing being minimised. One discipline for every repository also means that a person or an
 agent who has worked in one finds the same layout and rules in the next.
 
-## Work: the smallest change
-
-Code written by an agent is longer than the same change by a person, mostly in tests, layers and pages
-nobody asked for, and each extra line is read and kept true for years. The smallest change is small in
-scope, never in care: inside it the shape is the best one the skills give.
-
 ## Boundary 1: SOLID
 
 The five letters hold everywhere, and two of them say where they bite. A set of kinds that grows gets a
 type per kind; a value that never varies gets no interface. An interface stands where the code meets
 input, output or another module, because there a test needs a substitute and the other side changes on its
 own schedule. A loop over elements lies inside such a seam and calls nothing through it.
-
-## Boundary 2: honesty
-
-A breach elsewhere is reported and left, because a change that also rewrites what it did not need to touch
-cannot be reviewed.
 
 ## Boundary 4: maintainability before performance
 
