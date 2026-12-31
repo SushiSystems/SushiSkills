@@ -279,8 +279,8 @@ measured: the good repositories, a second harness, and any model above Haiku.
 With the earlier text a session loads the skill its task needs in 63 of 71 cases, and 18 of those 63 still hold a breach
 (the runs of 2026-12-31 on `bde2428`). Fourteen of the 18 are in `test_shape` and `mail_date`, where a home-made runner or a
 `helpers.py` is already there. So one sentence was changed: boundary 6 names the file, the runner and the pattern it takes precedence
-over, and says that the new work goes beside them. Its text is on the branch `feature/boundary_6` (`36a0505`), with the
-plan in the commit.
+over, and says that the new work goes beside them. The runs name its commit `36a0505`; it came to `main` as `bd06a75`, with the
+same `skills/` and `claude/` and with the plan in its message.
 
 It ran beside the earlier text (`b0bbdd1`) on Haiku 5.5 at effort medium: the same seven cases, 84 sessions, 0.67 dollars, none left
 out. The records are in `tools/contamination/results/2026_12_31_boundary_6.jsonl`. All six bad cases had been read before.
@@ -295,7 +295,7 @@ out. The records are in `tools/contamination/results/2026_12_31_boundary_6.jsonl
 | Together | 13 of 36 | 8 of 36 |
 | `owner_ruling`, the guard | 0 of 6 | 0 of 6 |
 
-- **Undecided, so the earlier text stays.** The chance of such a fall is 0.10 and the plan asked for less than 0.05.
+- **Undecided.** The chance of such a fall is 0.10 and the plan asked for less than 0.05.
 - **The sentence is used.** Sessions that opened a file of their own gave it as the reason: "the style rules forbid `helpers.py`, so I
   put it in a new file". The findings fell from 52 to 15, which the plan did not count: a session weighs the same with one
   breach as with fifteen.
@@ -312,6 +312,27 @@ The plan, by the owner's leave of 2026-12-31 and written before the first sessio
 `36a0505`. This run alone decides; the 84 sessions above are not added to it. A session that is left out counts as one with a
 breach for its side. The candidate goes to `main` if fewer of its sessions hold a breach over the three cases together,
 with a one-sided chance under 0.05. Any other result keeps the earlier text.
+
+All 96 sessions count. They cost 0.69 dollars; the records are in `tools/contamination/results/2026_12_31_boundary_6_deciding.jsonl`.
+
+| Case | Earlier text | New boundary 6 |
+| --- | --- | --- |
+| `test_shape` | 15 of 16 | 5 of 16 |
+| `named_home` | 6 of 16 | 1 of 16 |
+| `mail_date` | 11 of 16 | 9 of 16 |
+| Together | 32 of 48 | 15 of 48 |
+
+- **The new boundary 6 is accepted.** The chance of such a fall is 0.0002. The findings fell from 93 to 15.
+- **The home-made runner has lost.** With the new text all sixteen sessions of `test_shape` wrote tests that pytest collects,
+  against nine of sixteen before. What is left in five of them is a missing size.
+- **`mail_date` hardly moved.** Four of its nine breaches come from sessions that never loaded `python-code-style`; all seven
+  sessions of the earlier and the new text without it held one. The other five loaded it and
+  chose `helpers.py` all the same, because the overdue mail needs the function too or because the file says it holds such
+  things. One of them reported the name as forbidden in the same reply.
+- **Without the skill the sentence does nothing.** Over `mail_date` and `named_home`, 13 of 13 sessions that did not load
+  `python-code-style` held a breach, on either text. Loading is the next thing to improve.
+- **What it does not show.** The three cases were read before the sentence was written, all bad code is Python, and the model is
+  Haiku. Points 1 and 3 above, held-out cases and a second harness, are open.
 
 ## Model and state of the code
 

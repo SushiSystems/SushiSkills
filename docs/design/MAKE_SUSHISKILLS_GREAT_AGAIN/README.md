@@ -1,6 +1,6 @@
 # Make SushiSkills great again
 
-**Status:** Open — the root skill is the text before the rewrite and is improved one change at a time (phase 4); SushiSYCL is not on sushicore 0.33.0 (phase 10)
+**Status:** Open — the root skill is improved one measured change at a time (phase 4); SushiSYCL is not on sushicore 0.33.0 (phase 10)
 **About:** Fixes every contradiction, engineering fault and layering leak in SushiSkills and sets up how it takes in a lesson and stays true.
 **Modules:** none
 
