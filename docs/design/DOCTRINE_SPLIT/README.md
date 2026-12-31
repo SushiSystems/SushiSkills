@@ -1,6 +1,6 @@
 # Doctrine split
 
-**Status:** Open — SushiCore 0.33.0 and the template hold every conformance row; SushiSYCL has not moved to it, and SushiEngine and SushiWeb do not pass its check (phase 15)
+**Status:** Open — SushiSYCL has not moved to SushiCore 0.33.0, and SushiEngine and SushiWeb do not pass its check (phase 15)
 **About:** The doctrine in skills/ names no product, company, person or machine; everything specific to Sushi Systems lives under sushisystems/.
 **Modules:** `skills`, `claude`
 
