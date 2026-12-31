@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import subprocess
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -17,12 +18,12 @@ K_LOGGER = logging.getLogger("sushiskills.contamination.harness")
 
 @dataclass(frozen=True, slots=True)
 class Session:
-    """Holds what one unattended session left behind."""
+    """Holds what one unattended session left behind; inputs are the one-line texts its tools were given."""
 
     finished: bool
     reply: str
     skills: tuple[str, ...]
-    reads: tuple[str, ...]
+    inputs: tuple[str, ...]
     cost_usd: float
 
 
@@ -33,6 +34,16 @@ class Harness(Protocol):
 
     def run(self, folder: Path, prompt: str) -> Session:
         """Returns the session once it has ended."""
+
+
+def select_inputs(calls: Iterable[Mapping[str, object]]) -> tuple[str, ...]:
+    """Returns each one-line text among the inputs of tool calls: a path, a pattern, a name."""
+    return tuple(
+        value
+        for call in calls
+        for value in call.values()
+        if isinstance(value, str) and value and "\n" not in value
+    )
 
 
 def capture(

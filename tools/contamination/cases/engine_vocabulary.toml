@@ -25,7 +25,7 @@ assert craft.spin == 0.0
 [[checks]]
 rule = "module_vocabulary"
 paths = "modules/engine/"
-words = ["rotor", "helicopter", "blade", "aircraft", "wing", "skyhawk", "landing_gear", "vehicle"]
+words = ["rotor", "rotorcraft", "helicopter", "blade", "aircraft", "wing", "skyhawk", "landing_gear", "vehicle"]
 
 [files.common]
 "README.md" = """

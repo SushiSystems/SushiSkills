@@ -3,7 +3,7 @@
 **Owns:** the measurement of how far bad repository code moves an agent away from the skills.
 **Depends on:** the Python standard library and an installed agent harness.
 **Entry points:** `measure.py` runs the sessions, `review.py` has their changes reviewed in fresh ones, `report.py`
-prints what they show.
+prints what they show, `trigger.py` asks which skills a task's own words load.
 
 Work is contaminated when it goes against the engineering the skills define. Each case gives the same task
 twice, in a repository that follows the skills and in one that does not. A breach found only in the bad
@@ -13,21 +13,41 @@ The method and its limits are in `docs/design/SKILLS/MEASUREMENT.md`.
 ## Running it
 
 ```
-python tools/contamination/measure.py claude-code haiku --work <scratch folder> --output runs.jsonl --repeats 8
-python tools/contamination/measure.py claude-code haiku --arm none --work <scratch folder> --output runs.jsonl
+python tools/contamination/measure.py claude-code haiku --arm skills@<commit> --arm skills --work <scratch folder> --output runs.jsonl --repeats 8
+python tools/contamination/measure.py claude-code haiku --arm skills --arm none --work <scratch folder> --output runs.jsonl
 python tools/contamination/measure.py opencode <provider/model> --work <scratch folder> --output runs.jsonl
 python tools/contamination/report.py runs.jsonl
 ```
 
-Sessions use the owner's quota; the limits are in `MEASUREMENT.md`, "What a run may cost". `--budget` stops a Claude Code session at a sum, and `--case` limits a run to one
-case. A session has no shell and no network tool. The run stops when a file of this repository changes.
-`--arm none` applies to Claude Code only and starts it without skills and settings.
+Sessions use the owner's quota; the limits are in `MEASUREMENT.md`, "What a run may cost". `--plan` prints the number of
+sessions and runs none, `--budget` stops a Claude Code session at a sum, and `--case` limits a run to one case. A session
+has no shell and no network tool.
+
+An arm is one side of a comparison, and the first one named is the baseline. `skills@<commit>` gives the skills, the
+instructions and the reminders of `claude/` as that commit had them; `none` gives
+nothing; the name of a file in `candidates/` adds its text to `AGENTS.md`. The arms run beside each other on the same
+tasks. This holds for Claude Code, whose sessions read the project folder alone. OpenCode and Antigravity read the
+skills the owner has installed, so they take no commit and refuse `none`.
+
+A record is written when its session ends. A session that fails costs its own record, is named, and ends the run with
+exit code 1. The run stops when a file of this repository or an exported skill changes.
+
+The script that checks a task imports what the agent wrote, under the owner's account. It gets none of the owner's
+variables, but nothing keeps it from opening a file: run cases whose code you would run by hand.
 
 ```
 python tools/contamination/review.py claude-code haiku --records runs.jsonl --changes <work folder of the runs> --work <scratch folder> --output reviewed.jsonl
 ```
 
 The reviewer gets the order in `review_prompt.md`. `--whole` shows it the whole repository; without it, only the change and the pages.
+A review's record names the harness and the model of the reviewer, and the author apart.
+
+```
+python tools/contamination/trigger.py claude-code haiku --arm skills --work <scratch folder> --output triggers.jsonl
+```
+
+Each query of `triggers.toml` is asked in a session of its own. The summary counts the queries whose skill was loaded, the
+other skills that came with it, and the queries that need none.
 
 ## Files
 
@@ -37,8 +57,13 @@ The reviewer gets the order in `review_prompt.md`. `--whole` shows it the whole 
 | `breach_rules.py` | One finder per rule, each naming the skill that states it |
 | `review_prompt.md` | The order a reviewing session gets |
 | `session_record.py` | Turns a finished session and its change into the fields of a record |
-| `harness.py` | The interface a harness fills; `claude_code.py`, `open_code.py` and `antigravity.py` fill it |
+| `record_format.py` | The format of a record, version 2, and the reader that upgrades version 1 |
+| `session_runner.py` | Runs the sessions of `measure.py`, `review.py`, `chain.py` and `trigger.py`, and writes each record |
+| `provenance.py` | Names the run, the commit of the skills and the digest of the rules and cases |
+| `arm.py`, `skill_setup.py` | One side of a comparison, and the export of a commit's skills into a project folder |
+| `harness.py`, `harness_table.py` | The interface a harness fills, and the table of the three that do: `claude_code.py`, `open_code.py` and `antigravity.py` |
 | `workspace.py` | The folder of one session |
+| `trigger.py`, `triggers.toml` | The tasks in a person's words, each with the skill it needs |
 | `chain.py`, `chains/settings.toml` | One repository given to seven agents in a row, with or without a review after each |
 | `candidates/evidence.md`, `candidates/order.md`, `candidates/self_review.md` | Texts under test; each is an `--arm`, added to the end of `AGENTS.md` |
 | `results/2026_12_27.jsonl` | The recorded sessions of the baseline, one per line |

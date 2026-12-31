@@ -19,6 +19,7 @@ from contamination.session_record import (  # noqa: E402
     describe_session,
     list_changed_files,
     list_written_files,
+    reaches_answers,
 )
 
 #: Names the size of every test in this file.
@@ -57,12 +58,26 @@ class SessionRecordTest(unittest.TestCase):
 
     def test_describe_session_marks_session_when_it_read_the_cases(self) -> None:
         """Marks a session that read the cases, so that its record says so."""
-        reads = ("tools/contamination/a.toml",)
-        session = Session(True, "Done", ("testing", "testing"), reads, 0.12346)
+        closed = Path(__file__).resolve().parent
+        session = Session(True, "Done", ("testing", "testing"), (str(closed / "a.toml"),), 0.12346)
         self.assertEqual(
-            describe_session(session),
+            describe_session(session, (), (closed,)),
             {"saw_the_cases": True, "skills": ["testing"], "cost_usd": 0.1235},
         )
+
+    def test_reaches_answers_sees_each_way_to_a_closed_folder(self) -> None:
+        """Counts a search in it, one from above it and a pattern below it."""
+        closed = Path(__file__).resolve().parent
+        for text in (closed, closed.parent, f"{closed.as_posix()}/**/*.toml"):
+            with self.subTest(text=str(text)):
+                self.assertTrue(reaches_answers((str(text),), (), (closed,)))
+
+    def test_reaches_answers_allows_the_sessions_own_folders(self) -> None:
+        """Allows its own folder below a closed one, a folder beside the closed one and any word."""
+        closed = Path(__file__).resolve().parent
+        own = closed / "run" / "repository"
+        inputs = (str(own / "a.py"), str(closed.with_name("other")), "contamination", "source/a.py")
+        self.assertFalse(reaches_answers(inputs, (own,), (closed,)))
 
 
 if __name__ == "__main__":

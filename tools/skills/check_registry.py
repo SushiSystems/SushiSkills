@@ -80,7 +80,8 @@ def rule_kind(checkout: Checkout) -> Iterator[Issue]:
         wanted = K_KINDS.get(str(subject.fields.get("kind")))
         given = subject.fields.keys() - {K_ENFORCED}
         if wanted is None:
-            yield Issue(checkout.registry.path, subject.line, f"{subject.name}: kind is one of {', '.join(K_KINDS)}")
+            fault = f"{subject.name}: kind is one of {', '.join(K_KINDS)}"
+            yield Issue(checkout.registry.path, subject.line, fault)
         elif given != wanted:
             differ = ", ".join(sorted(given ^ wanted))
             yield Issue(checkout.registry.path, subject.line, f"{subject.name}: missing or misplaced: {differ}")

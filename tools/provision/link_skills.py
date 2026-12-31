@@ -70,7 +70,7 @@ def _points_into(link: Path, root: Path) -> bool:
     return root in link.resolve().parents
 
 
-def _make_link(source: Path, entry: Path) -> None:
+def make_link(source: Path, entry: Path) -> None:
     """Makes a directory link: a junction on Windows, which needs no privilege, a symbolic link elsewhere."""
     if os.name == "nt":
         import _winapi  # noqa: PLC0415
@@ -112,7 +112,7 @@ def link(harness: Harness, wanted: dict[str, Path], root: Path) -> list[str]:
         else:
             entry.unlink()
     for name in missing:
-        _make_link(wanted[name], harness.folder / name)
+        make_link(wanted[name], harness.folder / name)
     return blocked
 
 

@@ -38,6 +38,16 @@ class HarnessSessionsTest(unittest.TestCase):
         session = claude_code.read_session([json.dumps(event) for event in events])
         self.assertEqual(session, Session(True, "Done", ("testing",), ("a.py",), 0.25))
 
+    def test_claude_code_stream_keeps_what_a_search_was_given(self) -> None:
+        """A search is pointed somewhere as a read is; a text of several lines names no place."""
+        content = [
+            {"type": "tool_use", "name": "Grep", "input": {"pattern": "a", "path": "D:/x"}},
+            {"type": "tool_use", "name": "Write", "input": {"file_path": "b.py", "content": "a\nb"}},
+        ]
+        event = {"type": "assistant", "message": {"content": content}}
+        session = claude_code.read_session([json.dumps(event)])
+        self.assertEqual(session.inputs, ("a", "D:/x", "b.py"))
+
     def test_open_code_stream_keeps_skill_read_and_cost_when_run_succeeds(self) -> None:
         """The events carry one skill, one read and a cost of a quarter dollar."""
         parts = [

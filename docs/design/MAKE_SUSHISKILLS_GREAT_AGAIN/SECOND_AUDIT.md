@@ -127,7 +127,7 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | M2 | A record names neither the commit of the skills nor the rules that judged it; two days with different texts are both `skills` | read | Commit, a digest of rules and cases, and the date |
 | M3 | The work folder's name lacks arm and model, so a second run deletes the first one's folders | read | Both are in the name, with a run ID |
 | M4 | Cases are chosen because they failed and compared with that same run, which stops when "the answer is clear"; both favour the change | read | A baseline run beside it, and a session count fixed before the start |
-| M5 | Failed sessions leave the count, and the good repositories and the guard are never compared | reported | Both are printed and part of acceptance |
-| M6 | A review is recorded under the author's harness; `--arm none` is accepted and ignored on two harnesses | reported | Stored apart; refused |
-| M7 | The rules mislabel: a `run_export` helper is a test, `wing` is found in "drawing", "will block" is history, a file that does not parse is clean | reported | Each corrected with the example that showed it |
-| M8 | One locked folder loses the rest of a paid run; agent code runs with the owner's rights at acceptance; a search over the answer files is not noticed | reported | One runner for `measure.py`, `review.py` and `chain.py`, which each own a copy of the pool and its guard today; one result at a time, an empty environment, all tool inputs inspected |
+| M5 | Failed sessions leave the count, and the good repositories and the guard are never compared | run | Both are printed and part of acceptance |
+| M6 | A review is recorded under the author's harness; `--arm none` is accepted and ignored on two harnesses | run | Stored apart; refused |
+| M7 | The rules mislabel: a `run_export` helper is a test, `wing` is found in "drawing", "will block" is history, a file that does not parse is clean | run | Each corrected with the example that showed it |
+| M8 | One locked folder loses the rest of a paid run; agent code runs with the owner's rights at acceptance; a search over the answer files is not noticed | run | One runner for `measure.py`, `review.py` and `chain.py`, which each own a copy of the pool and its guard today; one result at a time, an empty environment, all tool inputs inspected |

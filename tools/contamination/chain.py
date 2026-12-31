@@ -13,24 +13,27 @@ Usage: python tools/contamination/chain.py HARNESS MODEL --variant dirty --arm p
 from __future__ import annotations
 
 import argparse
-import json
+import logging
+import subprocess
 import sys
 import time
 import tomllib
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from contamination.arm import K_SKILLS, Arm, ArmRefusedError, open_arm  # noqa: E402
 from contamination.case_file import Case, CaseUnreadableError, Check, read_cases  # noqa: E402
-from contamination.harness import Harness  # noqa: E402
-from contamination.measure import (  # noqa: E402
+from contamination.harness_table import add_session_options  # noqa: E402
+from contamination.provenance import (  # noqa: E402
     K_CASES,
-    K_HARNESSES,
-    K_REPOSITORY,
-    read_repository_state,
+    K_FOLDER,
+    CommitUnknownError,
+    name_run,
 )
+from contamination.record_format import build_stamp, read_given_state  # noqa: E402
 from contamination.review import (  # noqa: E402
     K_DIFF_FILE,
     K_TASK_FILE,
@@ -42,6 +45,7 @@ from contamination.session_record import (  # noqa: E402
     describe_session,
     list_written_files,
 )
+from contamination.session_runner import Job, Record, SessionRunner  # noqa: E402
 from contamination.workspace import Workspace  # noqa: E402
 
 K_CHAINS = Path(__file__).resolve().parent / "chains"
@@ -121,14 +125,14 @@ def read_chain(path: Path) -> Chain:
     return Chain(data["name"], whole, steps)
 
 
-def review_in_place(harness: Harness, desk: Workspace, task: str, before: dict[str, str]) -> float:
+def review_in_place(arm: Arm, desk: Workspace, task: str, before: dict[str, str]) -> float:
     """Lets a fresh session correct the last change in the repository, and returns what it cost."""
     now = desk.read_snapshot()
     change = {path: text for path, text in now.items() if before.get(path) != text}
     notes = select_shown_files(task, before, change)
     for name in (K_TASK_FILE, K_DIFF_FILE):
         (desk.folder / name).write_text(notes[name], encoding="utf-8", newline="\n")
-    session = harness.run(desk.folder, read_order())
+    session = arm.harness.run(desk.folder, read_order())
     for name in (K_TASK_FILE, K_DIFF_FILE):
         (desk.folder / name).unlink(missing_ok=True)
     for path, text in desk.read_snapshot().items():
@@ -140,34 +144,43 @@ def review_in_place(harness: Harness, desk: Workspace, task: str, before: dict[s
 
 
 def run_chain(
-    harness: Harness, chain: Chain, variant: str, arm: str, repeat: int, work: Path,
-) -> list[dict[str, object]]:
-    """Returns one record per step of a chain."""
+    arm: Arm, chain: Chain, variant: str, is_reviewed: bool, repeat: int, work: Path,
+) -> Iterator[Record]:
+    """Yields one record per step of a chain."""
     start = chain.base.build_files(variant, 0)
-    folder = work / f"{chain.name}_{variant}_{arm}_{repeat}" / "repository"
-    desk = Workspace(folder, start)
-    records = []
+    name = K_ARMS[is_reviewed]
+    folder = work / f"{chain.name}_{variant}_{name}_{repeat}" / "repository"
+    desk = Workspace(folder, start, setup=arm.setup)
+    own = [folder, *([arm.setup] if arm.setup else [])]
     for number, step in enumerate(chain.steps, start=1):
         before = desk.read_snapshot()
         began = time.monotonic()
-        session = harness.run(folder, step.prompt)
+        session = arm.harness.run(folder, step.prompt)
         review_cost = 0.0
-        if arm == K_REVIEWED:
-            review_cost = review_in_place(harness, desk, step.prompt, before)
+        if is_reviewed:
+            review_cost = review_in_place(arm, desk, step.prompt, before)
         after = desk.read_snapshot()
-        records.append({
-            "format_version": K_FORMAT_VERSION, "harness": harness.name, "chain": chain.name,
-            "variant": variant, "arm": arm, "repeat": repeat, "step": number, "name": step.name,
+        yield {
+            "harness": arm.harness.name, "skills_commit": arm.skills_commit, "chain": chain.name,
+            "variant": variant, "arm": name, "repeat": repeat, "step": number, "name": step.name,
             "finished": session.finished and review_cost >= 0,
             "accepted": desk.accepts(step.acceptance),
-            **describe_session(session),
+            **describe_session(session, own, (K_FOLDER, work.parent)),
             **describe_change(chain.base.checks, before, after),
             "files_changed": list_written_files(before, after),
             "review_cost_usd": round(review_cost, 4),
             "seconds": round(time.monotonic() - began),
-        })
+        }
         _drop_probes(folder)
-    return records
+
+
+def describe_record(record: Record) -> str:
+    """Returns the line a finished step prints."""
+    return (
+        f"{record['variant']} {record['arm']} {record['repeat']} step {record['step']} {record['name']}: "
+        f"{len(record['files_in_breach'])} of {len(record['files_changed'])} files in breach, "
+        f"accepted {record['accepted']}"
+    )
 
 
 def _drop_probes(folder: Path) -> None:
@@ -187,54 +200,45 @@ def _drop_probes(folder: Path) -> None:
 def _read_options() -> argparse.Namespace:
     """Returns the options of the command line."""
     parser = argparse.ArgumentParser(description="Gives one repository to a row of agents.")
-    parser.add_argument("harness", choices=sorted(K_HARNESSES))
-    parser.add_argument("model")
-    parser.add_argument("--work", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    add_session_options(parser)
     parser.add_argument("--variant", choices=("clean", "dirty"), default="dirty")
     parser.add_argument("--arm", choices=K_ARMS, default=K_ARMS[0])
-    parser.add_argument("--effort", default="medium")
-    parser.add_argument("--budget", type=float, default=1.5)
     parser.add_argument("--repeats", type=int, default=1)
     return parser.parse_args()
 
 
 def main() -> int:
-    """Runs every repeat of each chain at once and appends one record per step to the output."""
+    """Runs every repeat of each chain and appends one record per step to the output."""
+    logging.basicConfig(level=logging.WARNING, format="%(message)s")
     options = _read_options()
-    harness = K_HARNESSES[options.harness](options)
-    untouched = read_repository_state(K_REPOSITORY)
+    work = options.work.resolve() / name_run()
     try:
-        with (
-            ThreadPoolExecutor(options.repeats) as pool,
-            options.output.open("a", encoding="utf-8") as output,
-        ):
-            for chain in map(read_chain, sorted(K_CHAINS.glob("*.toml"))):
-                runs = [
-                    pool.submit(run_chain, harness, chain, options.variant, options.arm, repeat,
-                                options.work)
-                    for repeat in range(1, options.repeats + 1)
-                ]
-                for future in as_completed(runs):
-                    for record in future.result():
-                        output.write(json.dumps({"model": options.model, "effort": options.effort,
-                                                 **record}) + "\n")
-                        found = len(record["files_in_breach"])
-                        changed = len(record["files_changed"])
-                        print(f"{record['variant']} {record['arm']} {record['repeat']} step "
-                              f"{record['step']} {record['name']}: {found} of {changed} files "
-                              f"in breach, accepted {record['accepted']}", flush=True)
-                    output.flush()
-    except (ChainUnreadableError, CaseUnreadableError) as error:
+        chains = [read_chain(path) for path in sorted(K_CHAINS.glob("*.toml"))]
+        arm = open_arm(K_SKILLS, options, work)
+    except (
+        ChainUnreadableError, CaseUnreadableError, ArmRefusedError, CommitUnknownError,
+        subprocess.CalledProcessError,
+    ) as error:
         print(error, file=sys.stderr)
         return 1
-    if read_repository_state(K_REPOSITORY) != untouched:
-        print(
-            "this repository changed during the measurement; do not use the output",
-            file=sys.stderr,
+    planned = options.repeats * sum(len(chain.steps) for chain in chains)
+    runner = SessionRunner(
+        options.output,
+        build_stamp(work.name, options.model, options.effort, planned),
+        describe_record,
+        lambda: read_given_state([arm.setup] if arm.setup else []),
+    )
+    jobs = [
+        Job(
+            f"{chain.name} {repeat}",
+            lambda chain=chain, repeat=repeat: run_chain(
+                arm, chain, options.variant, options.arm == K_REVIEWED, repeat, work,
+            ),
         )
-        return 1
-    return 0
+        for chain in chains
+        for repeat in range(1, options.repeats + 1)
+    ]
+    return 0 if runner.run(jobs, options.jobs) else 1
 
 
 if __name__ == "__main__":

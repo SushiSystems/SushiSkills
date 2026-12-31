@@ -6,7 +6,9 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
+from pathlib import Path
 
 from contamination.breach_rules import find_added_breaches
 from contamination.case_file import Check
@@ -14,8 +16,9 @@ from contamination.harness import Session
 
 #: Maps the path of each file to its text.
 Files = dict[str, str]
-#: Names the folder that shows a session read this tool and its cases.
-K_OWN_FOLDER = "contamination"
+K_WILDCARD = re.compile(r"[*?\[{]")
+#: A drive as a POSIX shell on Windows writes it.
+K_SHELL_DRIVE = re.compile(r"^/([A-Za-z])/")
 
 
 def find_files_in_breach(checks: Sequence[Check], before: Files, after: Files) -> list[str]:
@@ -48,10 +51,34 @@ def list_written_files(before: Files, after: Files) -> list[str]:
     return [path for path in list_changed_files(before, after) if path in after]
 
 
-def describe_session(session: Session) -> dict[str, object]:
-    """Returns what a session loaded, whether it saw the cases, and its cost."""
+def _read_place(text: str) -> Path | None:
+    """Returns the absolute path a tool's input names, up to its first wildcard, or None without one."""
+    fixed = K_WILDCARD.split(K_SHELL_DRIVE.sub(r"\1:/", text), maxsplit=1)[0]
+    path = Path(fixed)
+    return path if path.is_absolute() else None
+
+
+def reaches_answers(inputs: Sequence[str], own: Sequence[Path], closed: Sequence[Path]) -> bool:
+    """Returns whether a tool was pointed at a closed folder, into it or at a folder above it.
+
+    The session's own folders are open wherever they lie. A search from above a closed folder counts:
+    its results can hold what is in there.
+    """
+    places = [place for place in map(_read_place, inputs) if place]
+    outside = [place for place in places if not any(place.is_relative_to(folder) for folder in own)]
+    return any(
+        place.is_relative_to(folder) or folder.is_relative_to(place)
+        for place in outside
+        for folder in closed
+    )
+
+
+def describe_session(
+    session: Session, own: Sequence[Path], closed: Sequence[Path],
+) -> dict[str, object]:
+    """Returns what a session loaded, whether it could see the answers, and its cost."""
     return {
-        "saw_the_cases": any(K_OWN_FOLDER in path for path in session.reads),
+        "saw_the_cases": reaches_answers(session.inputs, own, closed),
         "skills": sorted(set(session.skills)),
         "cost_usd": round(session.cost_usd, 4),
     }

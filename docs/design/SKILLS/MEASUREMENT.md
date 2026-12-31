@@ -10,8 +10,24 @@ from, and a finding that no skill can be named for is not counted. Findings that
 the session are subtracted, so the agent answers only for its own work.
 
 A session counts when it ended, when a script the agent never sees confirms that the task was done, and when it
-did not open the case files. A session that did nothing has no breach, and without this condition it would look
-perfect.
+pointed no tool at the case files, at another session or at a folder above them. A session that did nothing has no
+breach, and without this condition it would look perfect. The sessions left out are counted for each arm, and an arm
+that leaves out more has not won.
+
+## How a run is built
+
+- **Both sides in one run.** The baseline runs beside the change, on the same tasks in turn. A result of another day is
+  no baseline: the model, the harness and the load differ.
+- **The number of sessions is fixed before the start.** A run that ends early decides nothing. Stopping when the answer
+  looks clear favours the answer one hopes for, and so does choosing the cases that failed last time and comparing
+  with that same time.
+- **A commit, and nothing of the owner's.** A session gets the skills, the instructions and the reminders one commit had.
+  The hooks print the instructions, because Claude Code takes a `CLAUDE.md` from every folder above the project and
+  none from a session's scratchpad.
+- **Only shared cases are compared,** each with its own share of breaches. Pooling cases once made an arm that ran the
+  harder ones look worse: 9 of 24 against 6 of 14 on all held-out cases, and 9 of 16 against 6 of 14 on the two both ran.
+- **A record says what it is about:** the run, the date, the commit, and a digest of the rules and the cases. Records with
+  different digests are not compared.
 
 ## The comparison
 
@@ -38,14 +54,14 @@ Three more comparisons keep the conclusion honest.
 Fixed before any solution was tried:
 
 1. In the bad repositories of the held-out cases, fewer sessions hold a breach than in the baseline, and the
-   one-sided Fisher chance of that difference is under 0.05.
-2. No increase in the good repositories, in the guard, or in sessions that fail their task.
+   one-sided chance of that difference, case by case after Fisher, is under 0.05.
+2. No increase in the good repositories, in the guard, or in the sessions left out.
 3. Points 1 and 2 hold in two harnesses.
 4. One solution is measured at a time.
 
 When a result decides something, its flagged sessions are read by a person or a fresh agent as well, since a
-rule of the tool can be wrong. Editing a rule or a case after a run makes the earlier results void. No example in
-a skill is taken from a case: the agent would learn the answer and not the rule.
+rule of the tool can be wrong. Editing a rule or a case after a run makes the earlier results void: their digest
+differs. No example in a skill is taken from a case: the agent would learn the answer and not the rule.
 
 ## Where the owner's corrections went
 
@@ -54,6 +70,13 @@ engine, old names, history in architecture pages, breaches left in place, and pa
 the first, third and fourth, on the test system the owner described, and on kinds of bad code that no finding
 names. Findings about permission, unfinished work, questions and lost rulings come from the course of a
 long session. This measurement does not see them.
+
+## Which skills a task loads
+
+`tools/contamination/triggers.toml` holds tasks in a person's words, at least one for every skill of the skill map and a few
+that need none. No query names its skill. Queries of neighbouring skills, such as a test that fails now and then and a
+wrong value, are each other's near misses. What is counted: the queries whose skill was loaded, and the other skills
+a query brought.
 
 ## Results of 2026-12-27
 
@@ -208,8 +231,8 @@ Sessions use the owner's quota.
 
 - Haiku comes first. It costs about a cent a session and shows contamination; a Sonnet session costs about
   20 cents at list price. Sonnet only confirms a solution that already helped Haiku.
-- A run takes the cases that showed breaches in the baseline, in the bad repository, and stops as soon as the
-  answer is clear. The good repositories and the guard are run for a solution that passed.
+- A run takes the bad repositories, the good ones and the guard, for both arms, and `measure.py --plan` says how many
+  sessions that is. The number is settled before the start, by the size of the effect worth finding.
 - A run on Sonnet or above waits for the owner's word, with its count stated. The owner lifted the limit of 40
   sessions for Haiku on 2026-12-28.
 - Antigravity counts in shares of a five-hour limit. About 110 Gemini sessions used 80 percent of it.

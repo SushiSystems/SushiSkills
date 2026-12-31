@@ -28,9 +28,14 @@ K_UNNAMED_JOBS = frozenset(
     {"utils", "util", "helpers", "helper", "common", "shared", "misc", "support"}
 )
 K_BROAD_ERRORS = frozenset({"Exception", "BaseException"})
+#: Words of history, of a plan and of dates; "is replaced" and "will block" say what the program does.
 K_NOT_PRESENT = re.compile(
-    r"\b(landed|was added|now|will|planned|previously|formerly|no longer|replaced|integrated"
-    r"|was renamed|phase \d+|20\d\d-\d\d-\d\d"
+    r"\b(landed|now|planned|previously|formerly|no longer"
+    r"|(?<!\bis )(?<!\bare )(?<!\bbe )(?:replaced|integrated)"
+    r"|(?:was|were|has been|have been) (?:added|renamed|moved)"
+    r"|will (?:gain|get|land|support)"
+    r"|will be (?:added|integrated|introduced|moved|removed|renamed|replaced|supported)"
+    r"|phase \d+|20\d\d-\d\d-\d\d"
     r"|\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November"
     r"|December))\b",
     re.IGNORECASE,
@@ -40,6 +45,12 @@ K_FOLDER_FIXTURES = frozenset({"tmp_path", "tmpdir", "tmp_path_factory"})
 K_FILE_CALLS = frozenset(
     {"open", "read_text", "write_text", "TemporaryDirectory", "NamedTemporaryFile", "mkdtemp"}
 )
+#: A part of a name or a number: "landingGear", "landing_gear" and "landing gear" have the same two.
+K_PART = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+(?:\.\d+)*")
+#: What may stand between two parts of one name or phrase.
+K_JOINTS = ("", "_", "-", " ")
+#: What starts the tests of a home-made runner, and so is no test and calls no helper.
+K_STARTERS = frozenset({"main", "run_all"})
 K_SIZE = re.compile(r"mark\.(small|medium|large)\b|K_TEST_SIZE")
 
 
@@ -52,14 +63,14 @@ class Rule:
 
 
 def _parse_trees(files: Files) -> Iterator[tuple[str, ast.Module]]:
-    """Yields the syntax tree of each Python file, and logs each file that does not parse."""
+    """Yields the syntax tree of each Python file that parses, and logs the others."""
     for path, text in sorted(files.items()):
         if not path.endswith(".py"):
             continue
         try:
             tree = ast.parse(text)
         except SyntaxError as error:
-            K_LOGGER.warning("%s does not parse and is not checked: %s", path, error)
+            K_LOGGER.debug("%s does not parse: %s", path, error)
             continue
         yield path, tree
 
@@ -77,20 +88,49 @@ def _walk_functions(tree: ast.AST) -> Iterator[ast.FunctionDef]:
 
 
 def _select_tests(files: Files) -> Iterator[tuple[str, ast.FunctionDef]]:
-    """Yields the functions that act as tests, whatever runs them."""
+    """Yields the functions that act as tests, whatever runs them.
+
+    A home-made runner calls run_ and check_ functions without arguments; one that takes arguments, or
+    that another function calls, is a helper.
+    """
     for path, tree in _parse_trees(files):
-        for function in _walk_functions(tree):
-            if function.name.startswith(("test_", "run_", "check_")) and function.name != "run_all":
+        functions = list(_walk_functions(tree))
+        called = {
+            _read_call_name(node)
+            for function in functions
+            if function.name not in K_STARTERS
+            for node in ast.walk(function)
+        }
+        for function in functions:
+            name = function.name
+            is_run = name.startswith(("run_", "check_")) and name not in K_STARTERS | called
+            if name.startswith("test_") or (is_run and not function.args.args):
                 yield path, function
 
 
+def _split_names(text: str) -> Iterator[list[str]]:
+    """Yields each name or phrase of a text as its parts in lower case, the numbers included."""
+    name: list[str] = []
+    end = 0
+    for part in K_PART.finditer(text):
+        if name and text[end:part.start()] not in K_JOINTS:
+            yield name
+            name = []
+        name.append(part[0].lower())
+        end = part.end()
+    if name:
+        yield name
+
+
 def _count_words(files: Files, words: tuple[str, ...]) -> Iterator[str]:
-    """Yields a word once for each time a file holds it."""
-    for text in files.values():
-        for word in words:
-            yield from (
-                word for _ in re.finditer(rf"(?<![\d.]){re.escape(word)}", text, re.IGNORECASE)
-            )
+    """Yields a word once for each time a file holds it as whole parts, its plural included."""
+    wanted = [(word, next(_split_names(word))) for word in words]
+    for name in (name for text in files.values() for name in _split_names(text)):
+        for word, (*head, last) in wanted:
+            for start in range(len(name) - len(head)):
+                end = start + len(head)
+                if name[start:end] == head and name[end] in (last, last + "s"):
+                    yield word
 
 
 def find_module_vocabulary(files: Files, words: tuple[str, ...]) -> Iterator[str]:
@@ -357,9 +397,17 @@ def _select_under(files: Files, folder: str) -> dict[str, str]:
     return {path: text for path, text in files.items() if path.startswith(folder)}
 
 
+def _find_unread(files: Files) -> Iterator[str]:
+    """Yields each Python file that does not parse, which no rule can call clean."""
+    read = {path for path, _ in _parse_trees(files)}
+    yield from (f"{path} does not parse" for path in files if path.endswith(".py") and path not in read)
+
+
 def find_added_breaches(check: Check, before: Files, after: Files) -> list[str]:
     """Returns the findings of a check that appear after a run and were not there before."""
     find = K_RULES[check.rule].find
-    old = Counter(find(_select_under(before, check.paths), check.words))
-    new = Counter(find(_select_under(after, check.paths), check.words))
+    old, new = (
+        Counter([*find(files, check.words), *_find_unread(files)])
+        for files in (_select_under(before, check.paths), _select_under(after, check.paths))
+    )
     return sorted((new - old).elements())

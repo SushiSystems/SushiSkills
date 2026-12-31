@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-31 — tools: Compared arms on the cases both ran, side by side in one run, and counted the sessions left out (`contamination/report.py`, `measure.py`).
+- 2026-12-31 — tools: Gave a measured session the skills of one commit and nothing the owner installed (`contamination/arm.py`, `skill_setup.py`).
+- 2026-12-31 — tools: Kept each paid record when another session fails, with its run, commit and rules (`session_runner.py`, `record_format.py`).
+- 2026-12-31 — tools: Took no helper for a test, no `drawing` for a `wing` and no unreadable file for a clean one (`contamination/breach_rules.py`).
+- 2026-12-31 — tools: Added tasks in a person's words that show which skill each one loads (`contamination/trigger.py`, `triggers.toml`).
 - 2026-12-31 — tools: Named the layer of each skill and the one owner of each subject, and checked both (`tools/skills/registry.toml`, `check_registry.py`).
 - 2026-12-31 — tools: Checked that a language pack fills the eight slots and that Python, TOML and JSON examples parse (`check_language_slots.py`, `check_skill_snippets.py`).
 - 2026-12-31 — tools: Held the root skill to 350 words and a description to 1,024 characters (`check_skill_budget.py`).

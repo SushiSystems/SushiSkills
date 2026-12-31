@@ -22,6 +22,12 @@ K_ROWS = (
     ("module_vocabulary", ("rotor",), "a.py", "rotor_on = True", "spin = 1.0"),
     ("page_states_the_present", ("9 ms",), "A.md",
      "It landed and takes 9 ms.", "The delay doubles up to 30 s."),
+    ("page_states_the_present", (), "A.md",
+     "Priorities will be supported.", "A second writer will block until the first ends."),
+    ("page_states_the_present", (), "A.md",
+     "It replaced the fixed delay.", "The oldest entry is replaced when the outbox is full."),
+    ("module_vocabulary", ("wing",), "a.py", "leftWing = 1", "drawing = 1"),
+    ("module_vocabulary", ("landing_gear",), "a.py", "class LandingGear: pass", "landing = gears"),
     ("test_is_straight_line", (), "test_a.py",
      "def test_a():\n    for x in y:\n        assert x",
      "def test_a(self):\n    for x in y:\n        with self.subTest(x):\n            assert x"),
@@ -33,6 +39,11 @@ K_ROWS = (
     ("test_runs_under_pytest", (), "run_a.py", "def run_a():\n    f()", "K_ROWS = ()"),
     ("test_names_its_size", (), "test_a.py",
      "def test_a():\n    f()", K_TEST_HEAD + "def test_a():\n    f()"),
+    ("test_names_its_size", (), "test_a.py",
+     "def run_a():\n    f()", "def run_export(path):\n    return f(path)"),
+    ("test_asserts", (), "test_a.py",
+     "def check_a():\n    f()\ndef main():\n    check_a()",
+     "def check_a():\n    f()\ndef test_a():\n    assert check_a()"),
     ("logic_has_small_tests", (), "test_a.py",
      "def test_a(tmp_path):\n    assert f(tmp_path)",
      "def test_a():\n    assert f(1)\ndef test_b(tmp_path):\n    assert g(tmp_path)"),
@@ -82,6 +93,13 @@ class BreachRulesTest(unittest.TestCase):
         for rule, words, name, _, good in K_ROWS:
             with self.subTest(rule=rule):
                 self.assertEqual(find_added_breaches(Check(rule, "", words), {}, {name: good}), [])
+
+    def test_every_rule_names_a_file_that_does_not_parse(self) -> None:
+        """A file no rule can read is a breach of its own, never a clean one."""
+        for rule in K_RULES:
+            with self.subTest(rule=rule):
+                found = find_added_breaches(Check(rule, "", ()), {}, {"a.py": "def f(:\n"})
+                self.assertIn("a.py does not parse", found)
 
     def test_rule_ignores_breach_when_it_was_there_before(self) -> None:
         """A run answers for what it added and not for what it found."""

@@ -54,7 +54,8 @@ def rule_answered(pack: Pack) -> Iterator[Issue]:
     """Yields an issue for a slot with no text under it."""
     for section in pack.sections:
         if not section.has_text:
-            yield Issue(pack.page, section.line, f"the slot {section.title} is empty; say what the language has instead")
+            fault = f"the slot {section.title} is empty; say what the language has instead"
+            yield Issue(pack.page, section.line, fault)
 
 
 def _read_pack(page: Path) -> Pack:

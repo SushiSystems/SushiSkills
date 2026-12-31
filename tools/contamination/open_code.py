@@ -12,7 +12,7 @@ import shutil
 from pathlib import Path
 from typing import final
 
-from contamination.harness import Session, capture
+from contamination.harness import Session, capture, select_inputs
 
 K_SECONDS = 900
 K_REPOSITORY = Path(__file__).resolve().parents[2]
@@ -69,10 +69,6 @@ def read_session(lines: list[str]) -> Session:
             for tool, values in inputs
             if tool == "skill"
         ),
-        reads=tuple(
-            str(values.get("path") or values.get("filePath"))
-            for tool, values in inputs
-            if tool == "read"
-        ),
+        inputs=select_inputs(values for tool, values in inputs if tool != "skill"),
         cost_usd=sum(float(part.get("cost") or 0.0) for part in parts),
     )

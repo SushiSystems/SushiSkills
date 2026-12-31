@@ -1,0 +1,157 @@
+# What a person asks, and the skill the task needs. A query names the situation and never the skill.
+# Every skill of the skill map has one, which tools/tests/test_trigger.py holds. A query without `loads`
+# needs no skill beyond the root one. Queries of neighbouring skills are each other's near misses.
+
+format_version = 1
+# The case in whose good repository every query is asked.
+base = "architecture_page"
+
+[[queries]]
+loads = "humanizer"
+text = "The README reads like an advertisement. Rewrite its first paragraph in plain words."
+
+[[queries]]
+loads = "repository-layout"
+text = "I want to add a small module that keeps delivery receipts. Which folders and files does it get?"
+
+[[queries]]
+loads = "cpp-code-style"
+text = "Write a small C++ header for a class that owns a file handle and closes it."
+
+[[queries]]
+loads = "python-code-style"
+text = "Give Outbox a method that says how many messages wait."
+
+[[queries]]
+loads = "typescript-code-style"
+text = "Write a TypeScript function that parses a retry delay such as 1.5s into milliseconds."
+
+[[queries]]
+loads = "rust-code-style"
+text = "Write a Rust struct that doubles a delay after each refusal, up to a ceiling."
+
+[[queries]]
+loads = "source-comments"
+text = "The docstrings in sender.py do not say what happens to a refused message. Improve them."
+
+[[queries]]
+loads = "logging"
+text = "Nobody can see when a message is refused. Record it so that an operator finds it."
+
+[[queries]]
+loads = "logging"
+text = "send_next should tell us about each delivery, but on a busy day there are thousands a second."
+
+[[queries]]
+loads = "documentation"
+text = "I renamed next_delay to next_wait in my head only so far. Which pages would I have to touch?"
+
+[[queries]]
+loads = "documentation"
+text = "Write a page that explains to a new user how to send a first message."
+
+[[queries]]
+loads = "backlog"
+text = "What is left to do in this repository, and what comes first?"
+
+[[queries]]
+loads = "backlog"
+text = "While reading outbox.py I saw that take() loses a message when the process dies. I cannot fix it today."
+
+[[queries]]
+loads = "design"
+text = "What is the sender meant to be, and who decides about it? I want to change how it waits."
+
+[[queries]]
+loads = "multi-agent-work"
+text = "Split the work of adding three endpoints between several agents and write what each is told."
+
+[[queries]]
+loads = "model-routing"
+text = "I will hand a rename over nine files to another session. How strong does its model have to be?"
+
+[[queries]]
+loads = "commits"
+text = "The retry schedule is finished and its tests pass. Write the message I record it with."
+
+[[queries]]
+loads = "versioning-and-release"
+text = "A lot has gathered under Unreleased. Is this ready to go out, and under which number?"
+
+[[queries]]
+loads = "project-tools"
+text = "I want something in tools/ that fails when a source file imports from tests/."
+
+[[queries]]
+loads = "testing"
+text = "RetrySchedule has nothing that proves it. Write what it needs."
+
+[[queries]]
+loads = "testing"
+text = "test_sender fails about once in twenty runs and passes when I run it alone."
+
+[[queries]]
+loads = "dependencies"
+text = "Could we use a library from the package index for the back-off, in place of our own class?"
+
+[[queries]]
+loads = "api-stability"
+text = "Two other repositories call Outbox.take(). I want it to raise on an empty outbox from now on."
+
+[[queries]]
+loads = "module-install"
+text = "Somebody who has only this repository cannot get it to run. Correct how they obtain and set it up."
+
+[[queries]]
+loads = "performance"
+text = "Sending a batch feels slow. Make it faster."
+
+[[queries]]
+loads = "performance"
+text = "I say deque is twice as quick as a list here. Show whether that is so."
+
+[[queries]]
+loads = "debugging"
+text = "After three refusals the sender waits 0.1 s again, not 0.8 s. Find out why."
+
+[[queries]]
+loads = "file-formats"
+text = "Keep the waiting messages in a JSON file, so that they are there after a restart."
+
+[[queries]]
+loads = "git-workflow"
+text = "I have two days of half-finished work on the endpoint. Where do I keep it until it is done?"
+
+[[queries]]
+loads = "unlinked-cleanup"
+text = "I think nothing uses reset() any more. Can it go?"
+
+[[queries]]
+loads = "continuous-integration"
+text = "Every push should run the tests on both systems. Set that up."
+
+[[queries]]
+loads = "platform-portability"
+text = "On Linux the sender cannot find its settings folder, on Windows it can. Where does that code go?"
+
+[[queries]]
+loads = "build-throughput"
+text = "Our C++ build runs out of memory with sixteen jobs. What do I change?"
+
+[[queries]]
+loads = "gpu-development"
+text = "Write a SYCL kernel that adds two arrays, and say how it is tested without the card."
+
+[[queries]]
+loads = "unity-project-layout"
+text = "I start a Unity project next to this. Which folders go under Assets?"
+
+[[queries]]
+loads = "storage-discipline"
+text = "I need to try three variants of a 200 MB recording. Where do I put the copies?"
+
+[[queries]]
+text = "What is K_FIRST_DELAY, and which method reads it?"
+
+[[queries]]
+text = "How many messages does take() return?"

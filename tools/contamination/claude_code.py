@@ -12,30 +12,29 @@ import shutil
 from pathlib import Path
 from typing import final
 
-from contamination.harness import Session, capture
+from contamination.harness import Session, capture, select_inputs
 
 K_SECONDS = 900
 K_ALLOWED = "Read Glob Grep Edit Write Skill"
 K_REFUSED = (
     "Bash PowerShell Agent Workflow WebSearch WebFetch EnterWorktree "
-    "SendMessage RemoteTrigger CronCreate"
+    "SendMessage RemoteTrigger CronCreate PushNotification ListAgents SavePlugin ScheduleWakeup"
 )
 
 
 @final
 class ClaudeCode:
-    """Runs Claude Code as the owner has set it up, without servers, a shell or subagents."""
+    """Runs Claude Code on what the session's folder holds, without servers, a shell or subagents."""
 
     name = "claude-code"
 
     def __init__(self, model: str, effort: str, budget_usd: float, with_skills: bool) -> None:
         """Creates a harness whose sessions each stop at the budget.
 
-        Without skills it also drops every setting.
+        With skills it reads the project's and none the owner has installed; without, it reads neither.
         """
         self._options = ["--model", model, "--effort", effort, "--max-budget-usd", str(budget_usd)]
-        if not with_skills:
-            self._options.append("--safe-mode")
+        self._options += ["--setting-sources", "project"] if with_skills else ["--safe-mode"]
 
     def run(self, folder: Path, prompt: str) -> Session:
         """Returns the session once it has ended."""
@@ -47,7 +46,9 @@ class ClaudeCode:
             "--permission-mode", "dontAsk",
             "--allowedTools", K_ALLOWED, "--disallowedTools", K_REFUSED,
         ]
-        return read_session(capture(command, folder, dict(os.environ), K_SECONDS))
+        # A session of its own memory folder would leave one behind for every trial.
+        environment = {**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
+        return read_session(capture(command, folder, environment, K_SECONDS))
 
 
 def read_session(lines: list[str]) -> Session:
@@ -67,8 +68,6 @@ def read_session(lines: list[str]) -> Session:
         skills=tuple(
             str(block["input"].get("skill")) for block in blocks if block["name"] == "Skill"
         ),
-        reads=tuple(
-            str(block["input"].get("file_path")) for block in blocks if block["name"] == "Read"
-        ),
+        inputs=select_inputs(block["input"] for block in blocks if block["name"] != "Skill"),
         cost_usd=float(result.get("total_cost_usd", 0.0)),
     )
