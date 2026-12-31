@@ -56,7 +56,7 @@ One decision for every finding of the [problem catalog](PROBLEM_CATALOG.md), for
 | E4 | 2 | The export macro gains a branch for a static build, `<PREFIX>_STATIC`. |
 | E5 | 2 | A wrapper is for a library that crosses modules, changes often or does input and output. A stable library of values or mathematics is used directly once the owner accepted it. |
 | E6 | 2 | A fake lives in a target only tests link, owned by the port's module. A test may stub one fault. A `small` test that reads log records uses the logger's scoped capture and never runs beside another that does. The derived error bound is for numerical kernels; elsewhere a named tolerance states its source. |
-| E7 | 2 | The skill states what a log call does once the logger's thread has stopped: the calling thread delivers it. SushiLog does so already. The change of its destructor is `B-32` of that repository's backlog. |
+| E7 | 3 | The skill states what a log call does once the logger's thread has stopped: the calling thread delivers it. SushiLog does so already. The change of its destructor is `B-32` of that repository's backlog. |
 | E8 | 3 | A Unity vendor package is reached through `Integrations/<Vendor>/`, which implements an interface of `Core`. Large assets are in Git LFS with their `.meta` files tracked. |
 | E9 | 2 | A new optional field with a default is compatible. `format_version` rises when an old reader would misread the file. The rule is for formats the project owns. |
 | E10 | 2 | The matrix stays. The owner found on 2026-12-28 that no routing rule follows from the measurement, and the matrix changes only from dispatch records. A harness with no effort setting ignores the effort. |

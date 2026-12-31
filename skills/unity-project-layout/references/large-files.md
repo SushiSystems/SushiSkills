@@ -5,8 +5,9 @@ repository.
 
 | Rule | Detail |
 | --- | --- |
-| Where | `Assets/LargeFiles/`, mirroring the path the file would have had |
-| Not imported | Files Unity must not import are under `Assets/LargeFiles/Source~/`; Unity skips a folder ending in `~` |
-| Git | The folder's content is ignored; its `README.md` is tracked |
-| Backup | The owner copies the folder by hand, `.meta` files included, since they hold the GUIDs |
-| Inventory | `docs/reference/LARGE_FILES.md` lists every file with its size and hash, so a clone can tell what it lacks |
+| Where | At its normal place, beside the thing it belongs to |
+| Git | Git LFS, by a pattern in `.gitattributes`: `*.psd filter=lfs diff=lfs merge=lfs -text` |
+| `.meta` | Tracked by plain git, always, since it holds the GUID every reference uses |
+| Not imported | A source file the build does not need is in a `Source~/` folder beside the asset; Unity skips a folder ending in `~` |
+| Pattern first | The pattern is committed before the first file of its kind; a file committed before it stays in the history of plain git |
+| Text assets | Scenes, prefabs and `.asset` files stay in plain git, so they can be merged and read |

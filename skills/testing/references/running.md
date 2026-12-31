@@ -5,30 +5,28 @@ exemptions, or running mutation, coverage, sanitizers or fuzzing. The rules are 
 
 ## Running fast
 
+How a language's runner does each of these is the `Testing` slot of its pack.
+
 Tests run through the project's test command only. These rules shape how the command and the build
 register and run them.
 
 1. **One test program per module,** linking that module and what it uses, never a tier.
-2. **Batches, not a process per case.** CTest gets one entry per shard of a program, sharded with
-   `GTEST_TOTAL_SHARDS` and `GTEST_SHARD_INDEX` to about 10 s each; per-case results come from gtest's
-   XML. `gtest_discover_tests` is kept only for a program that needs a process per case, such as
-   death tests, and the program says why.
+2. **Batches, not a process per case.** The runner starts a program in shards of about 10 s each and
+   reads the result of each case from the program's report. A process per case is kept only for a program
+   that needs it, such as death tests, and the program says why.
 3. **One device per process, made by no test.** The test program makes the runtime and the queue
-   once, before the first test, in a gtest `Environment` registered from the program's own `main`,
-   and the one fixture base of the module hands them to each test. No test body, fixture `SetUp` or
+   once, before the first test, and the one fixture base of the module hands them to each test. No test body, fixture `SetUp` or
    helper makes a device, a queue or a runtime; a test that needs one asks the base for it. Buffers,
    engines and graphs are per test, and teardown fails a test that leaks one or leaves a device error
    behind. A fatal device error stops the program rather than run the remaining tests on a broken
-   context. A test of logic gets no device at all: it runs on the host implementation of the port. A
-   shard that runs on a real accelerator declares `RESOURCE_GROUPS gpus:1`, and the test command hands
-   CTest a resource file with one slot per accelerator, so two such shards never share one. A shard on
-   a software device needs no slot.
+   context. A test of logic gets no device at all: it runs on the host implementation of the port. Two
+   shards on real accelerators never share one: each declares that it needs one, and the runner gives it
+   a slot. A shard on a software device needs no slot.
 4. **No recompilation.** Device code is compiled ahead of time for the build's targets, or the
    persistent kernel cache is on for every run.
 5. **Shuffled.** Every run shuffles with a printed seed; a failure prints the command that
    reproduces it.
-6. **Python and TypeScript** run in parallel workers. A small test takes no `tmp_path` and starts no
-   subprocess.
+6. **In parallel workers,** where the language's runner has them.
 
 ## Budgets
 

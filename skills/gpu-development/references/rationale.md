@@ -26,6 +26,8 @@ mind. A reason grants no exception: a case the rules do not cover is the owner's
   target, in every unit that launches it. Splitting instantiations per data type bounds each unit's
   compile peak and incremental rebuild scope. Toolchains whose device `<cmath>` headers declare
   external device symbols require relocatable device code, so disabling it fails at compile time.
+- **Kernel rules.** A device reports none of these by itself: freed memory, a barrier some work-items
+  skip, and a race each give a right answer on one device and a hang or a wrong number on the next.
 - **A bundled object enters the cache after a trial.** A wrong hit is a missing kernel at run time
   that no build step reports.
 - **Device units with large memory peaks are not batched.** The memory peak of a device unit grows with the batch.

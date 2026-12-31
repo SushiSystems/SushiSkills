@@ -47,6 +47,19 @@ Device code is compiled, linked and tested differently from host code. These rul
 - **A unit that compiles device code stays out of a unity batch.** *Not when:* it is a small device
   unit measured to fit.
 
+## Writing a kernel
+
+- **Memory outlives the last command that uses it.** Memory a kernel reads or writes is freed after that
+  command's completion is known, never after its submission.
+- **A barrier is reached by every work-item of the group or by none,** so none stands in a branch or a
+  loop whose condition differs between them.
+- **Two kernels that may run at once never share a location one of them writes.** A dependency between
+  them is stated, by an event or a queue in order; the order of the submitting lines is none.
+- **What a device may lack is asked of it first:** double precision, 64-bit atomics, the size of a
+  sub-group, the amount of local memory. The refusal is a status that names what is missing.
+- **Errors that arrive later are handled.** A queue has a handler for asynchronous errors, and the wait
+  that ends a piece of work rethrows them.
+
 ## Testing device code
 
 - Sizes are those of `testing`: a kernel against its host reference is `medium`; whole scenes, scale

@@ -5,20 +5,25 @@ mistakes that recur. The rules themselves are in `../SKILL.md`.
 
 ## Formatting in practice
 
-A class: Allman braces, access specifiers one level in, members one level further.
+A class: Allman braces, access specifiers one level in, members one level further. It borrows its
+context, so its copies are deleted.
 
 ```cpp
 namespace Project::Physics
 {
-    class PhysicsWorld
+    class PhysicsWorld final
     {
         public:
             explicit PhysicsWorld(Execution::Context& context) noexcept;
+
+            PhysicsWorld(const PhysicsWorld&) = delete;
+            PhysicsWorld& operator=(const PhysicsWorld&) = delete;
 
             void step(double seconds);
 
         private:
             Execution::Context& context_;
+            std::vector<RigidBody> bodies_;
     };
 } // namespace Project::Physics
 ```

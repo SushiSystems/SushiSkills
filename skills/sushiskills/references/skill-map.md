@@ -8,7 +8,7 @@ Load the skill a row names before the task; what the task needs is in that skill
 | Where a file or folder goes | `repository-layout` |
 | C++ formatting, naming, class shape, errors | `cpp-code-style` |
 | Python layout, formatting, naming, class shape | `python-code-style` |
-| TypeScript layout, brace symmetry, naming, class shape | `typescript-code-style` |
+| TypeScript layout, formatting, naming, class shape | `typescript-code-style` |
 | Rust layout, formatting, naming, type shape | `rust-code-style` |
 | Doxygen headers and comments in source | `source-comments` |
 | Log calls, categories, levels | `logging` |

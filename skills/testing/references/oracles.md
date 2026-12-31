@@ -38,5 +38,5 @@ larger than the extent, and with aliased arguments where the interface allows th
 
 **Special values have their own tests:** NaN, Inf, −0, subnormals, empty extents.
 
-**Rows, not copies.** The same promise over many inputs is one parametrised test (`TEST_P`,
-`TYPED_TEST`, `pytest.mark.parametrize`, `it.each`, `[TestCase]`).
+**Rows, not copies.** The same promise over many inputs is one parametrised test, in the form the
+language's runner has.

@@ -31,8 +31,8 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | X47 | `testing/REVIEWING.md` | A sample is run again "until the verdicts agree", with no end | read | 2 | Two rounds, then the owner rules |
 | X48 | `unlinked-cleanup` | Code called only by its own test is both linked and unlinked | read | 2 | A test is not a caller |
 | X49 | `claude/README.md`, `CLAUDE_TEMPLATE.md` | One skill per task, and the skills of every row at once | read | 4 | The skill of the step at hand |
-| X50 | `logging` | A failure is logged where handled, where the helper makes it, and at the boundary | read | 2 | Once, where the status is made at a boundary; callers forward it |
-| X51 | `logging` | "Never per element", beside two examples of it at `TRACE` | read | 2 | The examples log a pass and its count |
+| X50 | `logging` | A failure is logged where handled, where the helper makes it, and at the boundary | read | 3 | Once, where the status is made at a boundary; callers forward it |
+| X51 | `logging` | "Never per element", beside two examples of it at `TRACE` | read | 3 | The examples log a pass and its count |
 | X52 | `api-stability`, `INTERNAL_MODULES.md`, `cpp-code-style` | Everything under `include/` is public, internal modules and `Detail` included | read | 2 | Public is what is installed and outside `Detail` |
 | X53 | `platform-portability` | Its export macro breaks its own rule on platform checks | read | 2 | The export header is named as the exception |
 | X54 | `source-comments`, `testing/references/oracles.md` | A derivation belongs beside its value, and a body comment has one line | read | 2 | The derivation goes in the test's own block comment |
@@ -56,8 +56,8 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | E18 | `unity-project-layout` | An `Editor` folder inside an assembly has no special meaning, so its code enters the player build. A namespace ending in `.Editor` hides `UnityEditor.Editor` | source, run | 3 | `Editor` and EditMode assemblies include the Editor platform only; the namespace ends in `.Editing` |
 | E19 | `dependencies` | An "exact version" in `Cargo.toml` is a range, and no rule asks for a lock file | source | 2, 3 | The lock file is committed and the build uses it unchanged (`--locked`, `npm ci`); what exact means is said per ecosystem |
 | E20 | `cpp-code-style` | The blank line it wants in an empty body is one the formatter may remove | source | 3 | The shape stays; the page names the setting, `KeepEmptyLines.AtEndOfBlock` |
-| E21 | `logging` | The model error handler logs `WARN` and returns a failure | read | 2 | `ERROR` |
-| E22 | `logging` | A value holding a line break forges a second record (CWE-117) | source | 2, 10 | The logger escapes control characters; an entry in SushiLog's backlog |
+| E21 | `logging` | The model error handler logs `WARN` and returns a failure | read | 3 | `ERROR` |
+| E22 | `logging` | A value holding a line break forges a second record (CWE-117). SushiLog already writes a space for one; the other control characters pass | source, read | 3, 10 | The logger or the formatter replaces both; an entry in SushiLog's backlog for the rest |
 | E23 | `rust-code-style` | No `_` arm on an enum, which the compiler refuses for a foreign `#[non_exhaustive]` one | run | 3 | Enums of the workspace |
 | E24 | `rust-code-style` | Keep the source error, and show no third-party error: a public enum shows its fields | read | 3 | The source is a private field, reached through `source()` |
 | E25 | `rust-code-style` | The lint list misses string slices, which panic inside a character | read | 3 | `string_slice = "deny"` |

@@ -16,6 +16,10 @@ do not cover is the owner's.
 - **A test of two features belongs to `App`** because `App` is the only assembly that references both.
 - **Content goes by what it is.** Adding the tenth vehicle adds one folder and deleting a vehicle deletes
   one; a folder per file type puts the assets of one vehicle in many folders.
+- **A vendor is named in one folder** because its types and its update schedule are not ours; a feature that
+  names them has to change with every upgrade.
+- **Large files are in Git LFS** because a file kept out of git is missing from every clone, and the
+  scenes that use it open with broken references.
 - **A feature is added with its folder and one line in `App`.** If adding one requires editing
   another feature, the boundary is wrong.
 - **A file moves with its `.meta`** because the GUID is stored in the `.meta`; a file that arrives

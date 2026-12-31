@@ -5,33 +5,31 @@ description: Use when adding, reviewing or removing a log call, a log category, 
 
 # Logging
 
+A log lets a reader reconstruct how a failure happened without a debugger. How a logger is taken and
+called is the `Logging` slot of the language's pack; what a call must say is here.
+
 ## Shape
 
-This shape is for C++; another language follows the logger rule of its code-style skill.
-
-- **Logger:** one shared library every organisation library links directly, loaded once per
-  process. A plug-in a host may load twice links its static target, hidden, and sends records to the host's logger. Only the logger writes a record.
-- **Front:** each project keeps its macros, `LogProject`, categories and level variable in its
-  foundation module and writes through the logger: no queue, thread, sink or re-export.
-- **Project:** `K_<PROJECT>_LOG_PROJECT`, declared once.
-- **Category:** `K_<MODULE>_LOG_CATEGORY`, named for the module's folder, in
-  `<module>_log_category.hpp`; a module logs only under its own.
-- **Call:** `<PREFIX>_LOG_<LEVEL>(category, "format {}", value)`. The logger's formatter
-  only: no format specs, `std::format`, concatenation or project formatter.
+- **Logger:** one per process, shared by every library in it. Only the logger writes a record. A plug-in
+  a host may load twice sends its records to the host's logger.
+- **Front:** what a project adds to the logger: its name, its level variable, its categories and its
+  calls. It holds no queue, thread or sink, and re-exports nothing of the logger.
+- **Category:** one per module, named for the module's folder. A module logs only under its own.
+- **Call:** a constant message and the values as arguments, never one built text.
 
 ## Levels and gates
 
 `TRACE` flow, `DEBUG` state at a decision, `INFO` lifecycle event, `WARN` recovered or
 fell back, `ERROR` operation failed, `FATAL` cannot continue, `OFF` a setting.
-Default `WARN`. `FATAL` and `ERROR` are never compiled out; a call past
-the compile-time ceiling or the run-time level evaluates no argument.
+Default `WARN`. `FATAL` and `ERROR` are never compiled out. A call below the level formats nothing.
 
 - `<PREFIX>_LOG_LEVEL` sets one project's levels.
-- A record is one line. The default sink is stderr, never stdout.
+- A record is one line. The logger, or the formatter the entry point sets, replaces line breaks and control
+  characters in a message, so text from outside cannot forge a second record.
+- The default sink is stderr, never stdout, which belongs to a command's output.
 - A sink never logs or sets the sink, level or mode.
-- The host connects its logging system to the logger before the first log call.
-- Python: standard `logging`, one logger per module as the Python code-style skill writes it, `%s` not
-  f-strings; handlers only in the entry point; command output is stdout.
+- A library adds no sink. The entry point sets it, and connects a host's logging system before the first
+  log call.
 
 ## What is logged
 
@@ -39,12 +37,14 @@ An event or decision: a long-lived object's state change, a refused request, a f
 resource limit, every failure status made at a boundary. Every `WARN`, `ERROR` and `FATAL` says
 in one line what happened, the values, what the program does now.
 
-Never: anything per frame, element or sample; function entry and exit; secrets, credentials,
-personal data; prose paragraphs.
+Never: anything per frame, element or sample, at any level: log the pass and its count; function entry
+and exit; secrets, credentials, personal data; prose paragraphs.
 
 ## Errors and fallbacks
 
-A failure is returned as a status or logged where handled. An empty `catch` or `except: pass`
-is forbidden. A failure is logged once, where the helper makes it. A throw macro only throws. A logging macro takes the caller's category.
+A failure is logged once, where it is made into a status at a boundary, at `ERROR`. A caller forwards the
+status and logs nothing. The one that recovers from it logs the fallback at `WARN`. An empty `catch` or
+`except: pass` is forbidden. A helper that throws logs nothing.
 
-Detail: `references/`.
+Levels, gates and mistakes: [shape](references/shape.md). Sinks, hosts and settings:
+[runtime](references/runtime.md).

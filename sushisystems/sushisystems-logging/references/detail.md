@@ -26,6 +26,28 @@ Re-exporting means an alias such as `using LogLevel = SushiLog::LogLevel`, or a 
 `sr_set_log_sink`. One thing keeps one name, and a call such as `set_log_sink` or
 `set_log_synchronous` acts on the whole process, which a project-named copy would hide.
 
+## A failure logged once
+
+```cpp
+try
+{
+    queue.wait_and_throw();
+}
+catch (const std::exception& error)
+{
+    SR_LOG_ERROR(K_SCHEDULER_LOG_CATEGORY, "wait() threw '{}'; the event completes with an error",
+                 error.what());
+    return EventStatus::CompletedWithError;
+}
+```
+
+Source: not compiled
+
+## Setting levels and the sink in code
+
+`SushiLog::set_log_level(project, level)` sets one project and `SushiLog::set_log_level(category, level)`
+one category. `SushiLog::set_log_sink(sink)` replaces the sink and an empty sink restores stderr.
+
 ## A record
 
 ```

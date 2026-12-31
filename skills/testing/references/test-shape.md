@@ -35,7 +35,7 @@ Every test answers five questions, and an empty answer is a verdict: which promi
 which defect it catches, why this size, and why it is not a row of a sibling. `../REVIEWING.md`
 turns the answers into the verdicts a review gives.
 
-A helper that asserts is named `expect_*` or `assert_*` (`expect*` or `assert*` in TypeScript), so a
+A helper that asserts has a name that opens with `expect` or `assert`, so a
 checker can tell an assertion from a call. A project macro counts when its name opens with `EXPECT`
 or `ASSERT`.
 

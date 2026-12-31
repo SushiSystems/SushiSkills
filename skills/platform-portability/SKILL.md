@@ -26,10 +26,10 @@ and the excuses.
 
 ## Paths and text
 
-- Paths are `std::filesystem::path`, `pathlib.Path` or `node:path`; no hand-written separators
-  or string concatenation.
-- A C++ path goes to a file call as the `path` itself. `path::string()` converts to the machine's code
-  page on Windows and loses characters; text for people or files comes from `generic_u8string()`.
+- A path has the language's own path type, named in the `Paths and exports` slot of its pack, from the
+  argument to the file call; no hand-written separators or string concatenation.
+- A path becomes text once, as UTF-8, where people or a file need it. A conversion to the machine's code
+  page loses characters on Windows.
 - Paths shown to people or written to files use forward slashes.
 - Text files are UTF-8, LF, pinned by `.gitattributes`; only `.bat`, `.cmd` and `.ps1` are CRLF.
 - File names are compared case-sensitively, even on Windows.

@@ -5,12 +5,11 @@ from the list below comes to mind. The rules themselves are in `../SKILL.md`.
 
 ## Where the version is stored
 
-| Stack | Source |
-| --- | --- |
-| C++ | `project(<Name> VERSION x.y.z)` in the root `CMakeLists.txt`; `version.hpp` is generated from it |
-| Python | `version` in `pyproject.toml` |
-| TypeScript | `version` in the root `package.json` |
-| No build manifest (a skills or documentation repository) | The latest `## vX.Y.Z` heading in `docs/reference/CHANGELOG.md` |
+The language's own package file holds it: the `Version source` slot of the language's pack names the file
+and how code reads it. Anything else that shows the version is generated from that file or reads it.
+
+A repository with no package file, such as one of documents, has it in the latest `## vX.Y.Z` heading of
+`docs/reference/CHANGELOG.md`.
 
 ## Cutting a release: commands
 
@@ -28,7 +27,7 @@ git tag -a vX.Y.Z -m "vX.Y.Z"
 
 - "It is only a small feature, so a patch bump is fine." → the bump rules decide, not the size.
 - "I will retag the release to include this fix." → a new PATCH.
-- "The version in `package.json` and the tag can differ for now." → one source of truth.
+- "The version in the package file and the tag can differ for now." → one source of truth.
 - "The owner will notice it is time to release." → tracking is the agent's job.
 - "The checkers pass, so the manual is ready." → a checker reads names and paths; a reviewer
   reads the sentences.

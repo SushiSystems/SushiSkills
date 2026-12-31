@@ -18,8 +18,8 @@ the process-wide logger and that puts the old sink back on exit. The tests of on
 time, so no other test sees it. A death test is `medium`, since it starts a child process, and so is a
 test that replaces a process-wide hook such as the global allocator, scoped by a guard.
 
-The timeouts detect hangs. Each holds for one test case, never for a run; a C++ shard's timeout is its
-size's timeout times the number of cases in it. "Budgets" in `../SKILL.md` holds the speed a test is
+The timeouts detect hangs. Each holds for one test case, never for a run; a batch of cases in one
+process has its size's timeout times their number. "Budgets" in `../SKILL.md` holds the speed a test is
 held to.
 
 **A medium test checks a boundary:** that a kernel matches its host reference, that an adapter writes
@@ -59,20 +59,12 @@ changed lines are killed.
 
 ### Where the size is written
 
-| Language | Where |
-| --- | --- |
-| C++ | The suite name opens with `Small_`, `Medium_` or `Large_`: `TEST(Small_TensorShape, RejectsANegativeExtent)` |
-| Python | `pytest.mark.small`, `medium` or `large` on the test's class, or as `pytestmark` on its file; a `unittest` file that must run without pytest, such as a checker test, sets `K_TEST_SIZE = "small"` at file level, or as a class attribute on the test class, which overrides the file's |
-| TypeScript | The `describe` block's name opens with `small:`, `medium:` or `large:` |
-| Rust | The test function's name opens with `small_`, `medium_` or `large_`: `fn small_rejects_a_negative_extent()` |
-| C# (NUnit) | `[Category("small")]`, `"medium"` or `"large"` on the fixture class; a GameObject made and destroyed in an EditMode test is `small`, and a `[UnityTest]`, a yielded frame or a test that loads a scene is at least `medium` |
+In the test itself, in the way the language's runner reads it: a prefix of the suite's or the test's name,
+a mark or a category. The `Testing` slot of the language's pack gives the form.
 
-Where a repository wires sizes into its build or test runner, as this paragraph describes, the
-size is read from there and sets the label and the timeout; elsewhere it is read by the reviewer.
-Wired, no build file lists suites by
-size. A suite with no size fails the build, and in Python fails collection. In Python the timeout
-comes from `pytest-timeout`, set by the project's `conftest.py` from the size; in TypeScript the test
-configuration sets it from the prefix; in Rust the project's `.config/nextest.toml` sets it from the prefix; in C# the assembly's shared base fixture sets `[Timeout]`.
+Where a repository wires sizes into its build or test runner, the size is read from there and sets the
+label and the timeout; elsewhere the reviewer reads it. Wired, no build file lists suites by size, and a
+suite with no size fails the build or the collection.
 
 The rule reaches every test in the repository: `tests/`, `cli/tests/`, `tools/tests/`, a package's
 `__tests__/`, a sub-tree such as `gui/tests/`.

@@ -13,6 +13,9 @@ The root holds only what a tool looks for nowhere else; add no other top-level f
 
 ## One module or many
 
+The paths here are written for a language with headers. Another language's tree is the `Layout` slot of its
+pack; the predicate, the tiers and the module rules are the same.
+
 The module count decides. One module: `include/<Project>/<area>/`, `source/<area>/`,
 `tests/<area>/` under the root. More: `modules/<tier>/<module>/` with `README.md`,
 `CMakeLists.txt`, `include/<Project>/<module>/`, `source/`; tests in `tests/<tier>/<module>/`.

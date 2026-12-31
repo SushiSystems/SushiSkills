@@ -9,7 +9,7 @@ This structure is called the mirror.
 
 ## The mirror
 
-A unit is a public C++ header, or a Python or TypeScript source file. Its tests are in one file, at
+A unit is a public header, or a source file in a language without headers. Its tests are in one file, at
 the path its owner's folders give it under `tests/`. The mirror says where a test goes and never that
 one must exist: the unit's promises decide that (`testing`). A unit with no promise of its own, such
 as a plain data type, has no test file and needs no entry on any list.
@@ -19,30 +19,32 @@ as a plain data type, has no test file and needs no entry on any list.
 | One module | `include/<Project>/<area>/<name>.hpp` | `tests/<area>/test_<name>.cpp` |
 | Many modules | `modules/<tier>/<module>/include/<Project>/<module>/<name>.hpp` | `tests/<tier>/<module>/test_<name>.cpp` |
 | Application | `applications/<app>/<path>/<name>.hpp` | `tests/applications/<app>/<path>/test_<name>.cpp` |
-| Python | `source/<package>/<area>/<name>.py` | `tests/<area>/test_<name>.py` |
-| TypeScript | `source/<area>/<name>.ts` | `tests/<area>/<name>.test.ts` |
+
+The table is for a language with headers. The `Testing` slot of another language's pack gives the unit, the
+path and the name of its test, and where a language's own tools keep a unit test inside the file it tests,
+that is its place.
 
 A header under `include/<Project>/<tier>/<module>/` (see `references/modules-and-names.md`) mirrors to the same
 `tests/<tier>/<module>/test_<name>.cpp`.
 
 A game-engine project mirrors under the engine's own test folder; the layout skill named for the engine gives that tree.
 
-A test file is named for what it is of: `test_<name>`, and a benchmark `benchmark_<name>`.
-TypeScript keeps `<name>.test.ts`, the name vitest finds without configuration.
+A test file is named for what it is of: `test_<name>`, or the form the language's runner finds without
+configuration, and a benchmark `benchmark_<name>`.
 
 A unit whose tests do not fit one file, such as a facade every scenario of its module runs
 through, keeps them in a folder named like its test file without the suffix:
 `tests/<tier>/<module>/test_<name>/`, one `test_<aspect>.cpp` per behaviour it checks. The folder
 takes the place of the unit's test file. A unit has the file or the folder, never both.
 
-A Python or TypeScript module is mirrored the same way under `tests/<tier>/<module>/`. A header
+A module of any language is mirrored the same way under `tests/<tier>/<module>/`. A header
 with no area, such as an umbrella at the include root (see `references/modules-and-names.md`), has its test
 directly under the owner's folder: `tests/<tier>/umbrella/test_Acme.cpp` for `Acme/Acme.hpp`.
 
-- A package's entry, `__main__.py`, is tested by `test_main.py`.
-- A private header under `source/`, any other Python file whose name starts with `_`, `__init__.py`
-  and `index.ts` have no test file of their own. They are tested through the public unit that uses
-  them, and no test includes a header under `source/`.
+- A package's entry point is tested by `test_main`.
+- A private header under `source/`, a file its language marks private and a file that only re-exports have no
+  test file of their own. They are tested through the public unit that uses them, and no test includes a
+  header under `source/`.
 - A test that crosses modules belongs to the highest-tier module it uses, in the test file of the
   unit whose behaviour it checks. Between two modules of one tier, it belongs to the one whose
   behaviour it checks.

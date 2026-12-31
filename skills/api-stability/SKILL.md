@@ -11,15 +11,13 @@ documented. It changes only on purpose, with a changelog entry, and in tier orde
 
 ## What is public
 
-Every installed header outside a `Detail` namespace (C++), re-exported from `__init__.py` (Python) or
-`index.ts` (TypeScript), or `pub` from a crate's root (Rust); CLI commands and flags; file formats
+What the `Public surface` slot of the language's pack names; CLI commands and flags; file formats
 (`file-formats`). Everything else is private and may change in any commit.
 
 ## Deprecation
 
-1. Mark it: `[[deprecated("use <replacement>")]]`, `warnings.warn(..., DeprecationWarning, stacklevel=2)`,
-   which names the caller's line, `#[deprecated(note = "use <replacement>")]`, or
-   `/** @deprecated use <replacement> */`.
+1. Mark it in the form the same slot gives, so that the warning names the replacement and points at the
+   caller.
 2. Add a changelog entry naming the replacement.
 3. Keep it through at least the next MINOR release.
 4. Remove it later as a breaking change, `!` in the commit subject.

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- 2026-12-31 — cpp-code-style: Answered the eight language slots, and added ownership, threads, numbers, outside text and the three assertion levels (`skills/cpp-code-style/`).
+- 2026-12-31 — python-code-style: Answered the eight language slots, and added resources, subprocesses, outside data and numbers (`skills/python-code-style/`).
+- 2026-12-31 — rust-code-style: Moved to `src/`, unit tests in their file and `UPPER_SNAKE`, kept the source error private, and asked an owner of each task (`skills/rust-code-style/`).
+- 2026-12-31 — typescript-code-style: Moved braces to the line that opens the block under Prettier or Biome, and added `strict`, floating promises and unchecked data (`skills/typescript-code-style/`).
+- 2026-12-31 — unity-project-layout: Added the slots of C#, `Integrations/<Vendor>/`, the Editor platform line and Git LFS for large files (`skills/unity-project-layout/`).
+- 2026-12-31 — gpu-development: Added five rules for writing a kernel (`skills/gpu-development/SKILL.md`).
+- 2026-12-31 — logging: Left calls and types to the language packs, logged a failure once where the status is made, and logged a pass instead of its elements (`skills/logging/`).
+- 2026-12-31 — sushisystems-logging: Took the logger's own examples from `logging` (`sushisystems/sushisystems-logging/references/detail.md`).
+- 2026-12-31 — testing: Left each language's runner, size mark and timeout to its pack (`skills/testing/references/`).
+- 2026-12-31 — repository-layout: Left the trees and test paths of languages without headers to their packs (`skills/repository-layout/`).
+- 2026-12-31 — versioning-and-release: Left the file that holds the version to the language pack (`skills/versioning-and-release/references/tables-and-excuses.md`).
+- 2026-12-31 — api-stability: Left the public surface and the deprecation mark of a language to its pack (`skills/api-stability/SKILL.md`).
+- 2026-12-31 — platform-portability: Left the path type of a language to its pack (`skills/platform-portability/SKILL.md`).
 - 2026-12-31 — testing: Said who runs the tests, kept a test from being weakened, ended the review's rounds, and named the tolerance helper by its role (`skills/testing/`).
 - 2026-12-31 — repository-layout: Gave shared test code one order of places, reserved `tests/support/`, and let promises decide whether a test exists (`skills/repository-layout/TESTS.md`).
 - 2026-12-31 — continuous-integration: Replaced `[skip ci]` by a path filter on pushes, and made this skill own what runs at which stage (`skills/continuous-integration/`).
