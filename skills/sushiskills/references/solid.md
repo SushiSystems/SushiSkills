@@ -1,6 +1,8 @@
 # SOLID
 
-Read this to apply boundary 1 of `../SKILL.md`. A unit is a function, a class, a file or a
+Read this to apply boundary 1 of `../SKILL.md`. One reason to change, substitution and narrow interfaces
+hold for every unit; a type per kind holds where a set of kinds grows; an interface stands at input, output
+and module seams. A unit is a function, a class, a file or a
 module. Other files name these rules "SOLID" or "the unit rules of `sushiskills`" and link here.
 
 ## Single responsibility
@@ -67,7 +69,9 @@ Violation: `void load(Storage& source);` where `Storage` declares `read`, `write
 
 ## Dependency inversion
 
-A unit depends on an interface, not on a concrete type.
+At a seam, where code meets input, output or another module, a unit depends on an interface and not on a
+concrete type. An interface with one implementation is right there, since a test is the second. Inside a
+module a plain value or a function needs none.
 
 ```python
 from typing import Protocol
@@ -95,7 +99,7 @@ K_RULES = (rule_backlog, rule_skill, rule_links)
 ```
 
 The shape is the one the skills give. Existing units that differ from it are breaches and set no shape:
-beside three badly shaped units, the fourth is written well, and the three are handled as boundary 2 says.
+beside three badly shaped units, the fourth is written well, and the three are reported as boundary 2 says.
 
 A checker that prints its findings from a `main()` loop instead has a different shape and is a
 breach.

@@ -1,6 +1,7 @@
 # Which skill a task loads
 
-Load the skill a row names before the task; what the task needs is in that skill or a file it links.
+Before a step, load the skill its row names, and no other: a task of several steps loads each when it
+comes to it. What the step needs is in that skill or a file it links.
 
 | Task touches | Skill |
 | --- | --- |

@@ -84,7 +84,7 @@ The pages above hold the structure. The order of the phases follows two rules. W
 | 1 | Delete the packs that are not engineering, with every reference to them | built |
 | 2 | Bring each doctrine and company skill to its final text in one pass | built |
 | 3 | Fill the eight slots of C++, Python, Rust, TypeScript and C# in their own idiom, and write the section on kernels | built |
-| 4 | Write the root skill again, with the reminder hook, the dispatch block, the lesson intake and every citation of a rule number | planned |
+| 4 | Write the root skill again, with the reminder hook, the dispatch block, the lesson intake and every citation of a rule number | built |
 | 5 | Bring the shared checks, the approval of a backlog entry, the Rust layout and the conformance rows into sushicore | planned |
 | 6 | Correct the template's tools and the init script, fill the same rows there, and replace its AGENTS.md and CLAUDE.md | planned |
 | 7 | Add the registry and the repository's own checks | planned |

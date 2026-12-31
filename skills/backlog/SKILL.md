@@ -17,8 +17,8 @@ for state, since it can be stale.
    task, check whether an entry covers it.
 2. **Before changing a file**, read the open entries on it, and close those your change finishes.
 3. **The change opens something up.** A defect, a missing check, a caller to move, a page gone
-   false: in the change's own code or in files it touches, it is part of the change. Finish it now,
-   unless a public surface would change (`sushiskills`, boundary 2).
+   false: in the code the change makes or touches, it is part of the change. Finish it now, unless a public surface
+   would change, which is the owner's (`sushiskills`, boundary 5).
    When that follow-up is larger than the task, ask the owner in one line before going on.
 4. **What the change cannot finish** is a decision of the owner's, a fault in another repository or
    a toolchain, or a defect in code the change does not touch. Work the owner planned is entered with

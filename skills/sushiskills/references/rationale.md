@@ -6,7 +6,26 @@ an exception to it.
 ## The whole doctrine
 
 Every rule exists because its absence made a repository more expensive to change. Maintenance
-cost is the thing being minimised.
+cost is the thing being minimised. One discipline for every repository also means that a person or an
+agent who has worked in one finds the same layout and rules in the next.
+
+## Work: the smallest change
+
+Code written by an agent is longer than the same change by a person, mostly in tests, layers and pages
+nobody asked for, and each extra line is read and kept true for years. The smallest change is small in
+scope, never in care: inside it the shape is the best one the skills give.
+
+## Boundary 1: SOLID
+
+The five letters hold everywhere, and two of them say where they bite. A set of kinds that grows gets a
+type per kind; a value that never varies gets no interface. An interface stands where the code meets
+input, output or another module, because there a test needs a substitute and the other side changes on its
+own schedule. A loop over elements lies inside such a seam and calls nothing through it.
+
+## Boundary 2: honesty
+
+A breach elsewhere is reported and left, because a change that also rewrites what it did not need to touch
+cannot be reviewed.
 
 ## Boundary 4: maintainability before performance
 
@@ -36,11 +55,6 @@ its DLLs or shared objects. The language skills name the tools behind the CLI.
 ## Default 3: act on the known step
 
 Precision comes from the check that follows an action, which a test, a hook or CI supplies.
-Waiting before the action adds hours and no information.
-
-## Purpose of the doctrine as a whole
-
-One discipline for every repository, so that a person or an agent who has worked in one
-repository finds the same layout and rules in every other. It minimises maintenance cost. Each
-rule set is its own skill, and its description says when it loads. A hook repeats the
-boundaries and the excuses during long sessions; see `claude/README.md`.
+Waiting before the action adds hours and no information. A failing check is read, fixed and run again at
+once, the narrowest first, and the run it replaces is cancelled. An owner who does not answer stops one
+step, never the whole task.

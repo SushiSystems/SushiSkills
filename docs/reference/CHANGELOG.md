@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- 2026-12-31 — sushiskills: Wrote the root skill again in 349 words, with the order of the work and of authority before the boundaries (`skills/sushiskills/SKILL.md`).
+- 2026-12-31 — sushiskills: Said how a lesson becomes a rule, or a setting, or nothing (`skills/sushiskills/references/lesson-intake.md`).
+- 2026-12-31 — sushiskills: Loaded one skill for each step instead of every row of a task (`skills/sushiskills/references/skill-map.md`).
+- 2026-12-31 — unlinked-cleanup: Reported a breach elsewhere once and left it to the owner, and let an empty heading be one word (`skills/unlinked-cleanup/SKILL.md`).
+- 2026-12-31 — claude: Shortened the dispatch block, sent debugging runs to the orchestrator, and asked for the lines a change makes false (`claude/DISPATCH.md`).
+- 2026-12-31 — claude: Named the step instead of the task in the reminder of each prompt (`claude/hooks/`).
 - 2026-12-31 — cpp-code-style: Answered the eight language slots, and added ownership, threads, numbers, outside text and the three assertion levels (`skills/cpp-code-style/`).
 - 2026-12-31 — python-code-style: Answered the eight language slots, and added resources, subprocesses, outside data and numbers (`skills/python-code-style/`).
 - 2026-12-31 — rust-code-style: Moved to `src/`, unit tests in their file and `UPPER_SNAKE`, kept the source error private, and asked an owner of each task (`skills/rust-code-style/`).

@@ -27,7 +27,7 @@ Every rule is one of two kinds, and its text shows which.
 
 - A **boundary** holds without exception. It is written as "never" or "always", and a checker
   enforces it when a checker can.
-- A **default** carries two lines in its skill: **Rule** and **Not when**. The "not when" line
+- A **default** states its rule and then **Not when**. The "not when" part
   names the cases where following the rule costs more than it saves. A default without one is
   either a boundary or not yet thought through. Why each doctrine default holds is written in
   `skills/sushiskills/references/rationale.md`.

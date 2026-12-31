@@ -36,14 +36,14 @@ the repository (installed copy, setting, cache, other repository) goes without i
 
 ## SOLID breaches seen
 
-`sushiskills`, boundary 2, says which breaches the change fixes itself. Every other one follows the
-order: prove (file, line, principle, cost), ask once in the same question with the smallest fix, fix
-separately, tests first. A kept one goes to `backlog`, step 4. "None" only beside the files read.
+The change fixes the breaches it makes or touches (`sushiskills`, boundary 2). Any other is reported once:
+file, line, principle, cost and the smallest fix. It is fixed when the owner says so, in a commit of its
+own, tests first; a kept one goes to `backlog`, step 4.
 
 ## Subagents
 
-A subagent deletes only what its own change left unused. Its report carries "Unlinked found" (with searches) and "SOLID
-breaches" (file, line, principle, cost), never empty without the files read. The orchestrator
-proves each again, asks once, and runs or dispatches the cleanup.
+A subagent deletes only what its own change left unused. Its report carries "Unlinked found", with the
+searches, and "SOLID breaches", with file, line, principle and cost; an empty one is the word "none". The
+orchestrator proves each again, asks once, and runs or dispatches the cleanup.
 
 Read `references/excuses.md` when a cleanup seems obvious or urgent.
