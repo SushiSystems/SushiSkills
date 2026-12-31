@@ -28,8 +28,8 @@ The module count decides. One module: `include/<Project>/<area>/`, `source/<area
 ## Module rules
 
 1. One responsibility, named by the folder. Never `utils`, `common`, `helpers`, `shared`, `misc`,
-   `support`, `testing`, `test_support`, prefixed or not; split until each part has a name. The
-   bottom layer is named by what it wraps.
+   `support`, `testing`, `test_support`, prefixed or not; split until each part has a name. The one
+   reserved folder is `tests/support/` (`TESTS.md`). The bottom layer is named by what it wraps.
 2. The public surface is `include/`; `source/` is private. Generated headers go under
    `generated/<Project>/<module>/`, with no `include/`.
 3. A module depends on modules of lower tiers in the order in `cmake/`, or on a listed module of

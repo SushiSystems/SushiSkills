@@ -13,9 +13,8 @@ Read this when adding or changing a stage, a job or a budget. `../SKILL.md` hold
 
 - A change selects its modules by reverse dependency in the module graph the build declares;
   post-merge runs every module, so a module the selection missed is seen within one merge.
-- The diff's line and branch coverage is printed in the pre-merge summary.
-- Mutation testing runs over the changed and covered lines of one module.
+- The line and branch coverage of the diff is printed in the pre-merge summary.
+- Mutation testing, when the owner asks for it, runs over the changed and covered lines of one module.
 - A repository that pins an upstream at a tag sees an upstream change that breaks it before the
   pin moves.
 - The `commits` trailer check needs the full-history checkout.
-- Prose, for `[skip ci]`, is `docs/`, README and changelog.

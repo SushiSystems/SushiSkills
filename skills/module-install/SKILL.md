@@ -17,10 +17,11 @@ registers the same checkout the standalone method uses.
 2. **No machine path in a committed file** (drive, home, workspace layout); use an environment
    variable, the CLI or a relative path.
 3. **The tooling the CLI pins is published**: installable from a public index on a clean machine.
-4. **A module declares its identity and dependencies.** Manifest and dependency declaration let
+4. **The build downloads nothing.** `setup` fetches everything, the test framework included.
+5. **A module declares its identity and dependencies.** Manifest and dependency declaration let
    the tool recognise, provision and link it with no special case; a catalog entry only lets it
    clone by name.
-5. **Both methods are written in every module**, under the headings `Standalone` and
+6. **Both methods are written in every module**, under the headings `Standalone` and
    `With <workspace tool>`, in the README build section and the install page.
 
 ## Elements

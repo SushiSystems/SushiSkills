@@ -18,8 +18,8 @@ different shape; `perf` fewer resources; `test` tests only; `docs` documentation
 build files, CLI, checkers, toolchain; `chore` releases (`chore(release): v0.3.2`) and
 housekeeping.
 
-- `scope` is the module or subsystem folder name. The one other scope is `deps`:
-  `build(deps): upgrade <name> to <version>`, in its own commit.
+- `scope` is the module or subsystem folder name. Two scopes name no folder:
+  `deps`, as in `build(deps): upgrade <name> to <version>`, in its own commit, and `release`.
 - A change that needs two scopes is usually two commits.
 - The body is optional: paragraphs at 72 columns, the `humanizer` pass.
 

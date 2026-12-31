@@ -24,8 +24,7 @@ Device code is compiled, linked and tested differently from host code. These rul
   sources or links static archives containing unlinked device bitcode.
 - **Tests and benchmarks link pre-linked shared libraries, not raw static archives carrying device
   bitcode.** Expose internal test seams through explicit internal exports or a dedicated compiled
-  test-kernel helper instead of forcing every test binary to repeat the device link. *Not when:* a
-  single binary tests unexported symbols of an archive that carries no device code.
+  test-kernel helper instead of forcing every test binary to repeat the device link.
 - **Development builds target the compute accelerator(s) intended for development;** package and CI
   jobs compile every shipped architecture. Do not emit an extra device backend pass for an
   incidental integrated display adapter whose toolkit happens to be present. *Not when:* the
@@ -35,7 +34,8 @@ Device code is compiled, linked and tested differently from host code. These rul
   than total installed RAM, and never leave it unset where the driver falls back to serial linking.
   *Not when:* the link carries one device module or runs alone on a high-memory machine.
 - **Device code is optimised in every configuration,** Debug included. *Not when:* a debugging
-  session needs a device debugger on one module; that module's debugger build is its own tree.
+  session needs a device debugger on one module; that build is a named configuration with its own tree
+  (`build-throughput`, boundary 1), which the owner approves.
 - **A kernel is instantiated in the module that owns it,** for the types it supports, and exposed
   through plain host functions; consumers, tests above all, include declarations, not its body.
   Split large kernel families into per-type or per-family device units, keep template bodies in
@@ -49,8 +49,9 @@ Device code is compiled, linked and tested differently from host code. These rul
 
 ## Testing device code
 
-- A device backend is tested through the real device, labelled `large`.
-- A `medium` test uses a software device: a software graphics API (Lavapipe for Vulkan) or a CPU
-  compute implementation (a CPU SYCL device).
-- A `large` test whose device is absent is reported as skipped, never passed.
+- Sizes are those of `testing`: a kernel against its host reference is `medium`; whole scenes, scale
+  and speed on real hardware are `large`.
+- CI runs the `medium` tests on a software device, a graphics API or a compute implementation on the
+  CPU; the owner's machine runs the same tests on the real one. Neither run alone shows both.
+- A test whose device is absent is reported as skipped, never passed.
 - A kernel is checked against its host reference, with a derived tolerance, as "Oracles and tolerances" in `testing` (`references/oracles.md`) says.

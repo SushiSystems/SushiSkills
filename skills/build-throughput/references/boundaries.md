@@ -23,7 +23,7 @@ reasons in [rationale.md](rationale.md).
    there; a caller that builds such an argument includes and links it itself.
 8. The size of the piece of work changes nothing. Structural build errors are fixed at the single
    build like any other.
-9. A single permission lapses after its run. A standing one lasts until revoked.
+9. A single permission ends when that build passes. A standing one lasts until revoked.
 
 ## Excuses
 

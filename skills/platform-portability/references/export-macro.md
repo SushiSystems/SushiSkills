@@ -5,10 +5,13 @@ rules themselves are in `../SKILL.md`.
 
 ## The export macro
 
-Defined once per library:
+Defined once per library. A static build defines `PR_STATIC` for the library and for its users, since
+`dllimport` on a function that is linked statically leaves its import symbol unresolved:
 
 ```cpp
-#if defined(_WIN32)
+#if defined(PR_STATIC)
+    #define PR_API
+#elif defined(_WIN32)
     #if defined(PR_BUILDING_LIBRARY)
         #define PR_API __declspec(dllexport)
     #else

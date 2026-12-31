@@ -10,12 +10,14 @@ sees it, and fails when the promise breaks. `REVIEWING.md` gives verdicts.
 
 ## A test
 
-- One promise, one when; the name is the promise as a sentence opening with the unit:
-  `GemmWithBetaZeroIgnoresNanInC`.
+- One promise, one when; the name is the promise as a sentence that names the unit, written as the
+  language writes names: `GemmWithBetaZeroIgnoresNanInC`.
 - The expected value never comes from running the code under test.
 - It kills a mutant or reproduces its commit's defect; a refactor never breaks it.
 - Public interface only; a private function that needs a test belongs in its own module.
 - Straight-line body: no `if`, loop or `try` outside a row table.
+- Never weakened, skipped or deleted so that a run passes. A test that contradicts the
+  specification is reported, and that is a finished result.
 
 Forbidden kinds, with examples: `references/test-shape.md`.
 
@@ -57,9 +59,9 @@ report the difference and stop.
 
 ## The agent
 
-List the promises first; take the smallest size; name the oracle; run the module's tests through
-the project's test command; report each test added,
-and for each `medium` or `large` one its boundary and the `small` tests of the same unit; never run the
-whole `large` tier. A bug fix writes the regression test, named for the defect, before the fix; it
+List the promises first; take the smallest size; name the oracle; report each test
+added, and for each `medium` or `large` one its boundary and the `small` tests of the same unit.
+The one who builds the finished work runs the module's tests, once, through the project's test
+command. The owner starts `large` tests; name the filter that selects the module's. A bug fix writes the regression test, named for the defect, before the fix; it
 runs once, in the single run after the single build.
 `references/workflow.md`, `references/programs.md`.

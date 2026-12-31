@@ -49,7 +49,7 @@ to a phase as `<TOPIC> phase <n>`.
 | `planned` | Not started |
 | `building` | Code exists, incomplete or never run |
 | `built` | Complete, but no recorded test run or hand check proves it |
-| `verified` | A recorded test run or hand check proves it |
+| `verified` | A test run or a hand check proves it, recorded in the body of the commit that moves the phase |
 | `withdrawn` | Cancelled by the owner |
 
 <!-- fact:begin phase-ships-topic -->

@@ -6,16 +6,17 @@ A rule changes here first, in its own skill, and every repository follows it fro
 
 1. Edit the skill that holds the rule. If no skill holds it, add a folder; do not add a section
    to a skill about something else.
-2. If a checker under `tools/` enforces the rule, change the checker and its test in the same
+2. If a checker enforces the rule, change it too. A shared checker and its test change in SushiCore,
+   released before this repository relies on it; a checker of this repository's own changes in the same
    commit.
 3. Add one changelog line under `## Unreleased`, with the skill's folder name as its scope.
 4. Run `python -m sushicore.tools check .`; see [`tools/README.md`](../tools/README.md).
 
-Other repositories take the shared tools from SushiCore, not from here, after a checker changes there, as "Shared and own tools" in
-`skills/project-tools/SKILL.md` says.
+Every repository takes the shared checkers from SushiCore, as "Shared and own tools" in
+`sushisystems/sushisystems-tooling/references/checker-contract.md` says.
 
 A rule is stated in one file. Every other file that needs it names that file and stops there:
-it never restates the rule, not even shortened. `check_docs_truth.py` reports a long paragraph
+it never restates the rule, not even shortened. The docs truth check reports a long paragraph
 copied between skills; a rule said twice in other words is caught only by a reader, so before
 each release a subagent reads `skills/`, `claude/` and this file for rules stated twice, and
 each finding becomes a citation.

@@ -162,7 +162,7 @@ PR'da, tasarım notunda, sohbet yanıtında devrik cümle yok. Yüklem sonda.
   Teknik paragraf konu cümlesiyle açılır; sona saklanan genelleme deneme içindir, belge için
   değil. Kabul testi: paragrafların yalnız ilk cümlelerini okuyan biri argümanı çıkarabilmeli.
 - **Bağlaç fazlalığı.** "Bu bağlamda, bu doğrultuda, bu çerçevede, bununla birlikte, öte yandan,
-  dahası, ek olarak, ne var ki, sonuç olarak, özetle, genel olarak, nihayetinde" — paragraf
+  dahası, ek olarak, ne var ki, sonuç olarak, özetle, genel olarak, nihayetinde": paragraf
   başına en çok bir tane. Ölçülebilir test: Türkçe sıklık derlemlerinde "ama" ilk 25'te,
   "bununla birlikte" ve "öte yandan" ilk 50'de yok. Metinde "bununla birlikte" sayısı "ama"
   sayısını geçiyorsa metin insan Türkçesinin istatistiğine aykırı.
@@ -178,7 +178,7 @@ PR'da, tasarım notunda, sohbet yanıtında devrik cümle yok. Yüklem sonda.
   "X da aynı...", "Başka bir engel de...", "...lerden biri de..." diye açar. İki paragraftan fazla
   yineleme şablondur; paragrafı doğrudan özne, sahne ya da neden-sonuç bağıyla aç.
 - **"Sadece X değil, aynı zamanda Y."** "Not only … but also" makine çevirisi. Türkçenin araçları
-  zaten var: üstelik, dahası, hem … hem de, bununla kalmayıp. Benzer kalıplar: "yalnızca bir araç
+  zaten var: üstelik, hem … hem de, bununla kalmayıp. Benzer kalıplar: "yalnızca bir araç
   değildi, bir dönüşümün başlangıcıydı"; "X yalnızca A'yı etkilemez, B'yi de ..."; "X olmaktan
   çıkıp Y'ye dönüşür"; "Tek başına yeterli değil. Kültür gerekiyor."; "Ne hız. Ne fiyat. Sadece
   güven." Test: metindeki "değil" sayısı üçü geçiyorsa kalıp sabit şablona dönüşmüş.
@@ -198,7 +198,7 @@ PR'da, tasarım notunda, sohbet yanıtında devrik cümle yok. Yüklem sonda.
   yoktur. "işbu, mezkûr, söz konusu, ilgili (dolgu), yukarıda arz edilen" de gider.
 - **Zamir düşür.** Her cümlede "siz / biz" çeviri gibi okunur: "Siz de kendi yapılandırmanızı siz
   oluşturabilirsiniz" → "Kendi yapılandırmanı oluşturabilirsin."
-- **Belirsizlik bir kez, yerinde, ne çözeceğiyle.** "3080 Ti'da ölçülmedi; golden koşusu
+- **Belirsizlik bir kez, yerinde, ne çözeceğiyle.** "Ayrık GPU'da ölçülmedi; golden koşusu
   belirler." Her cümleye eklenen "olabilir / düşünülmektedir / değerlendirilmektedir" belirsizlik dolgusudur.
 
 ## Noktalama ve yazım
@@ -256,16 +256,13 @@ PR'da, tasarım notunda, sohbet yanıtında devrik cümle yok. Yüklem sonda.
 yalnız eğitim ve topluluk içeriğinde. "-ebilirsiniz" dizisi yok, belge okuru talimatla ilerler:
 "Bu ayarı değiştirin, derlemeyi yeniden başlatın. Sonuçlar günlük dosyasına yazılır."
 
-**Commit.** Başlık emir kipi, 50 karakterin altında, sonda nokta yok; "Uygulanırsa, bu commit
-[başlık]" cümlesi anlamlı olmalı. "Gölge geçişinde derinlik tamponunu yeniden kullan";
-"…kullanıldı" ya da "…düzeltmesi yapıldı" değil. Gövde 72 sütun, nedeni anlatır. Proje dili neyse
-o, ama tutarlı.
+**Commit.** Biçimi `commits` skill'indedir. Gövde nedeni anlatır.
 
 **PR açıklaması.** Ne değişti; neden değişmek zorundaydı; gözden geçiren en çok neye baksın;
 nasıl doğrulandı (komut ve çıktı); bilerek yapılmayan ne. Sonuncusu, eksiği açıkça yazmanın en az maliyetli olduğu maddedir.
 
-**Tasarım notu / mimari bölüm.** Bildirme kipi, geniş zaman, ağacın şu anki hâli. Tür adı,
-dosya, sayı. Tarih changelog'a.
+**Tasarım belgesi, kılavuz sayfası.** Bölümleri ve bir kararın yeri `documentation` skill'indedir.
+Bildirme kipi: tür adı, dosya, sayı.
 
 **Sohbet yanıtı.** Önce cevap. Kayıt daha az resmî olur, kurallar aynı. Uzunluk soruyla orantılı.
 

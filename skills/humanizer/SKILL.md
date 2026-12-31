@@ -1,6 +1,6 @@
 ---
 name: humanizer
-description: Removes AI prose patterns and tightens human-facing writing in English or Turkish. Use proactively before sending or saving any prose a human will read — documentation, READMEs, design notes, architecture chapters, articles, chat replies, commit messages, PR descriptions, decision comments, emails, and reports. Applies to prose only, never to code, config, logs, or tabular data.
+description: Removes AI prose patterns and tightens human-facing writing in English or Turkish. Use proactively before sending or saving any prose a human will read: documentation, READMEs, design notes, architecture chapters, articles, chat replies, commit messages, PR descriptions, emails, and reports. Applies to prose only, never to code, config, logs, or tabular data.
 ---
 
 # Humanizer
@@ -27,7 +27,7 @@ ground the draft in concrete facts and positive operators, then run a real edit 
      (mix 1–3 sentence paragraphs with 6–8 sentence ones).
    - Stop on the last substantive point.
 4. **Run a separate edit pass before outputting.** For any piece over 300 words, do not trust a
-   single forward pass — especially on lightweight models, which under-report their own templates
+   single forward pass, least of all on lightweight models, which under-report their own templates
    in the same turn. Re-read the finished draft against `references/checklist.md` and the loaded
    register file, and rewrite every sentence that hits these checks:
    - Contrast templates (`not X, but Y` and variants): keep at most one in the entire piece.
@@ -57,7 +57,7 @@ ground the draft in concrete facts and positive operators, then run a real edit 
    sentences that assert nothing disputable or restate the previous line.
    **Not when:** a step-by-step procedure requires explicit ordering of short actions.
 3. **Proportional polish.**
-   **Rule:** match editing depth to the artifact — full edit pass on docs, PRs, articles, and
+   **Rule:** match editing depth to the artifact: full edit pass on docs, PRs, articles, and
    reports; light cut on one-line status replies. Keep generic registers plain, concrete, and free
    of forced personality, slang, or grand essay metaphors.
    **Not when:** the owner asks for an informal or literary piece.

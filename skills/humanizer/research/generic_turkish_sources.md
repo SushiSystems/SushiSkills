@@ -44,19 +44,19 @@ güncellendi. `../generic_turkish.md` içindeki kurallar bunlara dayanır.
 32. ÇEVBİR ve Necmiye Alpay (*Türkçe Sorunları Kılavuzu*, *Dilimiz, Dillerimiz*) — cevbir.org.tr, dergipark.org.tr. İngilizce `and` bağlacının her bağlamda "ve"ye çevrilmesinin yarattığı "ve enflasyonu"; zıtlık bildiren `and` yapılarının Türkçede "ama / oysa" ile kurulması ve "ama"nın yaşayan karşıtlık bağlacı olarak önceliği.
 
 ## Teknik dokümantasyon ve terim
-30. WordPress.com Türkçe Stil Kılavuzu — translate.wordpress.com/glossaries-and-style-guides/turkish-style-guide/ (Tıklayın; düğme)
-31. Microsoft Turkish Localization Style Guide (PDF) — download.microsoft.com/.../tur-tur-StyleGuide.pdf (metin katmanı çıkarılamadı; hitap kuralı dolaylı doğrulandı)
-32. TBD Bilişim Sözlüğü — bilisimde.ozenliturkce.org.tr
-33. TÜBA Türkçe Bilim Terimleri Sözlüğü — terim.tuba.gov.tr
-34. BTK Akademi Terimler Sözlüğü
-35. commit-messages-guide Türkçe — github.com/RomuloOliveira/commit-messages-guide (README_tr-TR.md)
+33. WordPress.com Türkçe Stil Kılavuzu — translate.wordpress.com/glossaries-and-style-guides/turkish-style-guide/ (Tıklayın; düğme)
+34. Microsoft Turkish Localization Style Guide (PDF) — download.microsoft.com/.../tur-tur-StyleGuide.pdf (metin katmanı çıkarılamadı; hitap kuralı dolaylı doğrulandı)
+35. TBD Bilişim Sözlüğü — bilisimde.ozenliturkce.org.tr
+36. TÜBA Türkçe Bilim Terimleri Sözlüğü — terim.tuba.gov.tr
+37. BTK Akademi Terimler Sözlüğü
+38. commit-messages-guide Türkçe — github.com/RomuloOliveira/commit-messages-guide (README_tr-TR.md)
 
 ## Devrik cümle
 Ayrıntılı not ve kaynak listesi `turkish_devrik.md` dosyasında (tarama 2026-09-05).
-36. Erguvanlı, *The Function of Word Order in Turkish Grammar*, UC Press 1984 (konu / odak / artalan)
-37. Tekin & Öztürk, devrik cümle ve yabancı dil öğretimi, RumeliDE 2022 — dergipark.org.tr/tr/pub/rumelide/article/1104087
-38. Teknik Dergi yazım kuralları m.4 — dergipark.org.tr/tr/pub/tekderg/writing-rules ("devrik cümleler içermemelidir")
-39. Ankara Üniversitesi dilbilim tezi, Türkçede bilgi yapısı — dspace.ankara.edu.tr
+39. Erguvanlı, *The Function of Word Order in Turkish Grammar*, UC Press 1984 (konu / odak / artalan)
+40. Tekin & Öztürk, devrik cümle ve yabancı dil öğretimi, RumeliDE 2022 — dergipark.org.tr/tr/pub/rumelide/article/1104087
+41. Teknik Dergi yazım kuralları m.4 — dergipark.org.tr/tr/pub/tekderg/writing-rules ("devrik cümleler içermemelidir")
+42. Ankara Üniversitesi dilbilim tezi, Türkçede bilgi yapısı — dspace.ankara.edu.tr
 
 ## Açık noktalar
 - Microsoft Türkçe kılavuzunun tam metni okunamadı.

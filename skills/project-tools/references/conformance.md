@@ -1,7 +1,5 @@
 # Conformance
 
-**Describes:** the roles every implementation of this standard carries
-
 Each row is one role a repository's tooling fills. An implementation names, for each row, the
 command or checker that fills it, and tests itself against every row. A row marked "when" applies
 only to a repository that has what it names. The IDs are stable; a role that goes keeps its ID
@@ -9,7 +7,7 @@ retired, never reused.
 
 | ID | Role | Required behaviour | Rule in |
 | --- | --- | --- | --- |
-| C1 | Check command | One command runs every checker and the tests; prints only failures; exits 1 on a finding | `project-tools` |
+| C1 | Check command | One command runs every checker and the checkers' own tests, never the project's; prints only failures; exits 1 on a finding | `project-tools` |
 | C2 | Hooks | A tracked `commit-msg` hook runs the commit-message check; installed once per clone | `project-tools`, `commits` |
 | C3 | Backlog read | Lists entries, shows one, prints the next by priority and age, lists the open entries on a path | `backlog` |
 | C4 | Backlog write | Adds an entry with ID `B-<n>`, never reused; changes a column; closes an entry and prints its changelog line | `backlog` |

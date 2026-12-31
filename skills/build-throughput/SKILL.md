@@ -26,7 +26,7 @@ A build setup is engineered once and measured. Full boundaries, defaults and exc
    per task, module or edit. Fix a build error then, rerun until green. `clang -fsyntax-only` and
    the checkers are not builds. This holds for implementing. Measuring (`performance`), debugging and
    the run before a refactor name their runs and their number first.
-9. **A build needs the owner's permission.** Single: one run, a rerun included. Standing: the
+9. **A build needs the owner's permission.** Single: one build, reruns included, until it passes. Standing: the
    session, until revoked. A series named with its number is one permission. Never inferred or widened; with neither, ask in one line.
 
 ## Defaults

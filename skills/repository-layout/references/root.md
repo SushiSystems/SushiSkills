@@ -11,7 +11,7 @@ docs/
 
 | Entry | Holds |
 | --- | --- |
-| `README.md` | The repository's first document; its shape is in `documentation`, section "The root README" |
+| `README.md` | The repository's first document; its shape is in `documentation`, `references/root-readme.md` |
 | `NOTICE.md` | Third-party components, ported files and redistributed binaries; see `dependencies` |
 | `COMMERCIAL.md` | How a company obtains a commercial licence; absent from a closed repository |
 | `CMakeLists.txt` | `project()`, options, `include()` of `cmake/` files and `add_subdirectory`; no `if`, `foreach` or guard, which go in a `cmake/` function |
@@ -42,7 +42,8 @@ A dotfile stays in the root only when its tool looks for it nowhere else: clang-
 EditorConfig search the folders from the edited file up to the root, and git reads `.gitignore` and `.gitattributes`
 for the folder they are in. A file a flag can redirect goes to `.config/`.
 
-A repository that holds skills and no modules has `skills/` and `claude/` in place of `cmake/`,
-`cli/`, `modules/`, `tests/` and `applications/`. Each skill folder is a module whose `SKILL.md`
+A repository made from the SushiSkills template also has `skills/`, the copy of the rules it
+follows. A repository that holds skills and no modules has `skills/`, `claude/` and `template/` in
+place of `cmake/`, `cli/`, `modules/`, `tests/` and `applications/`. Each skill folder is a module whose `SKILL.md`
 is its README. Skills for one organisation alone go in a folder named for it, beside `skills/` and
 never inside it, one folder per skill.

@@ -5,8 +5,9 @@ description: Use when work turns up a SOLID breach or an unneeded dependency, or
 
 # Unlinked cleanup
 
-Unlinked: nothing references it (code, build, install, link, index, caller, test), or a count,
-name or path in prose no longer matches. Kinds: `references/detail.md`.
+Unlinked: nothing references it (code, build, install, link, index, caller), or a count,
+name or path in prose no longer matches. A test is not a caller: what only its own test uses is
+unlinked, and the test goes with it. Kinds: `references/detail.md`.
 
 Never unlinked (kinds in `references/detail.md`): a public surface (removal follows
 `api-stability`); an entry point run by name by a tool, hook, CI workflow or user; history; a
@@ -28,8 +29,8 @@ Task first; mid-task finds are asked once, at its end.
 
 ## During a cleanup
 
-Every `sushiskills` rule holds. An interface with one implementation is replaced by that
-implementation, or asked about. Code that loses its last test was not unlinked: ask. Pages naming
+Every `sushiskills` rule holds. An interface left with one implementation stays when it is a seam, at
+input, output or a module's edge; elsewhere the implementation replaces it. Code that loses its last test was not unlinked: ask. Pages naming
 the removed thing change in the same commit. Fix a broken link; keep its target. Nothing outside
 the repository (installed copy, setting, cache, other repository) goes without its own approval.
 

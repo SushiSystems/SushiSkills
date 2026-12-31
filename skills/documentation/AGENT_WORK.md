@@ -6,7 +6,8 @@ closing a piece of work.
 ## One topic, one design document
 
 - `docs/design/README.md` maps every topic to exactly one document. Before writing, look the
-  topic up there. If a document exists, extend it; never open a second one on the same topic.
+  topic up with the design command, or in the map where the repository has none. If a document exists,
+  extend it; never open a second one on the same topic.
 - A design document has the sections, the one-line status and the phase table of
   `DESIGN_FORMAT.md`. Its second line is its status, in one of four forms. Text may follow the date
   after a full stop.
@@ -54,15 +55,15 @@ is a finding.
 
 ## The order of a piece of work
 
-1. **Open.** Take the backlog entry that covers the work, or add one whose source is the phase it
-   carries out. The jobs of a plan are rows of the plan and are no entries. Read the topic that
+1. **Open.** Take the backlog entry that covers the work. Where none does, `backlog`, step 4, says
+   whether one is added; none is needed to begin. The jobs of a plan are rows of the plan and are no entries. Read the topic that
    owns the modules.
 2. **Design.** Write what will be built into the topic and name its phase.
 3. **Work.** Move the phase to `building`, then `built`. Record each step where the table says,
    right after finishing it, without asking first or waiting for the end.
-4. **Close.** Whoever closes the work, in one commit: writes the changelog line, moves the phase
-   and dates the design status where it ships, writes the decisions the work made into the topic,
-   closes and adds the backlog entries, and updates the module READMEs and manual pages the work
+4. **Close.** Whoever closes the work closes and adds its backlog entries first, then in one commit:
+   writes the changelog lines, moves the phase and dates the design status where it ships, writes the
+   decisions the work made into the topic, and updates the module READMEs and manual pages the work
    made false.
 5. **Delete.** A design document that is `Superseded` or `Withdrawn`, and a closed folder left
    under `docs/agent/`, is deleted: the version history keeps it. The age is computed from the date
@@ -72,7 +73,6 @@ is a finding.
 
 ## Who writes where
 
-A worker that designs returns the design in its reply, and the one that dispatched it writes it
-into the topic in the same turn. An agent whose change makes a page it may not write false reports the page and the exact
+Design is never dispatched: the orchestrator writes it into the topic. An agent whose change makes a page it may not write false reports the page and the exact
 lines. The one that dispatched it corrects them in the commit that closes that piece of work. A
 report of a false page does not correct it.

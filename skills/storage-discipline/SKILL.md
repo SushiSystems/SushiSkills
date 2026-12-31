@@ -10,7 +10,8 @@ A session deletes every scratch file it created before it ends. Why: `references
 ## No worktrees, no second build trees
 
 - Never open a git worktree, for yourself or a subagent (`isolation: "worktree"` included).
-- Never configure a build tree beside the owner's; a baseline or bisect runs in the existing tree, or ask.
+- Never configure a build tree beyond the one the repository keeps for each configuration; a baseline
+  or bisect runs in one of them, or ask.
 
 ## Scratch
 
@@ -31,8 +32,9 @@ A session deletes every scratch file it created before it ends. Why: `references
 
 ## Files the task does not name
 
-- Create no note, plan, summary, report, backup or `_v2` copy; one file per purpose, overwritten.
-  Findings go in the reply, the backlog or a design topic.
+- Create no note, summary, report, backup or `_v2` copy; one file per purpose, overwritten.
+  Findings go in the reply, the backlog or a design topic. The one plan is `PLAN.md`, in
+  scratch while the work is open.
 - Run Python with `PYTHONDONTWRITEBYTECODE=1` and pytest with `-p no:cacheprovider`; leave no
   `__pycache__`, `.pytest_cache` or other tool cache in a tree.
 
@@ -46,6 +48,6 @@ environments; add no cache, virtual or conda environment unasked.
 ## Cleaning up
 
 - Delete what you created once done with it; never what you did not.
-- Before reporting finished, delete every file you created in scratch, measure the scratchpad
-  and state its size.
+- Before reporting finished, delete every file you created in scratch. Where you wrote any, measure
+  that one folder with one command and state its size.
 - List old session folders and caches found on disk, with sizes; deleting them waits.

@@ -1,12 +1,12 @@
 # Backlog format
 
-Read from the `documentation` skill before reading, writing or closing an entry of the backlog.
+Read this with the `backlog` skill before reading, writing or closing an entry.
 
 The backlog holds what is to be done, as one table of entries per area. An entry is work to
 build, fix or check, or a condition a reader can meet and act on: a defect that has a
 workaround, a limitation chosen on purpose, or a fault of the toolchain, a dependency or a
-sibling. It never holds finished work: the
-commit that closes an entry deletes it and writes its changelog line, and what works is in the
+sibling. It never holds finished work:
+`backlog close` deletes the entry and prints its changelog line, and what works is in the
 root README's `## Status`.
 
 ## The store
@@ -69,8 +69,8 @@ the acceptance is a run or a measurement.
 
 ## Priority and order
 
-The priorities, when each is chosen and when an entry of each is late are in the table of "Choosing
-a priority" in the `backlog` skill.
+The priorities, when each is chosen and when an entry of each is late are in "Priority" in the
+`backlog` skill.
 
 The order is computed, never kept by hand. `backlog next` gives an agent its work: the owner's
 pins first, then the ready entries by priority and age. The owner pins at most ten entries with
@@ -112,5 +112,4 @@ ago with those commits counted. The owner rules on that list as a whole: keep, r
 drop. An agent may propose the rulings; it never drops an entry on its own.
 
 The repository's check command runs `backlog check`, so a repository's checkers enforce
-every rule above that a tool can see. Whether an entry is still true is the fact check in
-`project-tools`.
+every rule above that a tool can see. Whether an entry is still true is `fact-check.md`.

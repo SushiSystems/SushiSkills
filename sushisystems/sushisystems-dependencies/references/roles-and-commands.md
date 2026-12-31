@@ -13,8 +13,8 @@ Read this when the detail of a role or a `hub` command is needed. The rules them
 
 | Command | Detail |
 | --- | --- |
-| `hub pins [--latest]` | Lists each module's pin of each dependency, SushiCore's range included |
-| `hub bump <name> <tag>` | Changes the pin in every module that depends on `<name>`; for `sushicore` it also syncs the shared tools; prints a pass or fail table |
+| `hub pins [--latest]` | Lists each module's pin of each dependency, and the lowest SushiCore release its CLI accepts |
+| `hub bump <name> <tag>` | Changes the pin in every module that depends on `<name>`; for `sushicore` it also moves `K_TOOLING_MINIMUM_VERSION`; prints a table with one row per module |
 | `hub pin <name> <version>` | Skips the dependency-order walk and the checks |
 
 ## Workspace checkouts take precedence

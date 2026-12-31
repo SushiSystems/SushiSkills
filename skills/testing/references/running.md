@@ -54,13 +54,14 @@ registers the cases of a program in shards, each shard one process running its s
 
 ## Proof of value
 
-- **Mutation testing of the diff** on host-compiled code: changed lines only, one mutant per line,
+- **Mutation testing of the diff**, when the owner asks for it, on host-compiled code: changed lines only, one mutant per line,
   logging and capacity hints skipped. A surviving mutant on a changed line is a review finding.
   Device code is reached through its host-callable functions. Python runs it on the diff as well.
-- **Coverage** of the diff is printed and measured nightly. It never gates: a coverage gate is met by
+- **Coverage** never gates: a coverage gate is met by
   tests that run code without asserting.
-- **Sanitizers** are oracles too: AddressSanitizer and UndefinedBehaviorSanitizer on `small` and
-  `medium` pre-merge on Linux, ThreadSanitizer nightly. A report is a failure, never suppressed
+- **Sanitizers** are oracles too. A report is a failure, never suppressed
   without an open backlog entry.
 - **Fuzz targets** for every reader of a file format or of untrusted input. The corpus replays as a
-  `small` test on every run; the fuzzer runs nightly, and each crash becomes a regression test.
+  `small` test on every run, and each crash the fuzzer finds becomes a regression test.
+
+Which of these runs at which stage is the continuous-integration skill's, where installed.

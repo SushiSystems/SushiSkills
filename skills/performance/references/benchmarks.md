@@ -17,6 +17,6 @@ different folders and run through different commands.
 ## Excuses
 
 - "This is obviously faster." → measure it.
-- "One run was enough." → one run cannot show its own noise; see `measurement.md`.
+- "One run was enough." → one process cannot show its own noise; see `measurement.md`.
 - "I measured in debug." → the build type used for shipping.
 - "While I was there I also optimised the neighbour function." → one change per measurement.

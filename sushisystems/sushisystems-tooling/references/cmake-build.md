@@ -19,12 +19,16 @@ headers or SYCL target wiring.
 | `sushi_sanitizers()` | Host-only sanitizer target with `-Xarch_host` wrapping on SYCL compilers |
 | `sushi_precompile_headers()` | Shared STL and extra precompiled headers (`REUSE_FROM` donor target per flag group, skipping `DEVICE_SOURCES`) |
 | `sushi_sycl_target()` | Per-source intel-llvm device compilation, separated host-header mode (no device link) and bounded device-link parallelism |
+| `sushi_unity_tests()` | Batches of host test units, with device sources left out |
+| `sushi_header_checks()` | One generated unit per public header, behind an option |
+| `sushi_vcpkg_disable_applocal()`, `sushi_vcpkg_deploy_runtime()` | One staging of the vcpkg runtime libraries per output directory |
+| `sushi_test_support()` | The include path of `tolerance.hpp` and the other shared test headers |
 | `sushi_tier_libraries()` | Tier shared libraries (`<prefix>_<tier>_tier`) and `SUSHI_WHOLE_ARCHIVE` on Windows |
 
 A project-specific CMake module holds only what belongs to that repository's own domain (such as
-layer tables or domain options). When a build-policy capability is needed by more than one
-repository (unity test batching, opt-in header-self-containment checks, single-pass vcpkg runtime
-deployment), add it to `sushicore/cmake/` once rather than copying it across repositories.
+layer tables or domain options). A build-policy capability that more than one repository needs is
+added to `sushicore/cmake/` once. The full list, with arguments, is SushiCore's
+`source/sushicore/cmake/README.md`.
 
 ## Measured SYCL and Windows toolchain constraints
 
@@ -58,7 +62,8 @@ deployment), add it to `sushicore/cmake/` once rather than copying it across rep
 - **One editable `sushicore` install.** Every repository's `CMakeCache.txt` launcher must point to
   the same `sushicore/build_gate.py`. Mixing an editable checkout with a stale `site-packages` wheel
   causes divergent gate behaviour across repositories.
-- **Provision `ccache` through `hub setup` and `hub doctor`.** `build_admission.py` wires `--cache`
+- **Install `ccache` on the machine.** No `setup` installs it; each module's `doctor` warns when it is
+  missing. `build_admission.py` wires `--cache`
   only when `ccache` is found on `PATH` or configured via `ccache_exe`; without `ccache` installed,
   every repository runs uncached.
 - **PowerShell CLI aliases.** Windows PowerShell binds `sl` to `Set-Location` and `sp` to

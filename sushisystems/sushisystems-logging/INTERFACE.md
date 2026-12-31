@@ -6,22 +6,31 @@ library. The `logging` skill holds the rules and `SKILL.md` beside this page say
 ## Values
 
 ```cpp
-enum class LogLevel : std::uint8_t { Trace = 0, Debug = 1, Info = 2, Warn = 3, Error = 4, Fatal = 5, Off = 6 };
-
-class LogProject
+enum class LogLevel : std::uint8_t
 {
-public:
-    constexpr LogProject(std::string_view name, std::string_view level_variable) noexcept;
-    constexpr std::string_view name() const noexcept;
-    constexpr std::string_view level_variable() const noexcept;
+    Trace = 0,
+    Debug = 1,
+    Info = 2,
+    Warn = 3,
+    Error = 4,
+    Fatal = 5,
+    Off = 6
 };
 
-class LogCategory
+class LogProject final
 {
-public:
-    constexpr LogCategory(LogProject project, std::string_view module) noexcept;
-    constexpr LogProject project() const noexcept;
-    constexpr std::string_view module() const noexcept;
+    public:
+        constexpr LogProject(std::string_view name, std::string_view level_variable) noexcept;
+        constexpr std::string_view name() const noexcept;
+        constexpr std::string_view level_variable() const noexcept;
+};
+
+class LogCategory final
+{
+    public:
+        constexpr LogCategory(LogProject project, std::string_view module) noexcept;
+        constexpr LogProject project() const noexcept;
+        constexpr std::string_view module() const noexcept;
 };
 
 constexpr LogCategory make_log_category(LogProject project, std::string_view module) noexcept;
@@ -89,13 +98,13 @@ Every view is valid only during the sink call.
 | `bool exchange_log_sink(LogSink&)` | Swaps the sink in and hands the old one back; false, changing nothing, from inside a sink |
 | `void set_log_synchronous(bool)` | `true` waits for the queue, then delivers each record on the calling thread |
 | `bool log_synchronous()` | Returns whether each record reaches the sink before its log call returns |
-| `void shut_down_logging() noexcept` | Stops the logger's thread and delivers the queue before it returns, waiting at most 2 s; a host calls it last in `main()` |
+| `void shut_down_logging() noexcept` | Stops the logger's thread and delivers the queue before it returns, waiting at most 2 s for the lock and 2 s for the thread; a later record is delivered on its calling thread. A host calls it last in `main()` |
 | `LogSink log_forward_sink()` | Returns a sink that enters another logger's record into this logger's queue |
 | `void log_at(LogLevel, LogCategory, const char* file, int line, std::string_view message)` | Writes one record at the given call site past both level gates, for a handler that reports a failure elsewhere, such as an assertion |
 | `using LogExecutor = Delegate<void(LogTask), 32>` | Runs the delivery of records in place of the logger's own thread |
 | `void set_log_executor(LogExecutor)` | Hands delivery to the executor; an empty one restores the logger's thread. FATAL, synchronous mode and exit still deliver on the calling thread |
 
-From v0.4.0 a test controls delivery and time without a thread or a clock of its own:
+A test controls delivery and time without a thread or a clock of its own:
 `ManualLogExecutor` (`SushiLog/log/log_manual.hpp`) holds each delivery task until `run_pending()`,
 `ScopedLogExecutor` (`SushiLog/log/log_executor.hpp`) installs one for a scope, and `ManualLogClock`
 gives records the time a test advances.

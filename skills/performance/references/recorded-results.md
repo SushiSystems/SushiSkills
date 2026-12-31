@@ -27,8 +27,8 @@ taken is in `measurement.md`; this file says what it takes to publish it.
 1. **Summary**: what is compared with what, and where the project leads and trails.
 2. **Reproduce**: the commands, and links to the raw files.
 3. **Test bed**: the environment of boundary 3.
-4. **Method**: sample counts, the timed region, the correctness check, the measured run-to-run
-   gap, and every difference between the two sides.
+4. **Method**: run and sample counts, the timed region, the correctness check, the interval on each
+   ratio, and every difference between the two sides.
 5. **Results**: one section per workload or family, each stating its input sizes, its unit and
    whether lower or higher is better.
 6. **Known gaps**: each case where the project trails, with the measured cause or the words "cause

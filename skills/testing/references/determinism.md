@@ -15,7 +15,7 @@ when a golden test fails. The rules are in `../SKILL.md`.
    case once, alone, and reports a pass on rerun as flaky; gating never retries. A flaky test is
    fixed the day it is seen, or quarantined with the owner's permission: it gains the `quarantined` label and a backlog entry whose
    detail file names the test, its owner and the date it is fixed by, as the backlog's format
-   says. A quarantined test still runs in every stage, its result reported and
+   says. A quarantined test runs nightly, its result reported and
    never gating; on its fix-by date it is fixed, or deleted with the owner's ruling.
 5. Tests run shuffled and in parallel. A test that passes only in one order, or alone, shares state
    with another and is a defect; each test builds its own fixture.
@@ -36,5 +36,4 @@ people wrote.
   make the test pass.
 - An approved update is its own commit: `test(scope): update the <name> golden`.
 
-The location of a test file is `TESTS.md` in `repository-layout`: the test tree mirrors the source. The
-mirror says where a test goes; it never requires a test file for each header.
+Where a test file goes is `TESTS.md` in `repository-layout`. The promises decide whether there is one.

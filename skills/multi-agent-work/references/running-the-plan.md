@@ -17,6 +17,10 @@ the columns `Job`, `Files`, `Waits on` and `Status`; the status is `todo`, `runn
 `failed`, and the orchestrator edits it. The tasks are rows of the plan; `AGENT_WORK.md` in
 `documentation` says which backlog entry serves the work and keeps what is left of it.
 
+The same file has a section `## State`, rewritten when a job ends: the owner's rulings in their words,
+the finished commits, what fails and with which message, and the next step. A session that lost its
+context continues from it. The file is deleted when the work closes.
+
 ## Parallel mode
 
 `python -m <library>.tools.routing.next_jobs PLAN.md --free N` prints the ids of up to `N` jobs that may

@@ -22,7 +22,7 @@ The steps are in `../SKILL.md`, "The agent". Added to them:
 - Read the time and mutation lines the test command prints.
 - List the added tests from the diff, never from
   memory.
-- The `large` suites to run are those of the module you changed, with a filter.
+- Name the filter for the `large` suites of the module you changed; the owner starts them.
 
 ## Bug fix order
 
@@ -44,4 +44,4 @@ the module's tests, not before the fix, so it is not seen failing first.
 - "It passed on the second run." → it is flaky; fix or quarantine.
 - "No device here, so the test counts as passing." → skipped.
 - "The golden is outdated anyway, I regenerated it." → report and stop.
-- "I will run all the large tests to be sure." → the large suites of the module you changed, with a filter.
+- "I will run all the large tests to be sure." → the owner starts them; name the filter for the module you changed.

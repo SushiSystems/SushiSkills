@@ -1,12 +1,12 @@
 # Make SushiSkills great again
 
-**Status:** Open — audited twice; three questions wait for the owner, and the phase table says what is built
+**Status:** Open — audited twice, decisions final; the phase table says what is built
 **About:** Fixes every contradiction, engineering fault and layering leak in SushiSkills and sets up how it takes in a lesson and stays true.
 **Modules:** none
 
 ## Problem
 
-SushiSkills records what Sushi Systems has learned, so that the same mistake is not made twice. An audit of its 40 skills, of `claude/` and of the repository's own files found 60 faults, listed with their files in the [problem catalog](PROBLEM_CATALOG.md). A [second audit](SECOND_AUDIT.md) by six independent readers found 100 more, in the skills, the template's tools and the benchmark. They come from ten causes:
+SushiSkills records what Sushi Systems has learned, so that the same mistake is not made twice. An audit of its 40 skills, of `claude/` and of the repository's own files found 60 faults, listed with their files in the [problem catalog](PROBLEM_CATALOG.md). A [second audit](SECOND_AUDIT.md) by six independent readers found 103 more, in the skills, the template's tools and the benchmark. They come from ten causes:
 
 1. **More is loaded than helps (S1).** A C++ test task loaded seven skills. In the one benchmark that counts them, tasks with four or more attached gained about half as much as tasks with one to three.
 2. **The split into doctrine and company replaced words only (S2).** CMake, GoogleTest, one harness and the logger's C++ types stayed in skills meant for any language.
@@ -37,6 +37,9 @@ Correct each fault in the one file that owns its subject, let each language spea
 8. Close the ten gaps G1 to G10.
 9. Merge as few skills as possible, and none unless the evidence asks for it. The evidence speaks against merging, so none is merged. The aim of two or three skills on a task has a source and stays, reached by loading less.
 10. The plan runs inline, in one session.
+11. The seven work folders under `docs/agent/` stay as they are, and nothing of theirs is entered in the backlog.
+12. The scripts of `tools/repository/` and `tools/provision/` have tests, since they write and delete files outside this repository. The ruling of 2026-12-05 holds for everything else here.
+13. Three sentences are made clear: a file that also holds another session's edits waits (`git-workflow`); one build permission lasts until that build passes (`build-throughput`); `release` is a scope beside `deps` (`commits`).
 
 ### The decisions
 
@@ -79,20 +82,16 @@ The pages above hold the structure. The order of the phases follows two rules. W
 | Id | Phase | State |
 | --- | --- | --- |
 | 1 | Delete the packs that are not engineering, with every reference to them | built |
-| 2 | Bring each doctrine and company skill to its final text in one pass | planned |
+| 2 | Bring each doctrine and company skill to its final text in one pass | building |
 | 3 | Fill the eight slots of C++, Python, Rust, TypeScript and C# in their own idiom, and write the section on kernels | planned |
 | 4 | Write the root skill again, with the reminder hook, the dispatch block, the lesson intake and every citation of a rule number | planned |
 | 5 | Bring the shared checks, the approval of a backlog entry, the Rust layout and the conformance rows into sushicore | planned |
 | 6 | Correct the template's tools and the init script, fill the same rows there, and replace its AGENTS.md and CLAUDE.md | planned |
 | 7 | Add the registry and the repository's own checks | planned |
 | 8 | Repair the benchmark, then measure the commits before and after phase 4 beside each other, with trigger queries added | planned |
-| 9 | Reconcile DOCTRINE_SPLIT and SKILLS, close the old work folders, and release sushicore and SushiSkills | planned |
+| 9 | Reconcile DOCTRINE_SPLIT and SKILLS, and release sushicore and SushiSkills | planned |
 | 10 | Move the repositories to the new release in tier order | planned |
 
 ## Open questions
 
-Each waits for the owner. Nothing in phases 1 to 5 depends on them, except the two sentences of the third.
-
-1. **The seven work folders under `docs/agent/` (B18).** All say Open; the owner paused one on 2026-11-10, and the licence drafts for closed products wait for a lawyer. Recommended: enter in the backlog what is still wanted (test shards in the C++ repositories, the 600 s limit, J14 of the industrial tests, decisions D5 and D8 of the documentation work, the licence drafts), then delete the folders.
-2. **Tests for the init and link scripts (T18).** The ruling of 2026-12-05 keeps tests out of a repository of skills. These two scripts write and delete files in other repositories, and one deleted a file outside its target. Recommended: tests for `tools/repository/` and `tools/provision/` only.
-3. **Three sentences in the owner's own skills, unclear and not wrong.** `git-workflow`: `git commit -o <path>` takes the whole file, another session's edits included, against "only your own hunks"; recommended: a file with someone else's edits waits. `build-throughput`, boundary 9: "one run, a rerun included" against "lapses after its run"; recommended: the permission lasts until that build passes. `commits`: name `release` beside `deps` as a scope.
+None.

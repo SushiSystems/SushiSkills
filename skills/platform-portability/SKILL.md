@@ -12,7 +12,8 @@ and the excuses.
 ## Where platform code goes
 
 1. `#ifdef _WIN32`, `#ifdef __linux__` and the checks for any other platform appear only in
-   the platform module or in adapter files `<name>_windows.cpp`, `<name>_linux.cpp`.
+   the platform module or in adapter files `<name>_windows.cpp`, `<name>_linux.cpp`. The one header
+   that defines the export macro is the exception.
 2. Every other module calls the platform module's interface and has no platform checks.
 3. A new platform adds adapter files, never branches in shared code.
 
@@ -20,13 +21,15 @@ and the excuses.
 
 - Every exported symbol carries `<PREFIX>_API`, defined once per library.
 - Default symbol visibility is hidden everywhere; only `<PREFIX>_API` symbols export.
-- The DLL and shared-object search path is set by the project CLI, never by copying binaries
-  together by hand or running from the build system.
+- During development the project CLI sets the DLL and shared-object search path, never a hand copy
+  or a run from the build system. The build stages runtime libraries as `build-throughput` says.
 
 ## Paths and text
 
 - Paths are `std::filesystem::path`, `pathlib.Path` or `node:path`; no hand-written separators
   or string concatenation.
+- A C++ path goes to a file call as the `path` itself. `path::string()` converts to the machine's code
+  page on Windows and loses characters; text for people or files comes from `generic_u8string()`.
 - Paths shown to people or written to files use forward slashes.
 - Text files are UTF-8, LF, pinned by `.gitattributes`; only `.bat`, `.cmd` and `.ps1` are CRLF.
 - File names are compared case-sensitively, even on Windows.

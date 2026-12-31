@@ -7,11 +7,10 @@ knows nothing of the project has, and everything else is a link into `docs/`. It
 
 1. `# <Project>`, then one sentence: what it is and who it is for. Two CI or licence badges at
    most, on the line under the title.
-2. The smallest real use: for a library, code under the example rule of "Size and one location" in
-   `SKILL.md`; for a tool, the commands a user types.
-3. `## Build`: the commands that build and test it, one block.
-4. `## Status`: what works and what does not yet, in a few lines, linking
-   `docs/backlog/README.md`.
+2. The smallest real use: for a library, code under the example rule of `manual.md`, "Duplicated passages, examples, dashes"; for a tool, the commands a user types.
+3. `## Build`: the commands that build and test it, one block; in a repository with a workspace tool,
+   one part for each way to install it.
+4. `## Status`: what works and what does not yet, in a few lines, linking the backlog page.
 5. `## Benchmarks`, only where the repository records measured results in
    `docs/reference/BENCHMARKS.md`: one line naming the machine, the date, the build and the
    baseline, or saying which of them the page leaves unrecorded; a table of at most eight rows

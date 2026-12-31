@@ -15,11 +15,13 @@ decision; an internal one is yours.
 2. **Ports with in-memory adapters.** Every outside dependency is reached through an interface the
    module owns, with a host or in-memory implementation beside the real one: clock, random seed, file
    system or stream, executor, transport, device queue, logger and profiler sink. Both pass the same
-   contract tests. The in-memory one is the fake every other module's tests use; nobody mocks it.
+   contract tests. The in-memory one is the fake every other module's tests use; nobody mocks it. It
+   belongs to the port's module and lies beside that module's tests, in a target only tests link; it
+   ships only when the product itself runs on it.
    The contract tests are one typed or parametrised suite, `<Port>Contract`, in the test file of the
    port's own module, instantiated once per implementation: `small` for the in-memory one, the size
-   its boundary needs for the real one. Only the adapter ships in the module; case tables, builders
-   and fixtures are under `tests/support/` in a target only the tests link.
+   its boundary needs for the real one. Where shared builders and fixtures go: `TESTS.md` in
+   `repository-layout`.
 3. **Kernels call host-callable functions.** The arithmetic and index math of a device kernel is a
    function compiled for host and device. Small tests call it on the host; one medium test per kernel
    family checks the launch against the host reference.
@@ -34,4 +36,5 @@ decision; an internal one is yours.
    proved by advancing the clock and asserting, never by sleeping.
 
 Mocks are for an out-of-process dependency the repository does not own, in the test of the adapter
-that reaches it. Everything else uses the real code or its in-memory port.
+that reaches it. Everything else uses the real code or its in-memory port. One fault that the port's
+fake cannot produce, such as a full disk, may come from a stub in the test that needs it.

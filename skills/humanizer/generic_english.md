@@ -107,14 +107,14 @@ These survive any vocabulary substitution, so they matter more than the word lis
   stated. Otherwise stop at the last substantive sentence. Never "Let me know if you'd like me
   to expand on this" in a document.
 - **Uncertainty is asymmetric.** Assert what you verified. Name what you did not, once, where it
-  applies, with what would resolve it: "Not measured on the 3080 Ti; the golden run would settle
+  applies, with what would resolve it: "Not measured on a discrete GPU; the golden run would settle
   it." Diffuse qualifiers on every sentence read as evasion; confident claims about things
   unchecked read as lying. Both are wrong.
 - **No praise of the question**, no thanks for asking, no "excellent point".
 
 ## Punctuation
 
-- **Em dash.** Human density is roughly 1–3 per thousand words; ChatGPT runs 8–15. The tell is
+- **Em dash.** A page of a repository has none (`documentation`). In an essay or an article, human density is roughly 1–3 per thousand words; ChatGPT runs 8–15. The tell is
   not the mark but its repeated function: the appended hedge ("good approach — though limited")
   and the appended second clause ("does A — and also B"). Repair with a comma, a full stop, a
   parenthesis or a restructure. For a short piece the page count is useless; use this instead:
@@ -135,27 +135,17 @@ These survive any vocabulary substitution, so they matter more than the word lis
 
 ## Record types
 
-**Commit message** (Beams; Linux kernel). Subject line ≤ 50 characters, imperative, capitalised,
-no trailing full stop; it must complete "If applied, this commit will ___". Blank line. Body
-wrapped at 72, saying what and why, never how; the diff says how. One problem per commit. A
-performance claim carries its number and its trade-off. The kernel's phrasing rule: write "as
-if giving orders to the codebase", so `make xyzzy do frotz`, never `this patch makes`.
+**Commit message.** Its shape is the `commits` skill's. The body says what changed and why, never how;
+the diff says how. A performance claim carries its number and its cost.
 
 **PR description.** What changed; why it had to; what the reviewer should look at hardest; how
 it was verified (the actual command, the actual output); what is knowingly left undone. State the
 last item honestly: a reviewer reads it to decide what to check.
 
-**API doc comment** (Go, Rust). A complete sentence beginning with the symbol's own name:
-`Quote returns a double-quoted literal representing s.` "Reports whether", not "returns true
-if". State errors, panics and the invariants the caller upholds, in their own sections, at the
-place they bind. An example shows why you would call it, not that it can be called.
+**Comment in source.** `source-comments` and the language's pack hold its form.
 
-**Architecture decision record** (Nygard). Title is an imperative verb phrase ("Choose Postgres
-for the ledger"). Context, decision, consequences. One decision per record. Append-only, dated;
-supersede rather than edit, because the value is what was believed at the time.
-
-**Design note / architecture chapter.** Declarative present tense. The tree as it is. Name the
-type, the file, the number. History goes to the changelog.
+**Design document, manual page.** `documentation` holds its sections and where a decision is written.
+Declarative present tense: name the type, the file, the number.
 
 **Chat reply.** Answer first. Register looser, rules identical. Length proportional to the
 question.

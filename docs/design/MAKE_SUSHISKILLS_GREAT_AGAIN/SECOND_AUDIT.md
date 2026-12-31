@@ -2,7 +2,7 @@
 
 What six independent readers and my own runs found on 2026-12-31, after the first draft of the [catalog](PROBLEM_CATALOG.md) was settled, with the decision and the phase for each. The faults of this topic's own pages were corrected in place. **Seen** says how a fault was confirmed: `run` means it was triggered, `source` that the tool's or the standard's documentation was read, `read` that both sentences stand in the files, `reported` that a reader proved it from the code and nobody has triggered it yet. A `reported` fault is triggered before it is corrected.
 
-## Contradictions (X25 to X58)
+## Contradictions (X25 to X61)
 
 | ID | Where | Fault | Seen | Phase | Decision |
 | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | X36 | `model-routing`, `multi-agent-work` | A failed test starts escalation, tests run once at the end, and the ladder has no last step | read | 2 | Checkers and the review of the diff give the signal. After the last allowed step: stop and ask |
 | X37 | `model-routing/references/rationale.md`, `AGENT_WORK.md`, `multi-agent-work` | Design is never dispatched, and a worker returns its design | read | 2 | Never dispatched; the other sentences go |
 | X38 | `storage-discipline`, `build-throughput` | A second build tree is forbidden, and each configuration has its own | read | 2 | `storage-discipline` forbids a tree beyond those `build-throughput` names |
-| X39 | `repository-layout/TESTS.md`, `testing/references/architecture.md` | Shared test code has two homes | read | 2 | Used by one module: its `tests/support/`. Used by several: an internal module |
+| X39 | `repository-layout/TESTS.md`, `testing/references/architecture.md` | Shared test code has two homes | read | 2 | Four steps in one place: a port's fake beside the port's tests, a helper of one owner in that owner's folder, a helper of several in `tests/support/`, code with promises of its own as an internal module |
 | X40 | `backlog`, `AGENT_WORK.md`, `commits` | The close runs apart from the commit that must hold its changelog line | read | 2 | Close first; its line goes into the commit |
 | X41 | `template/base/AGENTS.md`, `backlog` | The template orders an entry the skill allows only with permission | read | 6 | It points to `backlog` step 4 |
 | X42 | `design`, `AGENT_WORK.md` | The topic map must be read and must not be | read | 2 | Through the design command; the map only where there is none |
@@ -40,6 +40,9 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | X56 | `dependencies` | Rejects any SDK that restricts redistribution, which is CUDA and most Unity packs | read | 2 | An SDK the build needs is apart from one that ships. What ships keeps the rule; the other is the owner's decision per package |
 | X57 | `documentation` | The root README needs a `Describes:` line its fixed shape has no place for, and a link that breaks where the backlog is one page | read | 2 | It is exempt, and links "the backlog page" |
 | X58 | `sushiskills` | Nothing says what continues when the owner does not answer | read | 4 | Finish what does not depend on the answer; report the rest as open |
+| X59 | `git-workflow` | "Only your own hunks", with a command that takes the whole file | source | 2 | The owner's ruling: a file that also holds another session's edits waits |
+| X60 | `build-throughput` | A single permission covers a rerun, and lapses after its run | read | 2 | The owner's ruling: it lasts until that build passes |
+| X61 | `commits` | `deps` is the one other scope, beside the example `chore(release)` | read | 2 | The owner's ruling: `release` is named |
 
 ## Engineering faults (E13 to E40)
 
@@ -67,7 +70,7 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | E32 | `typescript-code-style` | `strict`, floating promises and unchecked parsed JSON are not mentioned | source | 3 | `strict`, `no-floating-promises`, parsed data is `unknown` until validated |
 | E33 | `unity-project-layout` | C# has names and folders only | read | 3 | Its slots add destroyed objects, event unsubscription, native memory, `async void` and exceptions |
 | E34 | `api-stability` | The list of binary breaks names layout and signature only | source | 2 | Adds virtual functions, base classes, enumerator values and inline bodies |
-| E35 | `platform-portability` | `path::string()` on Windows converts to the code page and may lose characters | reported | 2 | Pass the `path`; text for people or files comes from the UTF-8 call |
+| E35 | `platform-portability` | `path::string()` on Windows converts to the code page and may lose characters (WG21 P2319) | source | 2 | Pass the `path`; text for people or files comes from the UTF-8 call |
 | E36 | `python-code-style` | "Costs nothing when the level is disabled" is false: the arguments are evaluated | run | 3 | Formatting is skipped; a costly argument is guarded |
 | E37 | `python-code-style` | Nothing on resources, subprocesses or unsafe loaders | read | 3 | `with`, a limit on each subprocess, no `shell=True` on outside text, no `pickle` or `yaml.load` on outside data |
 | E38 | `api-stability` | The deprecation warning blames the library | source | 2 | `stacklevel=2` |
@@ -81,14 +84,14 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | B15 | sushistack `services/bump.py` | `hub bump` runs `tools/check_all.py`, which no repository has, and reports success unchecked | read | 10 | Runs `python -m sushicore.tools check .`; until then the page says to run it by hand |
 | B16 | `checkers.md`, `checker-contract.md` | Name `check_backlog_trailer`, which does not exist, and miss `check_unlinked` and `check_sushicore_pin` | read | 2 | Corrected |
 | B17 | `shared_settings.py`, `ci.yml` | The minimum is 0.26.0 and every CLI needs 0.32.4, so CI checks this repository with an older set | read | 5, 7 | The minimum is read from the repository's `cli/pyproject.toml`; the pin in CI is raised with the sushicore release |
-| B18 | `docs/agent/` | All seven work folders say Open, and the backlog is empty | read | 9 | The owner's decision, see [Open questions](README.md#open-questions) |
+| B18 | `docs/agent/` | All seven work folders say Open, and the backlog is empty | read | none | The owner's ruling: the folders stay as they are |
 | B19 | `CLAUDE_TEMPLATE.md` | `sl` and `sp` are PowerShell's own `Set-Location` and `Set-ItemProperty` | run | 6 | Those two repositories get the `python -m sushicore.backlog` form |
 | B20 | `settings_sync.py` | Does not see a constant bound by an import and would append it twice | reported | 5 | Parsed with `ast` |
-| B21 | `cmake-build.md` | Names a command that does not exist, and asks for three parts that already ship | reported | 2 | Corrected |
+| B21 | `cmake-build.md` | Names a command that does not exist, and asks for three parts that already ship | read | 2 | Corrected |
 | B22 | `terms.txt`, `sushisystems-logging` | The lists of products and of logger projects miss SushiSYCL, SushiProfiler, SushiWeb and others | read | 2 | Completed |
 | B23 | `docs/CONTRIBUTING.md`, `GLOSSARY.md`, `NOTICE.md`, `README.md`, `docs/README.md`, `DOCUMENTATION_STYLE_GUIDE.md`, the two `DOCTRINE_SPLIT` pages, `survey.md`, `roles-and-commands.md`, `INTERFACE.md`, `sushisystems-licence` | Sentences about places, versions and definitions that are false today | read | 2, 9 | Each corrected from its source |
 | B24 | `claude/hooks/remind_doctrine.py` | Nothing runs its `check`, so a stale reminder stays | read | 7 | The check command runs it |
-| B25 | `test-shape.md`, `root.md`, `TESTS.md`, `rationale.md`, `tree.md`, `elements-and-checking.md`, `commits` | Pointers to a list, a section or a table that is elsewhere or gone | read | 2 | Corrected; in `commits` only with the owner's word |
+| B25 | `test-shape.md`, `root.md`, `TESTS.md`, `rationale.md`, `tree.md`, `elements-and-checking.md`, `commits` | Pointers to a list, a section or a table that is elsewhere or gone | read | 2 | Corrected |
 | B26 | `generic_turkish.md` and its sources | "Dahası" is banned and recommended; three source numbers are used twice | read | 2 | Banned; renumbered |
 
 ## Tools and template (T1 to T18)
@@ -112,7 +115,7 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | T15 | template `store.py`, `queries.py`, `edits.py`, `check_docs_layout.py` | Rows after a blank line are ignored, a source with a space is cut, links are parsed in two places | reported | 6 | Corrected; one reader of Markdown |
 | T16 | `tools/provision/link_skills.py` | `Path.is_junction` needs Python 3.12 and the floor is 3.11 | read | 7 | Guarded |
 | T17 | `init_repository.py` | `--update --ci` and `--update --lang` report success and add nothing; language files cite a `LICENSE` that is not there | reported | 6 | Refused with a message; the line is rewritten |
-| T18 | `tools/repository/`, `tools/provision/` | The code that overwrites and deletes files in other repositories has no test | read | 6 | See [Open questions](README.md#open-questions) |
+| T18 | `tools/repository/`, `tools/provision/` | The code that overwrites and deletes files in other repositories has no test | read | 6, 7 | The owner's ruling: these two folders have tests |
 
 ## The benchmark (M1 to M8)
 

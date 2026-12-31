@@ -25,9 +25,10 @@ The block in C++, Python, shell and CMake, ready to copy: `references/blocks.md`
 
 ## The writer
 
-`tools/licensing/write_license_block.py` writes the block, and `check_source_comments.py` checks it.
-A repository ported from third-party code keeps the upstream copyright line and licence name inside
-the block, below its copyright line; see the `sushisystems-dependencies` skill.
+`python -m sushicore.tools.licensing.write_license_block` writes the block, and
+`python -m sushicore.tools.documentation.check_source_comments` checks it. A file ported from
+third-party code keeps the upstream copyright line and licence name inside the block, below the
+licence text; pass them as `--upstream PATH=LINE;LINE`. `NOTICE.md` lists the file (`dependencies`).
 
 ## In a page or a site
 

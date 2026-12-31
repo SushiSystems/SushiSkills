@@ -53,7 +53,7 @@ Never written. The rework of an old suite deletes or rewrites each one it meets.
 | A `small` test that reaches what its size forbids | a device queue in `Small_` |
 | A private header, a `Detail::` symbol or a `_private` name | `#include ".../source/x.hpp"` |
 | Control flow in a test body, outside a row table | `if (device) { EXPECT_... }` |
-| A mock, stub or replacement of a type or function the repository owns, made by the test or by a fixture it uses, including a fixture closure that implements a port by hand | mocking the module's own class, patching its own `run_tests` |
+| A mock, stub or replacement of a type or function the repository owns, made by the test or by a fixture it uses, including a fixture closure that implements a port by hand; the one stub `architecture.md` allows is no such replacement | mocking the module's own class, patching its own `run_tests` |
 | A test of trivial code: a getter, a default value, a constant, a log category, a version string | `EXPECT_EQ(kCategory, "Blas")` |
 | A change detector: asserting how the code works rather than what it promises | asserting the order of internal calls |
 | An expected value pasted from the code's current output | a golden array nobody derived |
@@ -61,11 +61,8 @@ Never written. The rework of an old suite deletes or rewrites each one it meets.
 
 A value of a plain data type built by hand is not a stand-in; a builder named for it is preferred. A
 `static_assert` check is not a test: it is in a compile-only translation unit, `compile_<name>.cpp`
-beside the unit's test file, that the build compiles and the test runner never lists. A header with no
-runtime promise has that file in place of a test file.
+beside the unit's test file, that the build compiles and the test runner never lists.
 
 An expected value pasted from current output is allowed only in a test whose suite opens with
 `Characterization_`, written to pin behaviour before a refactor, with a backlog entry that removes it. In
 C++ its size follows the word: `Characterization_Medium_ThreadExit`.
-
-The forbidden kinds are listed in `../SKILL.md`.

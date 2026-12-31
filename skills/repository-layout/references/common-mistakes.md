@@ -5,7 +5,7 @@ Read this when a file seems to have no obvious location, or when reviewing where
 | Mistake | Fix |
 | --- | --- |
 | A `utils/` or `common/` module | Name the responsibility; split it by what each part does |
-| A `testing/` or `test_support/` module for shared test code | The same: `test_runner`, `fake_audio_device`, each in the tier of what it depends on |
+| A `testing/` or `test_support/` module for shared test code | The order in `TESTS.md`: beside the port's tests, the owner's folder, `tests/support/` |
 | A `utils.hpp` header | The same: one header per responsibility, each in the lowest module that uses it |
 | Two modules of one tier sharing a header of one of them | Move the header down a tier, into a module both depend on |
 | Test data beside the source | `tests/<owner>/fixtures/<name>/` |

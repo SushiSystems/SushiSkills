@@ -39,7 +39,8 @@ The license block, a blank line, then the `@file` block:
 
 ## Symbol blocks
 
-Blocks go on namespaces, types, functions, members and enumerators.
+Blocks go on public namespaces, types, functions, members and enumerators, and on a private one whose
+name leaves a unit, a range, an owner or a condition unsaid.
 
 ```cpp
 /**
@@ -49,7 +50,7 @@ Blocks go on namespaces, types, functions, members and enumerators.
  */
 void step(double seconds);
 
-/// @brief Bodies registered since the last finalize().
+/// @brief Bodies registered since the last finalize(); a step never reads them.
 std::vector<RigidBody> pending_bodies_;
 
 enum class WaveReadStatus : std::uint8_t
@@ -71,6 +72,16 @@ A `//` comment is one line, alone, stating an invariant the code relies on.
 auto it = std::lower_bound(bodies_.begin(), bodies_.end(), id);
 ```
 
+An invariant that needs more than a line is in the block of the function:
+
+```cpp
+/**
+ * @brief Hands the finished frame to the presenter.
+ * @pre queue_mutex_ is taken before frame_mutex_, here and in every other function that needs both.
+ */
+void publish(Frame frame);
+```
+
 ## Forbidden in source
 
 Separator lines are `-----`, `=====` and `*****`. History is wording such as "previously", "was
@@ -78,14 +89,13 @@ changed" or "fixed in". Commented-out code is deleted; git history keeps it.
 
 ## Python
 
-The license block is five `#` lines with no box: the file name, the project and its address, the
-copyright line of the box, and two licence lines.
+The license block is four `#` lines with no box: the file name, the project and its address, the
+copyright line of the box, and the licence line. Rust carries the same four with `//`.
 
 ```python
 # graph.py
 # <Project> - <repository URL>
 # Copyright (c) <year>-present <holder>
-# <licence line>
 # <licence line>
 """Builds the task graph from a module manifest."""
 ```

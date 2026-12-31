@@ -15,19 +15,19 @@ for state, since it can be stale.
 
 1. **Start.** The owner's task first; with none, take the next entry by priority and age. With a
    task, check whether an entry covers it.
-2. **Before changing a file**, read the open entries on it; they are yours to close.
+2. **Before changing a file**, read the open entries on it, and close those your change finishes.
 3. **The change opens something up.** A defect, a missing check, a caller to move, a page gone
    false: in the change's own code or in files it touches, it is part of the change. Finish it now,
    unless a public surface would change (`sushiskills`, boundary 2).
    When that follow-up is larger than the task, ask the owner in one line before going on.
 4. **What the change cannot finish** is a decision of the owner's, a fault in another repository or
-   a toolchain, or a defect in code the change does not touch. `P0` and `P1` you enter yourself,
+   a toolchain, or a defect in code the change does not touch. Work the owner planned is entered with
+   the owner's priority. `P0` and `P1` you enter yourself,
    naming what makes them so. `P2` and `P3` you enter only with the owner's permission, which the
    add command asks for where the repository has one. Without it, say the finding in your reply
    and write no entry. A skill that asks for an entry means this step.
-5. **Finish.** Close the entry with the backlog's close command, which prints its changelog
-   line. A commit does not wait on it: committing finished work needs no entry and no backlog
-   state, and the close runs on its own.
+5. **Finish.** Close the entry first: the close command prints its changelog line, which goes into
+   the commit. Work that no entry covers is committed without one.
 
 With several agents, each reports "Backlog findings"; the one that dispatched them finishes each in
 the change, or handles it by step 4.

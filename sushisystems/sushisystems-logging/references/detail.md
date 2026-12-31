@@ -6,9 +6,9 @@ the types and calls are in `../INTERFACE.md`.
 ## Projects
 
 ```cpp
-inline constexpr Logging::LogProject K_SUSHIENGINE_LOG_PROJECT{"sushiengine", "SE_LOG_LEVEL"};
-inline constexpr Logging::LogCategory K_ECS_LOG_CATEGORY =
-    Logging::make_log_category(K_SUSHIENGINE_LOG_PROJECT, "ecs");
+inline constexpr SushiLog::LogProject K_SUSHIENGINE_LOG_PROJECT{"sushiengine", "SE_LOG_LEVEL"};
+inline constexpr SushiLog::LogCategory K_ECS_LOG_CATEGORY =
+    SushiLog::make_log_category(K_SUSHIENGINE_LOG_PROJECT, "ecs");
 ```
 
 Source: not compiled

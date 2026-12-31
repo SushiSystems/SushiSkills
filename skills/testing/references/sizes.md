@@ -9,9 +9,9 @@ A size is what a test may touch. Time follows from it; it does not define it.
 
 | Size | May touch | Never | Timeout | Runs |
 | --- | --- | --- | --- | --- |
-| `small` | the memory of its own process, one thread, an injected clock and seed | a device, a file, a socket, a thread, a sleep, the environment, the real clock, a process-wide instance | 1 s | every build, pre-merge |
+| `small` | the memory of its own process, one thread, an injected clock and seed | a device, a file, a socket, a thread, a sleep, the environment, the real clock, a process-wide instance | 1 s | pre-merge |
 | `medium` | one machine: the device the test program made once, a per-test temporary folder, localhost, threads, a software device | making a device, queue or runtime, a sleep, the network beyond localhost, state remaining after the test ends | 10 s | pre-merge |
-| `large` | anything, including whole scenes and real hardware at scale | — | 120 s | the owner's machine before a release, on no CI runner |
+| `large` | anything, including whole scenes, scale and speed on real hardware | — | 120 s | the owner's machine before a release, on no CI runner |
 
 A process-wide instance has one exception in a `small` test: a scoped in-memory sink the test installs on
 the process-wide logger and that puts the old sink back on exit. The tests of one program run one at a
@@ -23,7 +23,8 @@ size's timeout times the number of cases in it. "Budgets" in `../SKILL.md` holds
 held to.
 
 **A medium test checks a boundary:** that a kernel matches its host reference, that an adapter writes
-the bytes its port promises, that two threads hand a value over. Logic behind the boundary is tested
+the bytes its port promises, that two threads hand a value over. The device is software in CI and real on the owner's machine;
+the test and its size stay the same. Logic behind the boundary is tested
 `small`. A medium test that would pass with the device replaced by its host implementation is a small
 test in the wrong place.
 
@@ -53,7 +54,8 @@ mostly `medium` holds logic that only a device, a file or a thread can reach, so
 is checked on the slowest, flakiest path; the reading shows where a seam is missing. It is never
 fixed by adding, splitting or relabelling tests. Work is accepted on what it proves: the logic it
 touched runs in tests that reach no file, process, clock or device, each test file keeps the
-boundary in one `medium` class, and the mutants on its changed lines are killed.
+boundary in one `medium` class, and, where the owner asked for a mutation run, the mutants on its
+changed lines are killed.
 
 ### Where the size is written
 
@@ -63,7 +65,7 @@ boundary in one `medium` class, and the mutants on its changed lines are killed.
 | Python | `pytest.mark.small`, `medium` or `large` on the test's class, or as `pytestmark` on its file; a `unittest` file that must run without pytest, such as a checker test, sets `K_TEST_SIZE = "small"` at file level, or as a class attribute on the test class, which overrides the file's |
 | TypeScript | The `describe` block's name opens with `small:`, `medium:` or `large:` |
 | Rust | The test function's name opens with `small_`, `medium_` or `large_`: `fn small_rejects_a_negative_extent()` |
-| C# (NUnit, Unity) | `[Category("small")]`, `"medium"` or `"large"` on the fixture class; a GameObject made and destroyed in an EditMode test is `small`, and a `[UnityTest]`, a yielded frame or a test that loads a scene is at least `medium` |
+| C# (NUnit) | `[Category("small")]`, `"medium"` or `"large"` on the fixture class; a GameObject made and destroyed in an EditMode test is `small`, and a `[UnityTest]`, a yielded frame or a test that loads a scene is at least `medium` |
 
 Where a repository wires sizes into its build or test runner, as this paragraph describes, the
 size is read from there and sets the label and the timeout; elsewhere it is read by the reviewer.

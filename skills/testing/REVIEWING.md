@@ -109,7 +109,7 @@ order, and the first answer that gives a verdict ends the review of that test.
 
 | # | Question | If the answer is | Verdict |
 | --- | --- | --- | --- |
-| 1 | Is it one of the forbidden kinds of `SKILL.md`? | yes, and its promise is tested elsewhere or it states none | **delete**, naming the kind |
+| 1 | Is it one of the forbidden kinds of `references/test-shape.md`? | yes, and its promise is tested elsewhere or it states none | **delete**, naming the kind |
 | | | yes, and it is the only test of a real promise, or the copy in the unit's own test file | **rewrite**, naming the kind |
 | 2 | Would it fail if its promise broke? | no | **delete**, or **rewrite** when its promise has no other test |
 | 3 | Can its promise be said as one sentence from the name and body? | no, there is none | **delete** |
@@ -145,5 +145,6 @@ A worker applies the verdicts. A deletion records its question and reason, as `r
 Studies find that people judging the same tests disagree about half the time, so agreement is
 measured, not assumed. Before a repository's review starts, two reviewers who see only this page and
 `SKILL.md` give verdicts on the same sample of its tests, at least twenty from different modules.
-Each test where the two verdicts differ is read against this page: the page is made clear where it
-allowed both answers, and the sample is run again until the verdicts agree.
+Each test where the two verdicts differ is read against this page. Where the page allowed both
+answers, it is made clear and the sample is judged once more. What still differs after that second
+round is ruled by the owner.

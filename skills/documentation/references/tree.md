@@ -28,5 +28,5 @@ content.
 
 ## Names
 
-- Files: `UPPER_SNAKE_CASE.md`. Work folders: `YYYY_MM_DD_UPPER_SNAKE_CASE`.
+- Files: `UPPER_SNAKE_CASE.md`.
 - Every link and cited path resolves. Example paths are in code spans, never live links.

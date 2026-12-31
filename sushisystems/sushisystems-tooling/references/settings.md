@@ -17,4 +17,5 @@ what each constant does.
 | `K_MODULE_DEPENDENCY_FILE` | `"cli/sushistack.deps.toml"` |
 | `K_MODULE_HEADINGS` | `("## Standalone", "## With SushiHub")` |
 | `K_MODULE_WORKSPACE_READ` | the pattern of the hub commands, `SUSHISTACK_HOME`, `.sushistack` and `workspace.toml` |
+| `K_TEST_TIMES` | the seconds a `small`, a `medium` and a `large` test and a pre-merge run may take, as "Budgets" in `testing` gives them |
 | `K_LOGGER_NAMESPACE`, `K_LOGGER_C_PREFIX`, `K_LOGGER_MACRO_PREFIX` | `"SushiLog"`, `"sl_"`, `"SL"` in every repository except SushiLog, the one whose manifest gives `name = "sushilog"`; the settings run writes none of the three there |

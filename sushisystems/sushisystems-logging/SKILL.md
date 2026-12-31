@@ -17,8 +17,9 @@ holds the types and calls.
 - The formatter is `SushiLog::text` (`format_text`): `{}` through `operator<<`, `{{` `}}`
   literal, no format specs. Precision, width, form or hex go through `fixed`, `general`,
   `scientific`, `hex`, `right`, `left`.
-- Projects: SushiLog `SL`, SushiRuntime `SR`, SushiAI `SA`, SushiEngine `SE`; the level variable
-  is `<PREFIX>_LOG_LEVEL`.
+- A project's prefix is its CLI alias in capitals: SushiLog `SL`, SushiRuntime `SR`, SushiBLAS `SB`,
+  SushiAI `SA`, SushiDSP `SD`, SushiEngine `SE`, SushiSYCL `SY`, SushiTrack `ST`. The level variable is
+  `<PREFIX>_LOG_LEVEL`.
 - A front holds its `LogProject`, its ceiling (`K_LOG_LEVEL_FLOOR` from `<PREFIX>_ENABLE_LOGGING`),
   its macros each on `SL_LOG_FRONT_AT`, and one category per module in
   `<module>_log_category.hpp`.

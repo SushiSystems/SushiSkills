@@ -6,8 +6,8 @@ description: Use when asking what a module is meant to be, who owns a module or 
 # Design
 
 A design topic holds the intent of one subject. The repository's `AGENTS.md` says how topics are
-read and written: by commands or by hand. Follow that; where commands write them, never the
-topic map or the git log, which can be stale. Format: `DESIGN_FORMAT.md` and
+read and written: by commands or by hand. Follow that. The topic map is read only where
+there is no command, and the git log never: both can be stale. Format: `DESIGN_FORMAT.md` and
 `AGENT_WORK.md` of `documentation`.
 
 ## The order of work
@@ -18,7 +18,8 @@ topic map or the git log, which can be stale. Format: `DESIGN_FORMAT.md` and
 3. **A new subject** is a new topic only when no topic owns its modules. A new idea about an
    existing topic is a page and a phase of it, never a second topic.
 4. **A phase moves** in the phase table through `planned`, `building`, `built` and `verified`,
-   or to `withdrawn`; `verified` needs a recorded test run or hand check. The topic ships when
+   or to `withdrawn`. `verified` needs a test run or a hand check, recorded in the body of the commit
+   that moves the phase. The topic ships when
    every phase is `verified` or `withdrawn`.
    <!-- follows: phase-ships-topic -->
    Phase ids are the integers 1, 2, 3; work says `<TOPIC> phase <n>`.

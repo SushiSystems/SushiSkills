@@ -2,7 +2,7 @@
 
 Read this before measuring anything whose number will be written down: a `perf` commit, a claim in
 a review or a recorded result. A **sample** is one timed execution of the work. A **run** is one
-invocation of the benchmark, which takes many samples.
+invocation of the benchmark in a process of its own, which takes many samples.
 
 ## Boundaries
 
@@ -15,14 +15,13 @@ invocation of the benchmark, which takes many samples.
 3. **The timed region is stated and complete.** Always say what is inside the clock: setup,
    allocation, compilation, transfer, submission. Work handed to another thread or device has
    finished before the clock stops.
-4. **Noise is not a result.** Never call one number faster or lighter than another unless both
-   hold: their quartile ranges do not overlap, and the gap between their medians is larger than
-   the gap between two runs of the same build. Otherwise the two are reported as equal.
+4. **Noise is not a result.** Never call one number faster or lighter than another unless the 95%
+   interval on the ratio of the two sides leaves out 1. Otherwise the two are reported as equal.
 
 ## Defaults
 
 1. **Sample count.**
-   **Rule:** 3 warm-up samples, then 15 timed ones, reported as the median with the lower and upper
+   **Rule:** in each run, 3 warm-up samples, then 15 timed ones, reported as the median with the lower and upper
    quartile: `2.87 ms (2.84–2.91)`.
    **Not when:** one sample takes over 10 s, where 5 timed samples are reported as the median with
    the minimum and maximum and those stand in for the quartiles; the cold start is what is
@@ -35,9 +34,11 @@ invocation of the benchmark, which takes many samples.
    **Not when:** the latency of a single call is what is measured.
 
 3. **Noise by repetition.**
-   **Rule:** the same build is run twice in the session, and boundary 4 takes its run-to-run gap
-   from the two. For a change this is A/B/A: before, after, before again. For a comparison the
-   whole comparison runs again.
+   **Rule:** each side runs in at least five processes, taken alternately: before, after, before,
+   after. A run gives one number, its median. The interval of boundary 4 is computed from those medians
+   by resampling the runs of both sides, so it holds the noise of both. The run count is chosen before
+   the first run; looking and adding runs until the interval leaves out 1 finds a difference that is
+   not there.
    **Not when:** the quantity is deterministic.
 
 4. **Device and process state.**

@@ -5,23 +5,25 @@ description: Use when dispatching subagents, running agents in parallel, splitti
 
 # Multi-Agent Work
 
-One session orchestrates; every other agent is a worker with a fixed file set. Job list, parallel mode,
+One agent does the work by default, and always when the parts depend on each other. Several work only
+on parts that share no file, under one orchestrating session, each a worker with a fixed file set. Job list, parallel mode,
 literal-reading examples: `references/running-the-plan.md`.
 
 ## Roles
 
-- Orchestrator: plans, dispatches, reviews, integrates, commits; writes code, design, manual,
-  changelog, backlog.
+- Orchestrator: plans, designs, dispatches, reviews, integrates; writes code, design, manual,
+  changelog, backlog. It alone commits, builds and runs a program or a test.
 - Worker: one task, one acceptance criterion; writes its dispatch's files and a module README only
-  when listed; never `docs/design/`, the manual, `CHANGELOG.md` or `docs/backlog/`; commits only
-  when told; reports findings under "Backlog findings" and a design it made under "Design"; the
-  orchestrator files the first and writes the second into its topic.
+  when listed; never `docs/design/`, the manual, `CHANGELOG.md` or `docs/backlog/`; reports findings
+  under "Backlog findings", which the orchestrator handles. A worker sent to debug returns the
+  readout to add, the command to run and what each result would mean; the orchestrator runs it.
 
 ## Planning
 
 - Hierarchy first: interfaces before callers; a module boundary and its build edges come
   before either side.
-- One acceptance criterion per task; tasks are plan rows, not backlog entries. No task builds or
+- One acceptance criterion per task, and one purpose: moves and formatting are apart from a change of
+  behaviour. Tasks are plan rows, not backlog entries. No task builds or
   tests; one build and one test run follow the last task (`build-throughput`, boundary 8).
 - The owner picks the mode: inline (one session, jobs in hierarchy order) or parallel (subagents
   only; the orchestrator keeps no job). Both use one job list.

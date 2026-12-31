@@ -12,18 +12,19 @@ Strongest and cheapest first. A test uses the first that applies.
 2. **A host reference.** The naive host implementation of the same routine, accumulating in a wider
    type. A device result is always checked against the host reference, never against values captured
    from a device run.
-3. **A specified value** with its derivation in a comment beside it.
+3. **A specified value** with its derivation in the block comment above the test.
 4. **A metamorphic relation** where no reference exists: a transposed product, a scaled input, a
    permuted batch, a serializer round trip.
 5. **An implicit oracle,** no crash and no sanitizer finding, only for a fuzz target or a stress test.
 6. **A golden file,** only when nothing above works.
 
-**Tolerances are derived, never typed.** A floating-point comparison that is not exact goes through
-the repository's tolerance helper, which computes `c · f(n) · u · gauge` (for a dot product or GEMM,
-`n · u · Σ|aᵢbᵢ|`) and fails when error over bound exceeds the repository's one threshold. The C++
-helper is `tests/support/tolerance.hpp`. A bare `==` is kept only where the value is copied, not computed, or exactly
+**The tolerance of a numerical kernel is derived, never typed.** A comparison of its floating-point
+result that is not exact goes through the repository's one tolerance helper (`project-tools`, C18), which computes `c · f(n) · u · gauge` (for a dot product or GEMM,
+`n · u · Σ|aᵢbᵢ|`) and fails when error over bound exceeds the repository's one threshold. A bare `==` is kept only where the value is copied, not computed, or exactly
 representable, and the name says so. A name does not derive a tolerance: a named constant that holds a
-hand-typed epsilon keeps its name and is defined through the helper.
+hand-typed epsilon keeps its name and is defined through the helper. Elsewhere, such as in audio,
+graphics or an interface, a named tolerance states where its value comes from: what a listener or a
+viewer can tell, or the resolution of the format.
 
 An acceptance band that a module promises, such as a physical fidelity bound, is a constant in the
 module's header with its source beside it, and the test compares against it through the helper. A

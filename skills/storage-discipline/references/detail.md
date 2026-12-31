@@ -16,7 +16,7 @@ once, carefully, so that each of the thousand later runs is cheap.
 - "The temp folder gets cleaned eventually." → it does not; Windows never empties it.
 - "It is only a few hundred megabytes." → five sessions make a hundred gigabytes.
 - "A worktree keeps the main tree clean." → no worktree; work in the tree there is.
-- "I need a baseline build to compare." → ask the owner; never a second tree.
+- "I need a baseline build to compare." → ask the owner; no tree beyond the one kept for each configuration.
 - "I'll redirect the whole test log to a file and grep it later." → pipe the command through `grep` or `tail`; the log is never written.
 - "The installer is needed once." → ask the owner; a download of any size waits, and an installer is never kept in scratch.
 - "A notes file helps the next session." → write the finding in the report or in a backlog entry; no notes file.

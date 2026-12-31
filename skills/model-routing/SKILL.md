@@ -40,9 +40,10 @@ more capable.
 
 ## The escalation order
 
-A failed task is re-run by a fresh subagent the next step, two at most if the orchestrator
-says so: 1 `light` medium, 2 `light` high, 3 `middle` medium, 4 `strong` low, 5 `strong` high
-(owner's limits). A task not yet failed starts on its row.
+A task fails when a checker or the review of its diff refuses it. A fresh subagent re-runs it on the
+next step, two at most if the orchestrator says so: 1 `light` medium, 2 `light` high, 3 `middle` low,
+4 `middle` medium, 5 `strong` low, 6 `strong` high (owner's limits). After the last allowed step, stop
+and ask. A task not yet failed starts on its row.
 
 ## Inline or subagent
 

@@ -22,7 +22,7 @@ escalation order, and the matrix changes only from those lines.
 ## The session
 
 Changing the model mid-session resets the prompt cache, so a plan session and an implementation
-session are separate sessions when they need different models; with the session table they do not.
+session are separate sessions when they need different models.
 
 ## Why each matrix row
 
@@ -51,9 +51,10 @@ The `middle` rows are not measured yet. The dispatch lines decide whether they s
 
 ## The escalation order
 
-The cheapest step runs first because the failure signal is cheap too: the checkers and the tests
-say whether that step's result passed. Example: a task that failed at step 2 (`light` high) is
-re-run at step 3 (`middle` medium); the orchestrator may decide on step 4 instead.
+The cheapest step runs first because the failure signal is cheap too: the checkers and the review of
+the diff say whether that step's result passed. The tests run once, after the last task, and a failure
+there is the orchestrator's to fix. Example: a task that failed at step 2 (`light` high) is re-run at
+step 3 (`middle` low); the orchestrator may decide on step 4 instead.
 
 ## Inline or subagent
 
@@ -69,7 +70,7 @@ the effort the matrix row names; the dispatch lines measure whether it held.
 ## Recording
 
 The dispatch line keeps the token `rung` before the step number, because
-`tools/routing/summarize_dispatches.py` parses that token.
+`summarize_dispatches` of the tooling library parses that token.
 
 After five pieces of work the dispatch lines show which rows are wrong: a stronger model than
 the task needs costs more; a weaker one than it needs fails and is re-run.

@@ -19,8 +19,8 @@ what it depends on through the repository's own `setup`, without the workspace t
       from the pin.
 3. The build never downloads; it only reads the path the CLI passes to it.
 4. `doctor` reports a sibling whose commit differs from the pin, and which of the three it used.
-5. Moving a pin is an upgrade (`../SKILL.md`, "Upgrading and removing"). Every repository
-   pinning a library moves together, and the library's CI builds and tests each repository that
+5. Moving a pin is an upgrade (`../SKILL.md`, "Upgrading and removing"). The repositories pinning a
+   library follow in tier order (`api-stability`), and the library's CI builds and tests each repository that
    pins it before a release.
 6. A workspace tool reuses what a repository set up on its own. The toolchains `setup`
    installed are stored in a per-machine directory the tool reads too, so nothing is fetched

@@ -1,6 +1,7 @@
 # Why the Unity rules read as they do
 
-Read this when a case the rules did not foresee has to be judged by their purpose.
+Read this to learn why a rule of `../SKILL.md` exists. A reason grants no exception: a case the rules
+do not cover is the owner's.
 
 - **Only the tree and the names change, not the rules.** Unity fixes part of the tree and its
   community writes PascalCase, so a Unity repository follows every rule of `repository-layout`

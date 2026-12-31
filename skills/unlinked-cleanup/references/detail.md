@@ -12,7 +12,7 @@ and as a glob pattern (`source/*_world.cpp` in a build file).
 | Kind | Unlinked when |
 | --- | --- |
 | File, folder, skill | No code, build file, install step, link or index names it |
-| Function, class, constant, setting | No caller, reader or test outside its own definition uses it |
+| Function, class, constant, setting | No caller or reader outside its own definition and its tests uses it |
 | Test | It covers code that no longer exists |
 | Page or section | It describes a name, path or tool that no longer exists |
 | Dependency | No source includes or imports it |
@@ -20,15 +20,14 @@ and as a glob pattern (`source/*_world.cpp` in a build file).
 
 A public surface is never unlinked: a symbol, a header, a CLI command or a file format.
 
-History is never unlinked: the changelog, the archive, a closed work folder, the licence and the
-notice.
+History is never unlinked: the changelog, the archive, the licence and the notice.
 
 A file another repository reads: search its siblings before calling anything unlinked.
 
 ## Engineering rules that still apply
 
 - **SOLID** ([definition](../../sushiskills/references/solid.md)). Deleting the only other implementation of an interface leaves an abstraction with
-  one user. Deleting a caller never leaves a function doing two jobs for the callers that
+  one user, which stays only as a seam. Deleting a caller never leaves a function doing two jobs for the callers that
   remain.
 - **Tests.** A test is deleted only with the code it covers.
 

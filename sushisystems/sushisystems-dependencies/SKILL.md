@@ -21,12 +21,13 @@ the role table, the `hub` command table and the workspace takeover.
 
 ## Changing a pin
 
-Every repository that pins a library changes its pin in the same step; the library's CI builds and
-tests each repository that pins it before a release. `hub pins [--latest]` lists pins and exits 1
+The repositories that pin a library change their pin in tier order, one commit each
+(`api-stability`); the library's CI builds and tests each of them before a release. `hub pins [--latest]` lists pins and exits 1
 when one dependency is pinned at two versions, and it must exit 0, with no dependency pinned at
 two versions, before a release is proposed. `hub bump
-<name> <tag>` visits each repository in dependency order, lowest tier first, runs each
-repository's `python -m sushicore.tools check .` and commits nothing. `hub pin <name> <version>` changes one pin without checks.
+<name> <tag>` changes the pin in each repository in dependency order, lowest tier first, and commits
+nothing. It runs no check: run `python -m sushicore.tools check .` in each repository it changed before
+you commit there. `hub pin <name> <version>` changes one pin without checks.
 
 ## Workspace checkouts take precedence
 
@@ -35,8 +36,7 @@ finds the workspace sibling first. `hub status` lists unused fetched copies; `hu
 
 ## The logger's runtime file
 
-SushiLog's `sushilog.dll` is copied beside every executable that loads it and listed in
-`NOTICE.md`. Its binary-interface check is "ABI version" in `INTERFACE.md` of
+SushiLog's `sushilog.dll` is staged once per output directory and listed in `NOTICE.md`. Its binary-interface check is "ABI version" in `INTERFACE.md` of
 `sushisystems-logging`.
 
 ## The manual

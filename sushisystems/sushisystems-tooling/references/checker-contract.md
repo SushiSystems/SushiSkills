@@ -14,12 +14,13 @@ The set ships in the shared tooling library's package, under these areas:
   `check_module_graph.py`
 - `testing/`: `check_test_mirror.py`, `check_test_sizes.py`, `check_test_value.py`,
   `check_test_odr.py`, `check_probes.py`
-- `logs/check_logging.py`, `commits/check_backlog_trailer.py`, `ci/check_workflows.py`
+- `logs/check_logging.py`, `ci/check_workflows.py`, `checking/check_sushicore_pin.py`,
+  `unlinked/check_unlinked.py`, which names files nothing references
 
 Read `checkers.md` for what each checker enforces and which skill holds the rule.
 
 The library's check command runs the set and the checker tests, in the order listed above.
-`write_license_block.py` is run when a repository is created, when its licence changes, and with
+`licensing/write_license_block.py` is run when a repository is created, when its licence changes, and with
 `--report` to prove the blocks are in place.
 
 ## Contract details
@@ -55,7 +56,7 @@ The file `known_findings.toml` is beside `settings.py`; only the repository chan
 
 | Moment | Run |
 | --- | --- |
-| Periodically, or on request | All ten with `--report`; delete the closed work it lists |
+| On request | Every checker with `--report`; its list of closed work is what the owner may have deleted |
 | Before a backlog migration, and on request | The backlog fact check, `fact-check.md` |
 
 ## Sushi checker options and moments

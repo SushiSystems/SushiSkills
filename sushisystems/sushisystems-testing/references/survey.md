@@ -17,8 +17,8 @@ Surveyed on 2026-11-03 by grep over each tree; the full table is in
 | SushiDSP | 1 584 C++ | 81% |
 | SushiProfiler, SushiLog, SushiTrack | 956 C++ | 88% |
 
-Every C++ repository registers each case as its own CTest test today, so each case spends time on process
-start-up and, for `medium`, device start-up. Measured on 2026-11-10: SushiAI's 8 145 `small` and
+On 2026-11-03 every C++ repository registered each case as its own CTest test, so each case spent time
+on process start-up and, for `medium`, device start-up. Measured on 2026-11-10: SushiAI's 8 145 `small` and
 `medium` cases summed to 1 004 s and ran serially in 1 028 s of wall time, a `small` case averaging
 55 ms of which start-up was most; the shared test command passed no job count unless asked.
 

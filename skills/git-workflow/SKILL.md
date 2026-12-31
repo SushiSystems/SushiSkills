@@ -36,9 +36,9 @@ conflict by taking one side unchanged.
 
 Another session may be editing the same checkout. These hold always:
 
-- Stage by path, and only your own hunks in shared files. Never `git add -A`, `git add .` or
-  `git commit -a`.
-- Commit with the paths: `git commit -o <path>...`. Stage a new file with `git add` first.
+- Stage by path. Never `git add -A`, `git add .` or `git commit -a`.
+- Commit with the paths: `git commit -o <path>...`. Stage a new file with `git add` first. The
+  command takes the whole file, so a file that also holds another session's edits waits.
 - Check `git diff --cached --stat` before every commit and unstage what is not yours.
 - No `git stash`. No worktree (`storage-discipline`).
 - Never discard changes you did not make.

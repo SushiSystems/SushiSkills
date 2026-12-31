@@ -3,18 +3,18 @@
 # match it covers whole.
 product: Sushi[A-Z][A-Za-z]*
 product: SUSHI[A-Z_]*
-product: sushi(?:log|hub|stack|engine|runtime|ai|dsp|blas|track)(?![a-z])
+product: sushi(?:log|hub|stack|engine|runtime|ai|dsp|blas|track|sycl|profiler|web)(?![a-z])
 product: \bsl_\w+
 tool: sushicore
 tool: sushi-module
 tool: \.sushi(?:stack|systems)\b
-tool: \bhub (?:add|install-cli|link|unlink|pin|install)\b
+tool: \bhub (?:add|install-cli|link|unlink|pins?|install|bump|status|clean|doctor|sync)\b
 identity: \bSushi\b
 identity: Mustafa|Garip
 identity: sushisystems
 identity: SushiSystems
 allow: Sushi[Ss]kills
-technology: (?:Unity|Lavapipe|SYCL|Vulkan|CUDA|ImGui|DirectX|OpenGL|OpenCL)
+technology: \b(?:Unity|Lavapipe|SYCL|Vulkan|CUDA|ImGui|DirectX|OpenGL|OpenCL)\b
 tool: \bcheck_[a-z_]+\.py\b
 tool: \b(?:ten|eleven|twelve|twenty[a-z-]*) (?:shared )?checkers\b
 tool: Logger\.forCategory

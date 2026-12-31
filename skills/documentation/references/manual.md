@@ -90,7 +90,7 @@ that must mention a missing piece says what the code does today and links the to
 
 - Documentation is split by what it records, and each kind has one location: a fact written in
   two places can come to say two different things.
-- Placement, item 5: the version history keeps a page about finished work, so the page is deleted.
+- Placement, item 4: the version history keeps a page about finished work, so the page is deleted.
 - Which format to read: opening or extending a design document, or starting or closing a piece
   of work, is `AGENT_WORK.md`; writing or reshaping a design document
   (sections, status line, phase table) is `DESIGN_FORMAT.md`; a changelog entry or moving a release

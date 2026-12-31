@@ -150,7 +150,7 @@ server up" (Kohl).
   them with `because`, `so`, `but` or `which`, join them. "The cache is cold. The first frame is
   slow." → "The first frame is slow because the cache is cold."
 - **One instruction per sentence** in steps. Put the condition first: "If the build fails, run
-  `se clean`", not "Run `se clean` if the build fails".
+  `acme clean`", not "Run `acme clean` if the build fails".
 - **Paragraphs of two to five sentences.** STE caps a descriptive paragraph at six.
 - Readability formulas (Flesch–Kincaid and similar) count only word and sentence length. A text
   can score well and still be hard: idioms, pronouns and missing connectives are invisible to
@@ -263,9 +263,9 @@ messages. An error says what happened and what to do: "The file is too large. Th
 20 MB." Keep strings whole: do not build a sentence from pieces, because translators and MT
 cannot reorder them.
 
-**Commit message and PR description.** The rules in `generic_english.md` hold. Plain English adds:
-common verbs in the subject (`Fix`, `Add`, `Remove`, `Move`, not `Rectify`, `Introduce`,
-`Excise`); no noun stacks; spell out the abbreviation the reviewer may not share.
+**Commit message and PR description.** The `commits` skill gives the shape. Plain English adds:
+common verbs in the subject (`fix`, `add`, `remove`, `move`, not `rectify`, `introduce`,
+`excise`); no noun stacks; spell out the abbreviation the reviewer may not share.
 
 ## How it layers with the generic rules
 

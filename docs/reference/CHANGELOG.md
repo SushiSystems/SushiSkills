@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+- 2026-12-31 — testing: Said who runs the tests, kept a test from being weakened, ended the review's rounds, and named the tolerance helper by its role (`skills/testing/`).
+- 2026-12-31 — repository-layout: Gave shared test code one order of places, reserved `tests/support/`, and let promises decide whether a test exists (`skills/repository-layout/TESTS.md`).
+- 2026-12-31 — continuous-integration: Replaced `[skip ci]` by a path filter on pushes, and made this skill own what runs at which stage (`skills/continuous-integration/`).
+- 2026-12-31 — multi-agent-work: Made one agent the default, gave commits and runs to the orchestrator alone, and added a state section to `PLAN.md` (`skills/multi-agent-work/`).
+- 2026-12-31 — model-routing: Took the failure signal from checkers and review, added `middle` at `low` to the escalation, and gave it a last step (`skills/model-routing/`).
+- 2026-12-31 — storage-discipline: Allowed the plan in scratch while the work is open and the one build tree per configuration (`skills/storage-discipline/`).
+- 2026-12-31 — unlinked-cleanup: Counted no test as a caller, and kept an interface with one implementation where it is a seam (`skills/unlinked-cleanup/`).
+- 2026-12-31 — versioning-and-release: Ordered a release so that CI has passed on the commit before it is tagged, and counted a security upgrade as a patch (`skills/versioning-and-release/SKILL.md`).
+- 2026-12-31 — module-install: Forbade every download in a build, the test framework included (`skills/module-install/`).
+- 2026-12-31 — debugging: Treated what a report says about the code as a theory to check first (`skills/debugging/SKILL.md`).
+- 2026-12-31 — backlog: Closed the entry before the commit, and let work the owner planned be entered (`skills/backlog/SKILL.md`).
+- 2026-12-31 — documentation: Kept design with the orchestrator, exempted the root README from `Describes:`, and refused pages nobody asked for (`skills/documentation/`).
+- 2026-12-31 — project-tools: Separated the check command from the project's tests, and let only a rule with no false positive fail (`skills/project-tools/`).
+- 2026-12-31 — api-stability: Listed every change that breaks a compiled caller, allowed two versions while an upgrade is open, and split a break over two releases (`skills/api-stability/SKILL.md`).
+- 2026-12-31 — dependencies: Asked for a lookup before a package is proposed, committed lock files, and separated build-only SDKs from shipped ones (`skills/dependencies/`).
+- 2026-12-31 — file-formats: Fixed the byte order, added rules for damaged input and safe saves, and let a new optional field stay compatible (`skills/file-formats/SKILL.md`).
+- 2026-12-31 — performance: Compared at least five interleaved processes a side by a 95% interval on their ratio (`skills/performance/`).
+- 2026-12-31 — platform-portability: Added a static branch to the export macro and kept `path::string()` out of shared text (`skills/platform-portability/`).
+- 2026-12-31 — gpu-development: Took test sizes from `testing`, with a software device in CI (`skills/gpu-development/SKILL.md`).
+- 2026-12-31 — source-comments: Asked for a contract on public names, a sentence on private ones only where the name is not enough (`skills/source-comments/`).
+- 2026-12-31 — humanizer: Left commit messages, comments and design records to the skills that own them, and removed a company's command and device (`skills/humanizer/`).
+- 2026-12-31 — git-workflow: Said that a file holding another session's edits waits (`skills/git-workflow/SKILL.md`).
+- 2026-12-31 — build-throughput: Said that a single build permission lasts until that build passes (`skills/build-throughput/`).
+- 2026-12-31 — commits: Named `release` as a scope beside `deps` (`skills/commits/SKILL.md`).
+- 2026-12-31 — sushisystems-specific: Repaired the technology pattern, which matched nothing, and completed the product and command lists (`sushisystems/sushisystems-specific/terms.txt`).
+- 2026-12-31 — sushisystems-logging: Wrote the logger's types as the library declares them, with every project's prefix (`sushisystems/sushisystems-logging/`).
+- 2026-12-31 — sushisystems-dependencies: Said that `hub bump` runs no check, and moved pins in tier order (`sushisystems/sushisystems-dependencies/`).
+- 2026-12-31 — sushisystems-licence: Said how a ported file keeps its upstream lines (`sushisystems/sushisystems-licence/SKILL.md`).
+- 2026-12-31 — sushisystems-tooling: Corrected the checker set, the CMake helpers, dead tool paths and the settings table (`sushisystems/sushisystems-tooling/references/`).
+- 2026-12-31 — docs: Corrected false sentences in the manual, the glossary and the notice (`docs/CONTRIBUTING.md`, `docs/reference/GLOSSARY.md`, `NOTICE.md`).
+- 2026-12-31 — design: Recorded the owner's three rulings (`docs/design/MAKE_SUSHISKILLS_GREAT_AGAIN/README.md`).
 - 2026-12-31 — humanizer: Deleted the two hood registers and the `marketing-copy` skill, with every reference to them (`skills/humanizer/`, `skills/README.md`).
 - 2026-12-31 — design: Audited MAKE_SUSHISKILLS_GREAT_AGAIN and the repository a second time, 100 faults with decisions; corrected its literature and phases (`SECOND_AUDIT.md`, `LITERATURE.md`).
 - 2026-12-31 — design: Settled the decisions, literature and phases of MAKE_SUSHISKILLS_GREAT_AGAIN (`LITERATURE.md`, `RESOLUTIONS.md`, `FOREVER_ARCHITECTURE.md`).

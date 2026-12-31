@@ -1,7 +1,7 @@
 # GPU development: why each rule holds, and excuses
 
-Read this when a rule looks wrong for a case it did not foresee, or when an excuse from the list
-below comes to mind. The rules are in `../SKILL.md`.
+Read this to learn why a rule of `../SKILL.md` exists, or when an excuse from the list below comes to
+mind. A reason grants no exception: a case the rules do not cover is the owner's.
 
 ## Why
 

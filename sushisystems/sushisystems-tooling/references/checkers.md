@@ -13,7 +13,7 @@ without.
 | C3 | Backlog read | `<cli> backlog list`, `show`, `next`, `here` |
 | C4 | Backlog write | `<cli> backlog add`, `set`, `close` |
 | C5 | Backlog check | `python -m sushicore.tools.documentation.check_backlog`, which runs `backlog check` |
-| C6 | Commit subject | `python -m sushicore.tools.commits.check_backlog_trailer` and the commit-msg hook |
+| C6 | Commit subject | The commit-msg hook, `python -m sushicore.tools.hooks.commit_msg` |
 | C7 | Design read | `<cli> design list`, `show`, `owner` |
 | C8 | Design check | `python -m sushicore.tools.documentation.check_design_format` and `check_design_topics` |
 | C9 | Docs layout | `python -m sushicore.tools.documentation.check_docs_layout` |
@@ -21,7 +21,7 @@ without.
 | C11 | Docs follow | `python -m sushicore.tools.documentation.check_docs_follow` |
 | C12 | Changelog | `python -m sushicore.tools.documentation.check_changelog` |
 | C13 | Source comments | `python -m sushicore.tools.documentation.check_source_comments` |
-| C14 | Layering | `python -m sushicore.tools.layering.check_layering`; `check_module_graph` in releases after 0.31.1; `check_agnostic` where `K_AGNOSTIC_PATHS` names folders |
+| C14 | Layering | `python -m sushicore.tools.layering.check_layering`; `check_module_graph`; `check_umbrella`; `check_agnostic` where `K_AGNOSTIC_PATHS` names folders |
 | C15 | Test command | `<cli> test`, built on `sushicore.testing` |
 | C16 | Test budget | the budget reader of `sushicore.testing`, called by the test command |
 | C17 | Test shape | `python -m sushicore.tools.testing.check_test_mirror`, `check_test_sizes`, `check_test_value`, `check_test_odr`, `check_probes` |
@@ -60,6 +60,6 @@ The check command passes the findings an entry of `known_findings.toml` allows. 
 - an entry found no more;
 - an entry whose ID is not open.
 
-`python -m <library>.tools.checking.known_findings ROOT --write --backlog <ID>`
+`python -m sushicore.tools.checking.known_findings ROOT --write --backlog <ID>`
 writes the list from the findings of the moment, once, when the checkers are adopted, and refuses to
-overwrite one.
+overwrite one. `--replace` overwrites it; only the owner decides that, since it can hide a new finding.

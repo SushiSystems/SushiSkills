@@ -5,15 +5,15 @@ description: Use when adding a repository's tools/ folder, writing or changing a
 
 # Project Tools
 
-**Describes:** the check command of a repository and its `tools/`
-
-A repository has one check command, named in its `AGENTS.md`. It reads and never builds or
-rewrites the tree it checks, and prints only failures. A repository adds checkers; it never drops
-one to make a change pass.
+A repository has one check command, named in its `AGENTS.md`. It runs the checkers and the checkers'
+own tests; it never builds, runs the project's tests or rewrites the tree it checks, and it prints only
+failures. A repository adds checkers; it never drops one to make a change pass.
 
 - The roles the tooling fills are listed in [conformance](references/conformance.md). An
   implementation of this standard fills every row that applies and tests itself against the list.
-- A checker prints `path:line: rule_name: message` and exits 1 on a finding.
+- A checker prints `path:line: rule_name: message` and exits 1 on a finding. Only a rule with no known
+  false positive fails; a rule that can be wrong prints its finding and exits 0. When a failing rule
+  turns out wrong once, it is corrected with a test of that case, or it stops failing.
 - One `rule_<what>` function and one table row per rule; settings only as named constants or in
   one settings file; no side effects. A checker never reads a git-ignored file.
 - A checker has tests. Python checkers use the standard library only.
@@ -25,5 +25,5 @@ one to make a change pass.
 - Run the check command before reporting finished and before every commit. A claim that it passed
   carries the command and its pasted output.
 - A check no tool does is a review item, and the report says it was not machine checked.
-- Dropping a backlog entry whose work is not done, and a design document's new status, are the
-  owner's decisions.
+- Dropping a backlog entry whose work is not done, and setting a design document to `Withdrawn` or
+  `Superseded`, are the owner's decisions.

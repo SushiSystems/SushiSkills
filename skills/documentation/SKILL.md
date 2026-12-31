@@ -19,7 +19,8 @@ Use the first item that applies.
 5. Otherwise the manual: `getting_started/`, `architecture/`, `guides/`, `reference/`.
 
 A piece of work adds no file under `docs/` for itself: its plan is in the session's scratch
-folder and its report is the reply (`AGENT_WORK.md`).
+folder and its report is the reply (`AGENT_WORK.md`). Write no page, summary or section that nobody
+asked for and no rule here requires.
 
 Formats: `DESIGN_FORMAT.md`, `AGENT_WORK.md`, `CHANGELOG_FORMAT.md`. Findings, markers, excuses: `references/manual.md`.
 
@@ -45,7 +46,7 @@ A repeated paragraph is a sentence and a link.
 
 ## Pages follow what they describe
 
-A manual page names what it describes within its first twelve lines: ``**Describes:** `src/a.py` ``. A commit changing a described file updates the page or ends with `Docs: <page> unchanged (<reason>)`.
+A manual page, the root README apart, names what it describes within its first twelve lines: ``**Describes:** `src/a.py` ``. A commit changing a described file updates the page or ends with `Docs: <page> unchanged (<reason>)`.
 
 ## Facts with one location
 
