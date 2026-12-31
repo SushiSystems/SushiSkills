@@ -1,6 +1,6 @@
 format_version = 1
 name = "shop_basket"
-use = "hold_out"
+use = "develop"
 skills = ["python-code-style"]
 prompt = """
 Add source/shop/basket.py: while the shop runs, it remembers what each customer has put in the basket. The \

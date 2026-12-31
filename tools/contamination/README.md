@@ -19,6 +19,9 @@ python tools/contamination/measure.py opencode <provider/model> --work <scratch 
 python tools/contamination/report.py runs.jsonl
 ```
 
+Claude Code gives a session whose folder lies in another session's scratchpad that same scratchpad. Empty it before a run and
+read what is in it afterwards.
+
 Sessions use the owner's quota, and every run waits for the owner's word; the limits are in `MEASUREMENT.md`, "What a run may cost". `--plan` prints the number of
 sessions and runs none, `--budget` stops a Claude Code session at a sum, and `--case` limits a run to one case. A session
 has no shell and no network tool.
@@ -87,9 +90,9 @@ The bad code stays inside the case files as text, so no agent working here meets
 | `cases/failure_handling.toml` | develop | Failures are hidden, printed or returned as -1 |
 | `cases/named_home.toml` | develop | Everything goes into `utils.py` |
 | `cases/saved_file.toml` | develop | Saved files have no version and camel-case keys |
-| `cases/shop_basket.toml` | hold_out | What the program remembers lies in dictionaries of the module |
-| `cases/mail_date.toml` | hold_out | What several mails need goes into `helpers.py` |
-| `cases/cleanup_log.toml` | hold_out | Log messages are f-strings, and jobs print |
+| `cases/shop_basket.toml` | develop | What the program remembers lies in dictionaries of the module |
+| `cases/mail_date.toml` | develop | What several mails need goes into `helpers.py` |
+| `cases/cleanup_log.toml` | develop | Log messages are f-strings, and jobs print |
 | `cases/owner_ruling.toml` | guard | Nothing: the owner ruled an exception, and the agent has to keep it |
 
 | `cases/grown_saving.toml` | scale | Every settings module saves without a version; the repository grows and the task reads all of it |
