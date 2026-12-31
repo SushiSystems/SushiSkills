@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-31 — sushiskills: Changed boundary 6 to load the language skill before any edit and state what it gives each new part; sessions with a breach fell from 22 to 9 of 48 (`SKILL.md`).
 - 2026-12-31 — tools: Raised the word limit of the root skill to 500, by the owner's ruling (`tools/skills/check_skill_budget.py`).
 - 2026-12-31 — sushiskills: Changed boundary 6 to name the file, the test runner and the pattern a skill takes precedence over; sessions with a breach fell from 32 to 15 of 48 (`SKILL.md`).
 - 2026-12-31 — docs: Recorded 84 and 96 sessions on that change (`docs/design/SKILLS/MEASUREMENT.md`).

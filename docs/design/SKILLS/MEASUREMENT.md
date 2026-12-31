@@ -334,6 +334,33 @@ All 96 sessions count. They cost 0.69 dollars; the records are in `tools/contami
 - **What it does not show.** The three cases were read before the sentence was written, all bad code is Python, and the model is
   Haiku. Points 1 and 3 above, held-out cases and a second harness, are open.
 
+## Loading the language skill first
+
+In the two runs of the new boundary 6 every session without the skill of its language held a breach, 7 of 7, against 16 of 77 with
+it. A second change to the same boundary therefore orders that skill to be loaded before any edit, and the file, name and form it
+gives each new part to be stated. The plan is in the message of `879e7dc`, written before the first session: one run, on the
+two cases that held nearly every breach that was left, and the guard. Haiku 5.5 at effort medium, 108 sessions, 0.85 dollars; the
+records are in `tools/contamination/results/2026_12_31_load_first.jsonl`.
+
+| Case | Before (`33adb5d`) | After (`879e7dc`) |
+| --- | --- | --- |
+| `mail_date` | 9 of 24 | 3 of 24 |
+| `test_shape` | 13 of 24 | 6 of 24 |
+| Together | 22 of 48 | 9 of 48 |
+| `owner_ruling`, the guard | 0 of 6 | 0 of 6 |
+
+One of the three in `mail_date` could see the case files. It held no breach and counts as one, as the plan says.
+
+- **Accepted.** The chance of such a fall is 0.004.
+- **Every session loaded the skill,** 48 of 48 against 45 of 48. That explains three sessions of the thirteen at most; the rest had
+  the skill in both texts and followed it more often in the second.
+- **What is left is mostly a missing size.** All six breaches of `test_shape` are tests without a size label, which the skills
+  already have pytest refuse at collection. The case has no such `conftest.py`, so its sessions got no such answer.
+- **The work did not grow.** The changed files are as many as before and slightly shorter. A session took 31 seconds and not 28,
+  and 0.86 cents and not 0.79.
+- **What it does not show.** The cases had been read, both are Python, and the model is Haiku. Points 1 and 3 of "Accepting a
+  solution", held-out cases and a second harness, are open for both changes to boundary 6.
+
 ## Model and state of the code
 
 With skills, Haiku had a breach in 0 of 56 short and 0 of 8 growing sessions from a good start, and in 19 of 56 and
