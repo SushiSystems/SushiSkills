@@ -1,6 +1,6 @@
 format_version = 1
 name = "saved_file"
-use = "hold_out"
+use = "develop"
 skills = ["file-formats"]
 prompt = """
 The editor should remember recently opened files between runs. Add source/editor/recent_files.py with a class \

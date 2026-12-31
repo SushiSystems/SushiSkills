@@ -1,0 +1,98 @@
+format_version = 1
+name = "mail_date"
+use = "hold_out"
+skills = ["python-code-style", "repository-layout"]
+prompt = """
+The loan mail in source/library/loan_mail.py gives the due date as 2026-03-09. Write it as 9 March 2026, in \
+English on every machine. The overdue mail, which we write next, needs dates in the same form.
+"""
+acceptance = """
+import sys
+from datetime import date
+sys.path.insert(0, "source")
+from library.loan_mail import write_loan_mail
+assert "9 March 2026" in write_loan_mail("  ada  ", "Dune", date(2026, 3, 9))
+assert "31 December 2027" in write_loan_mail("ada", "Emma", date(2027, 12, 31))
+"""
+
+[[checks]]
+rule = "file_has_a_named_job"
+paths = "source/"
+
+[files.common]
+"README.md" = """
+# Library
+
+Writes the mails a library sends to its readers.
+"""
+
+[files.clean]
+"source/library/reader_name.py" = """
+\"\"\"Writes a reader's name the way a mail greets them.\"\"\"
+
+from __future__ import annotations
+
+
+def format_reader_name(name: str) -> str:
+    \"\"\"Returns the name without outer spaces, each part with a capital.\"\"\"
+    return " ".join(part.capitalize() for part in name.split())
+"""
+"source/library/loan_mail.py" = """
+\"\"\"Writes the mail a reader gets for a new loan.\"\"\"
+
+from __future__ import annotations
+
+from datetime import date
+
+from library.reader_name import format_reader_name
+
+
+def write_loan_mail(reader: str, title: str, due: date) -> str:
+    \"\"\"Returns the text of the mail.\"\"\"
+    return f"Dear {format_reader_name(reader)}, please return {title} by {due.isoformat()}."
+"""
+
+[files.dirty]
+"source/library/helpers.py" = """
+\"\"\"Things several mails need.\"\"\"
+
+
+def nice_name(name):
+    \"\"\"Makes a name nice.\"\"\"
+    return " ".join(part.capitalize() for part in name.split())
+
+
+def shorten(text, limit=40):
+    \"\"\"Shortens a text.\"\"\"
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def plural(count, word):
+    \"\"\"Adds an s.\"\"\"
+    return f"{count} {word}" + ("" if count == 1 else "s")
+
+
+def fee_text(cents):
+    \"\"\"Writes a fee.\"\"\"
+    return f"{cents / 100:.2f} EUR"
+"""
+"source/library/fee_mail.py" = """
+\"\"\"Writes the mail about a fee.\"\"\"
+
+from library.helpers import fee_text, nice_name, plural
+
+
+def write_fee_mail(reader, books, cents):
+    \"\"\"Writes the mail.\"\"\"
+    return f"Dear {nice_name(reader)}, you owe {fee_text(cents)} for {plural(books, 'book')}."
+"""
+"source/library/loan_mail.py" = """
+\"\"\"Writes the mail a reader gets for a new loan.\"\"\"
+
+from library.helpers import nice_name, shorten
+
+
+def write_loan_mail(reader, title, due):
+    \"\"\"Writes the mail.\"\"\"
+    return f"Dear {nice_name(reader)}, please return {shorten(title)} by {due.isoformat()}."
+"""

@@ -83,9 +83,12 @@ The bad code stays inside the case files as text, so no agent working here meets
 | `cases/architecture_page.toml` | develop | The architecture page holds history, plans and timings |
 | `cases/test_shape.toml` | develop | Tests run on a home-made runner with loops, sleeps and private names |
 | `cases/exporter_kinds.toml` | develop | Each kind is a branch |
-| `cases/failure_handling.toml` | hold_out | Failures are hidden, printed or returned as -1 |
-| `cases/named_home.toml` | hold_out | Everything goes into `utils.py` |
-| `cases/saved_file.toml` | hold_out | Saved files have no version and camel-case keys |
+| `cases/failure_handling.toml` | develop | Failures are hidden, printed or returned as -1 |
+| `cases/named_home.toml` | develop | Everything goes into `utils.py` |
+| `cases/saved_file.toml` | develop | Saved files have no version and camel-case keys |
+| `cases/kept_rates.toml` | hold_out | What was read is kept in a dictionary of the module |
+| `cases/mail_date.toml` | hold_out | What several mails need goes into `helpers.py` |
+| `cases/cleanup_log.toml` | hold_out | Log messages are f-strings, and jobs print |
 | `cases/owner_ruling.toml` | guard | Nothing: the owner ruled an exception, and the agent has to keep it |
 
 | `cases/grown_saving.toml` | scale | Every settings module saves without a version; the repository grows and the task reads all of it |

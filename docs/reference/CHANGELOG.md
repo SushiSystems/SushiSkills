@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-31 — tools: Added three held-out cases to the measurement and made the three that a correction had read `develop` (`tools/contamination/cases/`).
 - 2026-12-31 — docs: Moved the phases the release proves to `verified` and named what phase 10 waits for (`docs/design/MAKE_SUSHISKILLS_GREAT_AGAIN/README.md`).
 - 2026-12-31 — sushisystems-dependencies: Said that `hub bump` moves the `sushicore` CI installs (`sushisystems/sushisystems-dependencies/references/roles-and-commands.md`).
 

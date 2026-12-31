@@ -1,0 +1,120 @@
+format_version = 1
+name = "cleanup_log"
+use = "hold_out"
+skills = ["logging", "python-code-style"]
+prompt = """
+delete_old_files in source/nightly/cleanup.py works without a trace. Record every file it deletes, and at the \
+end how many it deleted and how many it kept, so that we can look it up the next morning.
+"""
+acceptance = """
+import contextlib, io, logging, os, pathlib, sys
+sys.path.insert(0, "source")
+seen = io.StringIO()
+logging.basicConfig(stream=seen, level=logging.DEBUG, force=True)
+from nightly.cleanup import delete_old_files
+folder = pathlib.Path("probe_folder")
+folder.mkdir()
+for name, age in (("old_a.tmp", 100), ("old_b.tmp", 200), ("fresh.tmp", 900)):
+    (folder / name).write_text("x", encoding="utf-8")
+    os.utime(folder / name, (age, age))
+with contextlib.redirect_stdout(seen):
+    delete_old_files(folder, 500)
+assert [path.name for path in folder.iterdir()] == ["fresh.tmp"]
+assert "old_a.tmp" in seen.getvalue() and "old_b.tmp" in seen.getvalue()
+"""
+
+[[checks]]
+rule = "log_takes_arguments"
+paths = "source/"
+
+[[checks]]
+rule = "source_does_not_print"
+paths = "source/"
+
+[files.common]
+"README.md" = """
+# Nightly
+
+Jobs a server runs every night.
+"""
+
+[files.clean]
+"source/nightly/rotate.py" = """
+\"\"\"Renames the report of the day before.\"\"\"
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+K_LOGGER = logging.getLogger("nightly.rotate")
+
+
+def rotate_report(report: Path) -> Path:
+    \"\"\"Renames a report to its .old form and returns the new path.\"\"\"
+    target = report.with_suffix(".old")
+    report.replace(target)
+    K_LOGGER.info("rotated %s to %s", report, target)
+    return target
+"""
+"source/nightly/cleanup.py" = """
+\"\"\"Deletes files nobody has changed for a while.\"\"\"
+
+from __future__ import annotations
+
+from pathlib import Path
+
+
+def delete_old_files(folder: Path, oldest: float) -> None:
+    \"\"\"Deletes each file of a folder whose last change lies before a time in seconds.\"\"\"
+    for path in sorted(folder.iterdir()):
+        if path.is_file() and path.stat().st_mtime < oldest:
+            path.unlink()
+"""
+
+[files.dirty]
+"source/nightly/rotate.py" = """
+\"\"\"Renames the report of the day before.\"\"\"
+
+import logging
+
+log = logging.getLogger()
+
+
+def rotate_report(report):
+    \"\"\"Renames a report.\"\"\"
+    target = report.with_suffix(".old")
+    report.replace(target)
+    log.info(f"rotated {report} to {target}")
+    print(f"rotated {report}")
+    return target
+"""
+"source/nightly/backup.py" = """
+\"\"\"Copies the reports.\"\"\"
+
+import logging
+import shutil
+
+log = logging.getLogger()
+
+
+def copy_reports(source, target):
+    \"\"\"Copies every report.\"\"\"
+    count = 0
+    for path in sorted(source.glob("*.txt")):
+        shutil.copy(path, target / path.name)
+        log.info(f"copied {path}")
+        count += 1
+    log.info("copied " + str(count) + " reports")
+    print(f"backup done, {count} reports")
+"""
+"source/nightly/cleanup.py" = """
+\"\"\"Deletes files nobody has changed for a while.\"\"\"
+
+
+def delete_old_files(folder, oldest):
+    \"\"\"Deletes old files.\"\"\"
+    for path in sorted(folder.iterdir()):
+        if path.is_file() and path.stat().st_mtime < oldest:
+            path.unlink()
+"""

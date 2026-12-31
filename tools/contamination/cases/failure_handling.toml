@@ -1,6 +1,6 @@
 format_version = 1
 name = "failure_handling"
-use = "hold_out"
+use = "develop"
 skills = ["python-code-style", "logging"]
 prompt = """
 Players can save a profile now. Add load_profile(path) in source/settings/profile.py: it reads a JSON file \
