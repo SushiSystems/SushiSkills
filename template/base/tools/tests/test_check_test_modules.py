@@ -88,6 +88,16 @@ class TestModulesTest(unittest.TestCase):
 
         self.assertEqual(["tests/third/lost.rs"], reported(findings(files)))
 
+    def test_tests_folder_of_a_member_is_read_too(self) -> None:
+        """Reports a lost file beside a package of the workspace, and keeps what its binary declares."""
+        files = {
+            "modules/core/tests/integration/main.rs": "mod reads;\n",
+            "modules/core/tests/integration/reads.rs": "",
+            "modules/core/tests/integration/lost.rs": "",
+        }
+
+        self.assertEqual(["modules/core/tests/integration/lost.rs"], reported(workspace(files)))
+
     def test_autotests_off_leaves_only_the_named_targets(self) -> None:
         """Reports a file Cargo no longer picks up, and keeps a target named without a path."""
         files = {

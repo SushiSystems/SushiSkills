@@ -11,7 +11,7 @@ One decision for every finding of the [problem catalog](PROBLEM_CATALOG.md), for
 | S3 | 3 | Every language fills the eight slots of [the architecture](FOREVER_ARCHITECTURE.md). C# fills them inside `unity-project-layout`; no new skill is opened. |
 | S4 | 7 | `tools/skills/registry.toml` names the one owner of each subject; its checker holds owners and anchors. |
 | S5 | 1 | Owner's ruling: `skills/marketing-copy/`, `hood_english.md`, `hood_turkish.md` and their sources are deleted. |
-| S6 | 4, 5 | `DISPATCH.md` keeps its thirteen numbers, since the owner's global file cites them, and loses the text that repeats a skill. Its opening line stays: it is the owner's test that a worker read the rules. The report's headings stay, and an empty one is one word. The `dispatch:` line stays, because `model-routing` changes its matrix only from those lines. A worker that wrote nothing answers rule 7 with "no scratch file". The window goes with E12. `MEASUREMENT` counted 158 processes and 9.5 s of processor time for one check; phase 5 runs the checkers inside one process and states both numbers. |
+| S6 | 4, 5 | `DISPATCH.md` keeps its thirteen numbers, since the owner's global file cites them, and loses the text that repeats a skill. Its opening line stays: it is the owner's test that a worker read the rules. The report's headings stay, and an empty one is one word. The `dispatch:` line stays, because `model-routing` changes its matrix only from those lines. A worker that wrote nothing answers rule 7 with "no scratch file". The window goes with E12. `MEASUREMENT` counted 158 processes and 9.5 s of processor time for one check. Phase 5 measured the way out of it and set it aside: with 24 checkers in sushicore, one process each took 4.1 s, all of them in turn inside one process 12.6 s, and eight workers that share them 4.0 s. The time is the checkers' own work, so each keeps its process. |
 | S7 | 4 | Owner's ruling: the root skill is written again, see [Root skill and templates](ROOT_SKILL_AND_TEMPLATES.md). |
 | S8 | 5, 6 | Owner's ruling: governed templates and `check_agent_files`. They replace `template/base/AGENTS.md` and `CLAUDE.md`, so that one pair exists. |
 | S9 | 2 to 8 | The table of P1 to P9 below. |
@@ -70,7 +70,7 @@ One decision for every finding of the [problem catalog](PROBLEM_CATALOG.md), for
 | B1 | 2, 5 | The two backspace characters in `terms.txt` become `\b`. `check_agnostic` in sushicore refuses a pattern with a control character, and its test lives there. The routing rows that must name Unity carry its `agnostic: allow` mark; any other line it reports is corrected. |
 | B2 | 3 | The example class is `final`, declares the member it uses and deletes its copies. The rule changes with it: a type that borrows deletes its copies, and only one that owns a resource declares all five. |
 | B3, B4 | 2 | The logger pages use the `SushiLog` namespace, the C++ pack's own format, and no version history. |
-| B5 | 5 | `repository_identity.py` reads the `[module]` table with `tomllib`; the scripts beside it import each other as a package. |
+| B5 | 5 | `repository_identity.py` reads the `[module]` table with `tomllib`; the scripts are the package `settings_run`, and `apply_settings.py` beside it starts them. |
 | B6 | 2 | `K_TEST_TIMES` is in the settings page. |
 | B7, B8 | 1, 2 | `humanizer` follows its own rules on dashes and spelling, and names no company command or device. |
 | B9 to B13 | 2 | Wrong numbers, dead paths, a placeholder, prose in a `Describes:` line and a stale word are corrected. |
@@ -84,7 +84,7 @@ One decision for every finding of the [problem catalog](PROBLEM_CATALOG.md), for
 | P2 | 4, 5 | Search the neighbouring modules before writing a helper. `check_duplication` prints clones of 100 tokens or more in changed files and never fails. |
 | P3 | 4 | Read a declaration, a path or a flag before naming it. |
 | P4 | 2 | Before a package is proposed: its registry entry, its source repository, its age and its licence, each looked up. |
-| P5 | 2, 5 | A test is never weakened, skipped or deleted so that a run passes. A test that contradicts the specification is reported, and that is a finished result. The value checker lists removed assertions and new skips in a `fix` or `feat`. |
+| P5 | 2, 5 | A test is never weakened, skipped or deleted so that a run passes. A test that contradicts the specification is reported, and that is a finished result. The commit-msg hook lists removed cases, lost assertions and new skips in a `fix` or `feat`, and refuses nothing. |
 | P6 | 4 | Proof is a run after the last edit, with its command, scope and output. |
 | P7 | 2, 4 | Check what the user, an issue or a comment says about the code before acting on it, and show what contradicts it. |
 | P8 | 2 | No page, summary or section nobody asked for. `documentation` owns it. |

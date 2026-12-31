@@ -23,7 +23,7 @@ retired, never reused.
 | C14 | Layering | Fails on an import that crosses a module boundary the repository forbids | `repository-layout` |
 | C15 | Test command | Runs the tests by tier with timeouts of 1 s, 10 s and 120 s | `testing` |
 | C16 | Test budget | Reads the run times and fails a tier over its budget of 100 ms, 5 s or 30 s per test | `testing` |
-| C17 | Test shape | Fails on a source file without its mirrored test file | `testing` |
+| C17 | Test shape | Fails on a mirrored test file without its source file; a source file without a test is no finding | `testing` |
 | C18 | Tolerance helper | One comparison helper for floating-point results, provided, never copied by hand; when the repository compares floating-point results | `testing` |
 | C19 | Logging | Fails on output written around the project's logger | `logging` |
 | C20 | CI workflows | Fails on a workflow that skips the check command or a required platform; when the repository has CI | continuous-integration, where installed |

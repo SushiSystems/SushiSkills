@@ -86,7 +86,7 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | B17 | `shared_settings.py`, `ci.yml` | The minimum is 0.26.0 and every CLI needs 0.32.4, so CI checks this repository with an older set | read | 5, 7 | The minimum is read from the repository's `cli/pyproject.toml`; the pin in CI is raised with the sushicore release |
 | B18 | `docs/agent/` | All seven work folders say Open, and the backlog is empty | read | none | The owner's ruling: the folders stay as they are |
 | B19 | `CLAUDE_TEMPLATE.md` | `sl` and `sp` are PowerShell's own `Set-Location` and `Set-ItemProperty` | run | 6 | Those two repositories get the `python -m sushicore.backlog` form |
-| B20 | `settings_sync.py` | Does not see a constant bound by an import and would append it twice | reported | 5 | Parsed with `ast` |
+| B20 | `settings_sync.py` | Does not see a constant bound by an import and would append it twice | run | 5 | Parsed with `ast` |
 | B21 | `cmake-build.md` | Names a command that does not exist, and asks for three parts that already ship | read | 2 | Corrected |
 | B22 | `terms.txt`, `sushisystems-logging` | The lists of products and of logger projects miss SushiSYCL, SushiProfiler, SushiWeb and others | read | 2 | Completed |
 | B23 | `docs/CONTRIBUTING.md`, `GLOSSARY.md`, `NOTICE.md`, `README.md`, `docs/README.md`, `DOCUMENTATION_STYLE_GUIDE.md`, the two `DOCTRINE_SPLIT` pages, `survey.md`, `roles-and-commands.md`, `INTERFACE.md`, `sushisystems-licence` | Sentences about places, versions and definitions that are false today | read | 2, 9 | Each corrected from its source |

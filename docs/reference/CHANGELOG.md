@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-31 — sushisystems-tooling: Replaced the pasted skill map in the agent block by the commands and the five steps of a session (`sushisystems/sushisystems-tooling/CLAUDE_TEMPLATE.md`).
+- 2026-12-31 — sushisystems-tooling: Opened a `P2` or `P3` entry with `--approved` and the owner's words, with no window (`sushisystems/sushisystems-tooling/references/backlog-commands.md`).
+- 2026-12-31 — sushisystems-tooling: Made the settings run a package that reads TOML and imported names, and takes the lowest tooling release from the CLI (`sushisystems/sushisystems-tooling/settings_run/`).
+- 2026-12-31 — project-tools: Held a mirrored test file to its source file, and no source file to a test (`skills/project-tools/references/conformance.md`).
+- 2026-12-31 — template: Turned the test mirror around in the same way, and read the `tests/` folder of each Rust package (`check_test_mirror.py`, `check_test_modules.py`).
 - 2026-12-31 — sushiskills: Wrote the root skill again in 349 words, with the order of the work and of authority before the boundaries (`skills/sushiskills/SKILL.md`).
 - 2026-12-31 — sushiskills: Said how a lesson becomes a rule, or a setting, or nothing (`skills/sushiskills/references/lesson-intake.md`).
 - 2026-12-31 — sushiskills: Loaded one skill for each step instead of every row of a task (`skills/sushiskills/references/skill-map.md`).

@@ -1,39 +1,32 @@
-# The backlog and design block of a repository's AGENTS.md
+# The agent block of a repository's AGENTS.md
 
-Every Sushi repository's `AGENTS.md` carries this block, between `<!-- agent-block:begin -->` and
-`<!-- agent-block:end -->`, with `<alias>` replaced by the CLI of the
-repository (`se`, `sd`, `sr`). A repository with no CLI, such as a web application run by `npm`,
-has the same commands as `python -m sushicore.backlog` and `python -m sushicore.design`. The block
-gives the order of work as commands, not as a pointer to a file. The settings run replaces
-`<skill-map>` with one table: each row of the doctrine's skill map, with the Sushi skill
-`sushisystems-specific` pairs with its skill. After a change to either, `apply_settings.py ROOT
---check` names each repository whose block is stale.
+Every Sushi repository's `AGENTS.md` carries this block between `<!-- agent-block:begin -->` and
+`<!-- agent-block:end -->`, and the settings run rewrites it. `<cli>`, `<backlog>` and `<design>`
+become the repository's own commands: `sr`, `sr backlog` and `sr design` in SushiRuntime. A repository
+without a module CLI has no build row, and its backlog and design commands are
+`python -m sushicore.backlog` and `python -m sushicore.design`. So are those of the two modules whose
+alias PowerShell keeps for a command of its own, `sl` and `sp`; their build row has the CLI's long name.
 
-```
-## Backlog and design
+The rest of the file is the repository's: `Standard:`, `Company layer:` and `Packs:`, a sentence on
+what it is, and `## Traps`. The checker of agent files holds its size. `apply_settings.py ROOT --check` names
+a repository whose block is stale.
 
-1. Session start, when the owner gave no task: `<alias> backlog next`. Take what it gives. A task
-   from the owner comes first.
-2. What the change opens up in its own code is part of the change: finish it. Only what it cannot
-   finish, a ruling of the owner's, a fault elsewhere or a defect in code it does not touch, takes
-   `<alias> backlog add issue ...` or `add work ...`: `P0` or `P1` with `--because`; `P2` or `P3`
-   only when the owner allows it in the window the command opens.
-3. Before changing a module: `<alias> design owner <path>`, and `<alias> backlog here <path>` for
-   the open entries on it.
-4. Finishing: `<alias> backlog close <ID>`, and the changelog line it prints. A commit needs no
-   entry and does not wait on it.
-5. Once per clone: `python -m sushicore.tools install-hooks .`.
+````
+## Commands
 
-State is read with these commands. It is never read from a markdown file or the git log.
+| To | Run |
+| --- | --- |
+| Build and test, never through CMake, Ninja or CTest | `<cli> build`, `<cli> test` |
+| Check, before reporting work as finished | `python -m sushicore.tools check .` |
+| See what is open, on a path or next | `<backlog> here <path>`, `<backlog> next` |
+| See what a module is meant to be | `<design> owner <path>` |
+| Install the hook, once per clone | `python -m sushicore.tools install-hooks .` |
 
-## Skills
+## Work
 
-Load `sushiskills` and `sushisystems-specific` before any work. Then load every skill the row of
-the task names, before the work; nothing else needs to be read to find them. A task touches
-several rows: the change itself, and then its tests, a page that describes it, and
-its commit message. Load the skills of every row its steps reach, not only the first. Each is loaded by
-its name: a harness with a skill tool calls it, and any other opens `<name>/SKILL.md` in its skill
-folder, `~/.claude/skills` or `~/.agents/skills`.
-
-<skill-map>
-```
+1. Load `sushiskills` and `sushisystems-specific` first, and the skill of each step when you come to it. The owner's task comes first; with none, take `<backlog> next`.
+2. Before changing a module, read its design and its open entries. State is read with the commands above, never from a file or the git log.
+3. Finish what the change opens in its own code. The rest gets `<backlog> add`: `P0` or `P1` with `--because`, `P2` or `P3` after the owner's yes with `--approved "<their words>"`.
+4. When finished, run `<backlog> close <ID>` and write the changelog line it prints. A commit needs no entry.
+5. Where this file and the code disagree on a path, a command or a behaviour, the code is right: follow it and report the line.
+````

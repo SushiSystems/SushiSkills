@@ -28,7 +28,7 @@ K_LINE_COMMENT = re.compile(r"^\s*//.*$", re.MULTILINE)
 
 
 def check_test_modules(root: Path) -> list[str]:
-    """Returns a finding for each Rust file under `tests` that no test binary reaches."""
+    """Returns a finding for each Rust file under a test folder that no test binary reaches."""
     packages = read_packages(root)
     if not packages:
         return []
@@ -37,11 +37,12 @@ def check_test_modules(root: Path) -> list[str]:
     for package in packages:
         for key in _test_roots(package, present):
             _walk(root, key, present, reached, owns_folder=True)
+    folders = {K_TESTS, *(_test_folder(package) for package in packages)}
     message = "no test binary declares this file, so none of it runs"
     return [
         format_finding(key, 1, "rule_test_declared", message)
         for key in sorted(present - reached)
-        if is_under(key, K_TESTS)
+        if any(is_under(key, folder) for folder in folders)
     ]
 
 
@@ -55,8 +56,12 @@ def _test_roots(package: Package, present: set[str]) -> Iterator[str]:
             if key in present:
                 yield key
     if package.table.get("package", {}).get("autotests", True):
-        folder = posixpath.normpath(posixpath.join(package.folder, K_TESTS))
-        yield from (key for key in sorted(present) if _is_found(key, folder))
+        yield from (key for key in sorted(present) if _is_found(key, _test_folder(package)))
+
+
+def _test_folder(package: Package) -> str:
+    """Returns the folder Cargo takes a package's test targets from."""
+    return posixpath.normpath(posixpath.join(package.folder, K_TESTS))
 
 
 def _is_found(key: str, folder: str) -> bool:

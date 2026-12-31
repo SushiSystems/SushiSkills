@@ -32,6 +32,15 @@ without.
 | C22 | Module install | `python -m sushicore.tools.documentation.check_module_install` |
 | C23 | Known findings | `python -m sushicore.tools.checking.known_findings` over `tools/known_findings.toml` |
 
+Three more run with the check command and fill no row of the standard:
+
+- `python -m sushicore.tools.documentation.check_agent_files`: the size and the traps of `AGENTS.md`,
+  once the file has a `Packs:` line;
+- `python -m sushicore.tools.security.check_secrets`: private keys and tokens with an issuer's prefix;
+- `python -m sushicore.tools.duplication.check_duplication`: the code a change copies, printed as a note.
+
+A line that opens with `note:` fails nothing. Read it before the commit.
+
 ## A rule written out
 
 ```python

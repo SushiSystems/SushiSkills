@@ -48,6 +48,7 @@ The priorities and their limits are in the `backlog` skill, section "Priority", 
 `add work` and `add issue` take `--priority` with no default. `P0` and `P1` also take `--because`:
 `data-loss`, `broken-gate`, `regression`, `security`, `no-workaround` or `blocks-work`.
 
-A `P2` or `P3` entry, added or lowered to with `set`, needs the owner. The command opens a window on
-their screen with `Allow` and `Refuse`, in every harness alike; a refusal, no answer within 55
-seconds or a machine with no screen writes nothing. Do not work around it.
+A `P2` or `P3` entry, added or lowered to with `set`, needs the owner. At a terminal the command asks.
+In a harness it writes nothing and prints the proposal: pass it on in one line, and after a yes run the
+command again with `--approved "<the owner's words>"`. The words stay in the entry's detail file.
+Never write words the owner did not say.

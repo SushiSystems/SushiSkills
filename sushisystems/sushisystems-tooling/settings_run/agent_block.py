@@ -7,44 +7,55 @@
 from __future__ import annotations
 
 import re
-import sys
+from dataclasses import dataclass
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from .repository_identity import K_TAKEN_ALIASES, alias_of, command_of
 
-from skill_map import K_MAP_PLACEHOLDER, skill_map  # noqa: E402
-
-K_TEMPLATE = Path(__file__).resolve().with_name("CLAUDE_TEMPLATE.md")
-K_BLOCK = re.compile(r"```\n(## Backlog and design.*?)```", re.DOTALL)
+K_TEMPLATE = Path(__file__).resolve().parents[1] / "CLAUDE_TEMPLATE.md"
+K_BLOCK = re.compile(r"````\n(## Commands.*?)````", re.DOTALL)
 K_BLOCK_BEGIN = "<!-- agent-block:begin -->"
 K_BLOCK_END = "<!-- agent-block:end -->"
 K_MARKED = re.compile(re.escape(K_BLOCK_BEGIN) + r".*?" + re.escape(K_BLOCK_END), re.DOTALL)
 K_HEADING = re.compile(r"^## .+$", re.MULTILINE)
+K_CLI_ROW = re.compile(r"^.*<cli>.*\n", re.MULTILINE)
 K_AGENTS_LINE = "@AGENTS.md"
 
 
-def claude_block(alias: str | None) -> str:
-    """Returns the backlog and design block of the template, with the repository's CLI alias.
+@dataclass(frozen=True, slots=True)
+class Commands:
+    """Holds how a repository's commands start: its CLI, None where no module has one, its backlog and its design."""
 
-    A repository with no CLI gets the ``python -m sushicore`` form of the same commands.
-    """
+    cli: str | None
+    backlog: str = "python -m sushicore.backlog"
+    design: str = "python -m sushicore.design"
+
+
+def commands_of(root: Path, alias: str | None = None) -> Commands:
+    """Returns how the commands of a repository start; *alias* replaces the one its files name."""
+    named = alias or alias_of(root)
+    if named is None or named in K_TAKEN_ALIASES:
+        return Commands(command_of(root, named))
+    return Commands(command_of(root, named), f"{named} backlog", f"{named} design")
+
+
+def agent_block(commands: Commands) -> str:
+    """Returns the block of the template with a repository's commands; without a CLI its build row goes."""
     found = K_BLOCK.search(K_TEMPLATE.read_text(encoding="utf-8"))
     if found is None:
         raise ValueError(f"{K_TEMPLATE.name} holds no block")
-    block = found.group(1).replace(K_MAP_PLACEHOLDER, skill_map())
-    if alias is None:
-        return block.replace("<alias> backlog", "python -m sushicore.backlog").replace("<alias> design", "python -m sushicore.design")
-    return block.replace("<alias>", alias)
+    block = K_CLI_ROW.sub("", found.group(1)) if commands.cli is None else found.group(1).replace("<cli>", commands.cli)
+    return block.replace("<backlog>", commands.backlog).replace("<design>", commands.design)
 
 
-def marked_block(alias: str | None) -> str:
+def marked_block(commands: Commands) -> str:
     """Returns the block of the template between its begin and end markers."""
-    return f"{K_BLOCK_BEGIN}\n{claude_block(alias).rstrip()}\n{K_BLOCK_END}"
+    return f"{K_BLOCK_BEGIN}\n{agent_block(commands).rstrip()}\n{K_BLOCK_END}"
 
 
 def block_headings() -> list[str]:
     """Returns the ``##`` headings of the sections the template block owns, in their order."""
-    return K_HEADING.findall(claude_block(None))
+    return K_HEADING.findall(agent_block(Commands(None)))
 
 
 def without_block_sections(text: str) -> str:
@@ -59,7 +70,7 @@ def without_block_sections(text: str) -> str:
     return text if kept == text else kept.rstrip("\n") + "\n"
 
 
-def apply_to_agents(root: Path, alias: str | None) -> bool:
+def apply_to_agents(root: Path, commands: Commands) -> bool:
     """Writes the marked block into a repository's AGENTS.md; returns whether the file changed.
 
     A block already between the markers is replaced; a file without one loses each unmarked section
@@ -67,7 +78,7 @@ def apply_to_agents(root: Path, alias: str | None) -> bool:
     """
     path = root / "AGENTS.md"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    block = marked_block(alias)
+    block = marked_block(commands)
     if K_MARKED.search(text):
         written = K_MARKED.sub(lambda _: block, text, count=1)
     else:
@@ -79,10 +90,10 @@ def apply_to_agents(root: Path, alias: str | None) -> bool:
     return True
 
 
-def block_is_current(root: Path, alias: str | None) -> bool:
+def block_is_current(root: Path, commands: Commands) -> bool:
     """Returns whether a repository's AGENTS.md holds the block this checkout writes today."""
     path = root / "AGENTS.md"
-    return path.is_file() and marked_block(alias) in path.read_text(encoding="utf-8")
+    return path.is_file() and marked_block(commands) in path.read_text(encoding="utf-8")
 
 
 def apply_to_claude(root: Path) -> bool:

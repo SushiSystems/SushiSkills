@@ -9,13 +9,15 @@ The set ships in the shared tooling library's package, under these areas:
 
 - `documentation/`: `check_source_comments.py`, `check_docs_layout.py`, `check_benchmark_page.py`,
   `check_changelog.py`, `check_backlog.py`, `check_design_format.py`, `check_design_topics.py`,
-  `check_module_install.py`, `check_docs_truth.py`, `check_docs_facts.py`, `check_docs_follow.py`
+  `check_module_install.py`, `check_docs_truth.py`, `check_docs_facts.py`, `check_docs_follow.py`,
+  `check_agent_files.py`
 - `layering/`: `check_layering.py`, `check_agnostic.py`, `check_umbrella.py`,
   `check_module_graph.py`
 - `testing/`: `check_test_mirror.py`, `check_test_sizes.py`, `check_test_value.py`,
   `check_test_odr.py`, `check_probes.py`
 - `logs/check_logging.py`, `ci/check_workflows.py`, `checking/check_sushicore_pin.py`,
-  `unlinked/check_unlinked.py`, which names files nothing references
+  `unlinked/check_unlinked.py`, which names files nothing references, `security/check_secrets.py`, and
+  `duplication/check_duplication.py`, which prints and never fails
 
 Read `checkers.md` for what each checker enforces and which skill holds the rule.
 
@@ -43,7 +45,8 @@ lists its own tools, `known_findings.toml`, the hooks, and its own checkers at a
 The library's `install-hooks` command points git at the tracked `tools/hooks/`, which holds
 `commit-msg`. It runs the library's commit-message hook, which enforces the subject grammar of
 `commits`, the pages that follow the changed files and the tests trailer. It then lists the backlog
-entries and design topics an accepted commit left as they were, and does not refuse for them. The checkers run through
+entries and design topics an accepted commit left as they were, and what a `fix` or a `feat` took from
+the tests, and does not refuse for them. The checkers run through
 `python -m sushicore.tools check .` and CI. A rule whose result changes with the date, the backlog's
 age limit and the grace of closed work, reports and fails nothing.
 

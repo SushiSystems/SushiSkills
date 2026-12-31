@@ -13,11 +13,9 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from agent_block import apply_to_agents, apply_to_claude, block_is_current  # noqa: E402
-from repository_identity import alias_of  # noqa: E402
-from settings_sync import apply_to_settings, unwritten_settings  # noqa: E402
+import shared_settings
+from settings_run.agent_block import apply_to_agents, apply_to_claude, block_is_current, commands_of
+from settings_run.settings_sync import apply_to_settings, unwritten_settings
 
 K_EXIT_DONE = 0
 K_EXIT_STALE = 1
@@ -34,15 +32,15 @@ def main(argv: list[str] | None = None) -> int:
     if not (arguments.root / "tools" / "settings.py").is_file():
         print("ROOT has no tools/settings.py; create it from the template first", file=sys.stderr)
         return K_EXIT_USAGE
-    alias = arguments.alias or alias_of(arguments.root)
+    commands = commands_of(arguments.root, arguments.alias)
     if arguments.check:
-        current = block_is_current(arguments.root, alias)
+        current = block_is_current(arguments.root, commands)
         print("AGENTS.md block: " + ("current" if current else "stale; run without --check"))
         return K_EXIT_DONE if current else K_EXIT_STALE
-    print("settings added: " + (", ".join(apply_to_settings(arguments.root)) or "none"))
+    print("settings added: " + (", ".join(apply_to_settings(arguments.root, vars(shared_settings))) or "none"))
     for name in unwritten_settings(arguments.root):
         print(f"{name} not written: set it to the product name the licence blocks use")
-    print("AGENTS.md block: " + ("written" if apply_to_agents(arguments.root, alias) else "current"))
+    print("AGENTS.md block: " + ("written" if apply_to_agents(arguments.root, commands) else "current"))
     print("CLAUDE.md line: " + ("added" if apply_to_claude(arguments.root) else "already there"))
     return K_EXIT_DONE
 
