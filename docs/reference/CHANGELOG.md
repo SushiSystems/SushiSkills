@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-31 — deps: Raised `sushicore` to 0.33.0, whose checks this repository's text describes (`.github/workflows/ci.yml`, `shared_settings.py`).
 - 2026-12-31 — docs: Corrected what the pages say of `tools/`, of the benchmark, of the install and of the words the skills use (`README.md`, `INSTALL.md`, `GLOSSARY.md`, `tools/README.md`).
 - 2026-12-31 — docs: Brought the topics on the doctrine and on the skills to what is built (`docs/design/DOCTRINE_SPLIT/`, `docs/design/SKILLS/`).
 - 2026-12-31 — sushisystems-dependencies: Said that `hub bump` checks each repository it moves (`sushisystems/sushisystems-dependencies/SKILL.md`).
