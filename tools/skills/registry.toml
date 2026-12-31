@@ -56,6 +56,13 @@ owner = "skills/sushiskills/SKILL.md"
 anchor = "Defaults"
 kind = "invariant"
 
+[subjects.premise-check]
+owner = "skills/sushiskills/SKILL.md"
+anchor = "Boundaries"
+kind = "model-aid"
+added = 2026-12-31
+because = "Two agents acted on 96 to 100% of false claims after reading the line that refutes them (arXiv 2612.01056)."
+
 [subjects.solid]
 owner = "skills/sushiskills/references/solid.md"
 anchor = "SOLID"

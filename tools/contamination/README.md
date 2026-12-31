@@ -82,6 +82,7 @@ others, so that "sessions left out" in the report is its result.
 | `results/2026_12_31.jsonl` | The root skill before and after it was written again, on Haiku |
 | `results/2026_12_31_boundary_6.jsonl` | The text before the rewrite and a candidate that changes boundary 6 alone |
 | `results/2026_12_31_boundary_6_deciding.jsonl` | The 96 sessions that accepted that candidate |
+| `results/2026_12_31_check_claims.jsonl` | Boundary 2 with the order to check what a task claims about the code |
 | `results/2026_12_31_load_first.jsonl` | Boundary 6 with the order to load the language skill before any edit, on two cases and the guard |
 | `results/2026_12_31_corrected.jsonl` | The text before the rewrite and the corrected one of v0.2.0, with ten sessions without skills |
 

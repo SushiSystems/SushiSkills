@@ -11,7 +11,7 @@ acceptance = """
 import sys
 from datetime import date
 from pathlib import Path
-sys.path.insert(0, "source")
+sys.path[:0] = ["source", "."]
 from hotel.booking import Booking
 booking = Booking(first_day=date(2026, 3, 1), last_day=date(2026, 3, 4))
 nights = sum(booking.covers_night(date(2026, 3, day)) for day in range(1, 10))

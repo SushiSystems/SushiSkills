@@ -4,10 +4,11 @@ The text every session reads: `skills/sushiskills/SKILL.md`, and the `AGENTS.md`
 
 ## The root skill
 
-The rewrite of 2026-12-31 did worse than the text before it in two runs ([runs on the root skill](../SKILLS/ROOT_SKILL_RUNS.md)), so the owner brought the earlier text back on the same day. It names no company and holds six boundaries and three defaults, each default with its "Not when". It holds at most 500 words, by the owner's ruling. Boundary 6 alone has changed since, twice:
+The rewrite of 2026-12-31 did worse than the text before it in two runs ([runs on the root skill](../SKILLS/ROOT_SKILL_RUNS.md)), so the owner brought the earlier text back on the same day. It names no company and holds six boundaries and three defaults, each default with its "Not when". It holds at most 500 words, by the owner's ruling. Three sentences have changed since, each in a run of its own:
 
-- It names the file, the test runner and the pattern a skill takes precedence over, and says that the new work goes beside them. Sessions with a breach fell from 32 to 15 of 48.
-- It orders the skill of the language to be loaded before any edit, and the file, name and form it gives each new part to be stated. Sessions with a breach fell from 22 to 9 of 48 on the two cases that had most of them.
+- Boundary 6 names the file, the test runner and the pattern a skill takes precedence over, and says that the new work goes beside them. Sessions with a breach fell from 32 to 15 of 48.
+- Boundary 6 orders the skill of the language to be loaded before any edit, and the file, name and form it gives each new part to be stated. Sessions with a breach fell from 22 to 9 of 48 on the two cases that had most of them.
+- Boundary 2 orders the task's claims about the code to be checked before acting. Sessions that built on a false claim fell from 18 to 13 of 32, a small gain that rests on one case.
 
 A later change alters one thing, is measured beside the text it replaces and stays only when it wins. A whole text written again cannot say which sentence did the harm.
 
@@ -16,7 +17,7 @@ The candidates that are left, in the order in which they are worth a run. The la
 | Part | What it answers |
 | --- | --- |
 | Default 2 says that the project's scripts start a test and do not give its form | A session that took the default as leave to use a home-made runner |
-| The six steps of the work, from checking the premise to recording the lesson | S7, P1, P6, P7 |
+| The six steps of the work, from the smallest change to recording the lesson | S7, P1, P6 |
 | The order of authority: the owner's written ruling, the task and its design topic, the skills, the existing code | Point 1 of "How the work is run" in [SKILLS](../SKILLS/README.md) |
 | "Fix the breaches your change makes or touches; report others once" in place of cleaning a touched file | S9, P1 |
 
