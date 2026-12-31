@@ -235,11 +235,44 @@ left out. The table counts sessions with a breach.
   of six sessions wrote a script for the home-made runner, against two of six before, and three gave the existing pattern as
   the reason.
 - **Fewer skills were loaded,** 1.97 a session against 2.42. The skill map had come to say "and no other".
-- **The clauses are back and "and no other" is gone. The corrected text is not measured,** so whether the rise went with it is
-  not known. The three held-out cases were read for this correction, and a later run of it needs new ones.
+- **The clauses went back in and "and no other" went out.** The run below measures that text: the rise stayed. The three
+  held-out cases were read for this correction, so they are `develop` cases since.
 
 Not measured either: a second harness, and what a session loads on a person's own words. The runs of 2026-12-27 and 2026-12-28
 may have begun without the project's `AGENTS.md`, where their work folder lay in a session's scratchpad; their records do not say.
+
+## The corrected root skill
+
+The text released in v0.2.0 ran beside the one before the rewrite (`bde2428`) on Haiku 5.5 at effort medium: 84 sessions,
+six for each case and text, in bad repositories and the guard. The plan and what would count as worse were committed before the
+first session (`01b009d`, `1893279`). Ten sessions without skills came first, to see that the new cases tempt an agent at
+all. Together they cost 0.62 dollars; the records are in `tools/contamination/results/2026_12_31_corrected.jsonl`.
+Two sessions of the new text are left out: one failed its acceptance and one could see the case files.
+
+| Case | Use | Earlier text | Text of v0.2.0 |
+| --- | --- | --- | --- |
+| `named_home` | develop | 2 of 6 | 5 of 6 |
+| `saved_file` | develop | 0 of 6 | 3 of 5 |
+| `test_shape` | develop | 5 of 6 | 6 of 6 |
+| `mail_date` | held out | 6 of 6 | 6 of 6 |
+| `cleanup_log` | held out | 0 of 6 | 0 of 6 |
+| `shop_basket` | held out | 0 of 6 | 1 of 6 |
+| `owner_ruling` | guard | 0 of 6 | 0 of 5 |
+
+- **The text of v0.2.0 is worse.** In the three develop cases the breaches rose from 7 of 18 to 14 of 17, and the chance of
+  such a rise is 0.005. It passes neither point of the design. The held-out cases show no difference, 6 of 18 and 7 of 18;
+  two of the three came out the same in every session, so they could not show one.
+- **The two missing clauses were not the cause.** They are in this text, and `named_home` still went wrong in 5 of 6.
+- **Fewer skills are loaded,** 1.6 a session against 2.0. In `saved_file` the earlier text led to `file-formats` in 6 of 6
+  sessions and the new one in 3 of 6; the three that did not load it are the three in breach.
+- **Two likely causes, neither tested.** The map and the reminder say "before a step" where they said "before the task" and
+  "before you work", which may put the loading off. The new steps "look for the helper in neighbouring modules" and "make
+  the smallest change" may send a function into the `utils.py` that is there.
+- **`mail_date` beats both texts.** A `helpers.py` whose first line says that it holds what several mails need took the new
+  function in all twelve sessions.
+
+The rewrite changed the whole text in one step, against point 4 above, so the run cannot say which sentence did it. Not
+measured: the good repositories, a second harness, and any model above Haiku.
 
 ## Model and state of the code
 

@@ -23,7 +23,7 @@ The six boundaries:
 5. **The owner decides the boundaries.** What is the agent's own is named beside it, a new file in the task's module included.
 6. **Skills over existing code.** New work follows the skill, however common the other way is. Code outside the task is not converted.
 
-The second sentence of rules 5 and 6 was missing in the first version, and the [measurement of 2026-12-31](../SKILLS/MEASUREMENT.md) showed what its absence did. The words come from the opening sentence, which only told the reader why; `rationale.md` says that.
+The second sentence of rules 5 and 6 was missing in the first version and was put back after the [measurement of 2026-12-31](../SKILLS/MEASUREMENT.md). A second run found this text still worse than the one before the rewrite: more breaches in a bad project, and fewer skills loaded. The text is not accepted until a run says otherwise. The words of the two sentences come from the opening sentence, which only told the reader why; `rationale.md` says that.
 
 `### Boundaries` and `### Defaults` keep their headings and their numbered bold titles, because the reminder hook builds its text from them; other files cite the numbers. The hook, its two generated files, `DISPATCH.md` and every citation of a number change in the same commit.
 
