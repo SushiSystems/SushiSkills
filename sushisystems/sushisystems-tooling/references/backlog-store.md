@@ -6,8 +6,7 @@ The backlog holds what is to be done, as one table of entries per area. An entry
 build, fix or check, or a condition a reader can meet and act on: a defect that has a
 workaround, a limitation chosen on purpose, or a fault of the toolchain, a dependency or a
 sibling. It never holds finished work:
-`backlog close` deletes the entry and prints its changelog line, and what works is in the
-root README's `## Status`.
+`backlog close` deletes the entry and prints its changelog line.
 
 ## The store
 

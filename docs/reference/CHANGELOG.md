@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-12-31 — documentation: Removed the Status section from the root README's shape and from the template (`root-readme.md`, `template/base/README.md`).
+
 ## v0.2.1 — 2026-12-31
 
 - 2026-12-31 — sushiskills: Added to boundary 2 that a task's claims about the code are checked before acting; sessions that built on a false one fell from 18 to 13 of 32 (`SKILL.md`).

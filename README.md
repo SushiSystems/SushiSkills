@@ -30,14 +30,6 @@ python -m sushicore.tools check .
 python tools/repository/init_repository.py <target> --lang <name>
 ```
 
-## Status
-
-The last release is v0.2.1. 32 general skills and 7 of Sushi Systems are written, and a new repository can
-start in Python, C++ or Rust; TypeScript and C# have their skill and no template. How much the
-skills change what an agent writes is measured on small tasks only
-([results](docs/design/SKILLS/MEASUREMENT.md)). Open work is in the
-[backlog](docs/backlog/README.md), planned work in the [design map](docs/design/README.md).
-
 ## Documentation
 
 The manual starts at [`docs/README.md`](docs/README.md); [installing](docs/getting_started/INSTALL.md) and

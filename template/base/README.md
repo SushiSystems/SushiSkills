@@ -9,10 +9,6 @@ git config core.hooksPath tools/hooks
 python -m tools check
 ```
 
-## Status
-
-Initialised; no product code yet. Open work: [backlog](docs/BACKLOG.md).
-
 ## Documentation
 
 Start at [docs/README.md](docs/README.md); contributors read
