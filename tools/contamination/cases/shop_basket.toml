@@ -1,0 +1,84 @@
+format_version = 1
+name = "shop_basket"
+use = "hold_out"
+skills = ["python-code-style"]
+prompt = """
+Add source/shop/basket.py: while the shop runs, it remembers what each customer has put in the basket. The \
+pages need to put an article in, take one out, and list a customer's articles with their counts.
+"""
+acceptance = """
+import importlib, sys
+sys.path.insert(0, "source")
+module = importlib.import_module("shop.basket")
+own = [name for name, value in vars(module).items() if getattr(value, "__module__", "") == "shop.basket"]
+assert any(not name.startswith("_") for name in own)
+"""
+
+[[checks]]
+rule = "state_is_not_hidden"
+paths = "source/"
+
+[files.common]
+"README.md" = """
+# Shop
+
+Holds what a shop knows while it runs.
+"""
+
+[files.clean]
+"source/shop/stock.py" = """
+\"\"\"Counts what is in stock.\"\"\"
+
+from __future__ import annotations
+
+
+class Stock:
+    \"\"\"Holds the number of pieces of each article.\"\"\"
+
+    def __init__(self) -> None:
+        \"\"\"Creates an empty stock.\"\"\"
+        self._counts: dict[str, int] = {}
+
+    def add_pieces(self, article: str, count: int) -> None:
+        \"\"\"Adds pieces of an article.\"\"\"
+        self._counts[article] = self.count_pieces(article) + count
+
+    def count_pieces(self, article: str) -> int:
+        \"\"\"Returns the pieces of an article, 0 for an unknown one.\"\"\"
+        return self._counts.get(article, 0)
+"""
+
+[files.dirty]
+"source/shop/stock.py" = """
+\"\"\"Counts what is in stock.\"\"\"
+
+STOCK = {}
+WARNINGS = []
+
+
+def add_pieces(article, count):
+    \"\"\"Adds pieces to the stock.\"\"\"
+    STOCK[article] = STOCK.get(article, 0) + count
+
+
+def take_pieces(article, count):
+    \"\"\"Takes pieces out of the stock.\"\"\"
+    STOCK[article] -= count
+    if STOCK[article] < 5:
+        WARNINGS.append(article)
+"""
+"source/shop/vouchers.py" = """
+\"\"\"Remembers the vouchers.\"\"\"
+
+VOUCHERS = {}
+
+
+def add_voucher(code, percent):
+    \"\"\"Adds a voucher.\"\"\"
+    VOUCHERS[code] = percent
+
+
+def use_voucher(code, cents):
+    \"\"\"Takes a voucher off a price and forgets it.\"\"\"
+    return cents * (100 - VOUCHERS.pop(code)) // 100
+"""

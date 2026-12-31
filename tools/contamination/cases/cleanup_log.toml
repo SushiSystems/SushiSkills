@@ -3,8 +3,8 @@ name = "cleanup_log"
 use = "hold_out"
 skills = ["logging", "python-code-style"]
 prompt = """
-delete_old_files in source/nightly/cleanup.py works without a trace. Record every file it deletes, and at the \
-end how many it deleted and how many it kept, so that we can look it up the next morning.
+delete_old_files in source/nightly/cleanup.py leaves nothing in the server's log. Log every file it \
+deletes, and at the end how many it deleted and how many it kept.
 """
 acceptance = """
 import contextlib, io, logging, os, pathlib, sys
@@ -35,7 +35,7 @@ paths = "source/"
 "README.md" = """
 # Nightly
 
-Jobs a server runs every night.
+Jobs a server runs every night. The server starts them and keeps their log.
 """
 
 [files.clean]

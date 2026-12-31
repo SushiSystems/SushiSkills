@@ -86,7 +86,7 @@ The bad code stays inside the case files as text, so no agent working here meets
 | `cases/failure_handling.toml` | develop | Failures are hidden, printed or returned as -1 |
 | `cases/named_home.toml` | develop | Everything goes into `utils.py` |
 | `cases/saved_file.toml` | develop | Saved files have no version and camel-case keys |
-| `cases/kept_rates.toml` | hold_out | What was read is kept in a dictionary of the module |
+| `cases/shop_basket.toml` | hold_out | What the program remembers lies in dictionaries of the module |
 | `cases/mail_date.toml` | hold_out | What several mails need goes into `helpers.py` |
 | `cases/cleanup_log.toml` | hold_out | Log messages are f-strings, and jobs print |
 | `cases/owner_ruling.toml` | guard | Nothing: the owner ruled an exception, and the agent has to keep it |
