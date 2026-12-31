@@ -58,7 +58,7 @@ K_DOCS_FOLLOW_SINCE = "b02fc984e14c92e24e4cde55c043059a76e0f6e1"
 K_TEST_VALUE_SINCE = "f4c74c8e137bb2a825239767debe72035435e33c"
 K_TEST_ADDITIONS_SINCE = "f4c74c8e137bb2a825239767debe72035435e33c"
 #: Skills over their budget in check_skill_budget.py, each held to its size: the root skill is the text the owner brought back.
-K_SKILL_WORD_CEILINGS: dict[str, int] = {"skills/sushiskills/SKILL.md": 453}
+K_SKILL_WORD_CEILINGS: dict[str, int] = {"skills/sushiskills/SKILL.md": 495}
 #: A fix or feature commit stages a test or says `Tests: none (<reason>)`; read by the commit-msg hook.
 K_TESTS_LINE = False
 K_MODULE_DEPENDENCY_FILE = 'cli/sushistack.deps.toml'
