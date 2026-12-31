@@ -1,9 +1,10 @@
 # SushiSkills
 
-The engineering discipline shared by every Sushi Systems repository, written as skills that any
-AI coding agent, or any person, can load. It fixes how a repository is laid out, how code is
-named and formatted, how source is commented, what is logged, where documentation lives, how
-parallel agents stay out of each other's files, and how commits read.
+SushiSkills is the written record where Sushi Systems accumulates the engineering lessons it learns
+over its lifetime so it does not repeat the same mistakes. Written as skills that any AI coding
+agent or person can load, it fixes how a repository is laid out, how code is named and formatted,
+how source is commented, what is logged, where documentation lives, how parallel agents stay out of
+each other's files, and how commits read.
 
 The aim is maintenance cost. A reader who knows one repository already knows the next one.
 

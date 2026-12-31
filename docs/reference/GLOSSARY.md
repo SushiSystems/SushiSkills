@@ -14,3 +14,4 @@
 | Doctrine split | Keeping the company-neutral skills in `skills/` apart from everything specific to Sushi Systems, which lives under `sushisystems/` |
 | Test time limits | The limits on how long a test, a module's small tests and a pre-merge run take, set in the `testing` skill and read by the project test command; they gate once calibrated |
 | Test pipeline | The stages that run a repository's tests (pre-merge, nightly, weekly) and the practices each runs: sizes, the time limits, sanitizers, shuffled parallel runs, fuzzing, coverage |
+| Make SushiSkills great again | The design topic covering all audited contradictions, engineering flaws, layering leaks and the permanent self-maintaining architecture for lifelong engineering lessons |
