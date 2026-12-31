@@ -1,6 +1,6 @@
 # Doctrine split
 
-**Status:** Open — SushiCore v0.21.0 carries one B-<n> backlog; per-size timeouts, the template and repositories follow (phases 13-15)
+**Status:** Open — SushiCore and the template hold every conformance row; the repositories follow with the next SushiCore release (phase 15)
 **About:** The doctrine in skills/ names no product, company, person or machine; everything specific to Sushi Systems lives under sushisystems/.
 **Modules:** `skills`, `claude`
 
@@ -22,7 +22,7 @@ Decided by the owner on 2026-10-30.
    Each folder there is a skill (the owner, 2026-11-05): `sushisystems-specific` is loaded with `sushiskills` in every
    Sushi repository and names, for each doctrine skill, the Sushi skill loaded beside it, one per
    subject (`sushisystems-tooling`, `sushisystems-testing`, ...). The doctrine reaches them through
-   the repository's `CLAUDE.md`, never by name. It is not git-ignored and not a second repository.
+   the repository's `AGENTS.md`, never by name. It is not git-ignored and not a second repository.
 3. The dependency runs one way: the specific skill builds on the doctrine, the doctrine never names it.
    A checker enforces it.
 4. Backlog and design are used strictly: state from the repository's CLI, entries written only
@@ -60,16 +60,17 @@ has its own skill (`cpp-code-style`, `python-code-style`, `typescript-code-style
 device class or a build tool follows the same shape: a skill of its own, named for the technology,
 and a general skill refers to it by role only. The general skills name no engine, vendor or device.
 
-The shared checkers under `tools/` take the backlog and design command from a setting. A checker
-that enforces a company rule moves to `sushisystems/` with the rule.
+The shared checkers live in SushiCore and read each repository's `tools/settings.py`; a checker of this
+repository alone is in `tools/skills/`.
 
-`check_agnostic.py` scans `skills/` against a list of patterns kept in `tools/settings.py`; the name
-`sushiskills` is allowed.
+SushiCore's `check_agnostic` reads `skills/` and `claude/` against the patterns of
+`sushisystems/sushisystems-specific/terms.txt`. A line may name a technology where it carries the mark
+`agnostic: allow`.
 
 ### Rollout
 
 A change to a shared tool is made in SushiCore and reaches the other repositories as the `sushicore` package at the release their CLI pins; a skill reaches them through the install.
-It must not erase a checker a repository changed for itself (backlog entry RW-29), so phase 8 follows it.
+It must not erase a checker a repository changed for itself.
 
 ### Standard and implementations
 
@@ -92,12 +93,11 @@ its primitive one; see [Standard and implementations](STANDARD_AND_IMPLEMENTATIO
 | 10 | A fact quoted in more than one page has one location with a stable id, a verbatim quote is generated from it, and a command lists who cites it | built |
 | 11 | The standard names roles only and lists them in one conformance list; global CLAUDE.md and DISPATCH.md name no tool | built |
 | 12 | One backlog of B-<n> entries replaces the known-issue and remaining-work split | built |
-| 13 | SushiCore carries every conformance row, hardened, and tests itself against the list | planned |
-| 14 | The template carries every conformance row for a non-Sushi repository, and project-rehab runs it | planned |
-| 15 | Every in-scope Sushi repository passes check on the SushiCore release that carries phase 13 | planned |
+| 13 | SushiCore carries every conformance row, hardened, and tests itself against the list | built |
+| 14 | The template carries every conformance row for a non-Sushi repository, and project-rehab runs it | built |
+| 15 | Every in-scope Sushi repository passes check on the SushiCore release that carries phase 13 | building |
 | 16 | A design is written into its topic from the first draft and docs/agent takes no new folder | built |
 
 ## Open questions
 
-- The marker that gives a fact its id and the marker a quote carries, and which repeated passages
-  of the manual are the first facts to give a home (phase 10).
+None.

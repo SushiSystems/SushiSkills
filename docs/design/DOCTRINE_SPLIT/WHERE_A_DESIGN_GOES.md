@@ -25,8 +25,8 @@ dispatch lines of `model-routing` to the body of the closing commit.
 
 SushiCore's documentation layout check refuses a work folder dated 2026-12-23 or later, so the
 folders already open keep passing until their work closes. The template's check has no
-`docs/agent/` in its tree. SushiCore's end-of-turn hook reports a `SPEC.md` written in a turn that
-changed nothing under `docs/design/`.
+`docs/agent/` in its tree. SushiCore's `commit-msg` hook names a `SPEC.md` committed without a
+change under `docs/design/`, and refuses nothing.
 
 ## Set aside
 

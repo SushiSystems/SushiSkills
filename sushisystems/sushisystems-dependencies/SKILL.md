@@ -26,8 +26,7 @@ The repositories that pin a library change their pin in tier order, one commit e
 when one dependency is pinned at two versions, and it must exit 0, with no dependency pinned at
 two versions, before a release is proposed. `hub bump
 <name> <tag>` changes the pin in each repository in dependency order, lowest tier first, and commits
-nothing. It runs no check: run `python -m sushicore.tools check .` in each repository it changed before
-you commit there. `hub pin <name> <version>` changes one pin without checks.
+nothing. After each move it runs `python -m sushicore.tools check .` there and exits 1 when one fails. `hub pin <name> <version>` changes one pin without checks.
 
 ## Workspace checkouts take precedence
 

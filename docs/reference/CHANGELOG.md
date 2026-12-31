@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-31 — docs: Corrected what the pages say of `tools/`, of the benchmark, of the install and of the words the skills use (`README.md`, `INSTALL.md`, `GLOSSARY.md`, `tools/README.md`).
+- 2026-12-31 — docs: Brought the topics on the doctrine and on the skills to what is built (`docs/design/DOCTRINE_SPLIT/`, `docs/design/SKILLS/`).
+- 2026-12-31 — sushisystems-dependencies: Said that `hub bump` checks each repository it moves (`sushisystems/sushisystems-dependencies/SKILL.md`).
+- 2026-12-31 — template: Started no run for a push that changes prose alone (`template/ci/.github/workflows/check.yml`).
 - 2026-12-31 — sushiskills: Gave the agent a new file in the task's module again, and put the skill above common code in so many words (`skills/sushiskills/SKILL.md`).
 - 2026-12-31 — sushiskills: Dropped the limit of one skill a step, under which sessions loaded fewer skills (`skills/sushiskills/references/skill-map.md`).
 - 2026-12-31 — docs: Recorded 180 sessions on both sides of the new root skill, which did worse in a bad project (`docs/design/SKILLS/MEASUREMENT.md`, `tools/contamination/results/`).

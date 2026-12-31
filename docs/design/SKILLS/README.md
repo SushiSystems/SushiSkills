@@ -1,6 +1,6 @@
 # Skills
 
-**Status:** Open — the measurement is built and the conflicts in the skills are corrected; nothing more is planned
+**Status:** Open — the measurement is built and ran last on 2026-12-31; a further run waits for the owner
 **About:** How an agent is given the owner's engineering judgement: which rules reach it, when, in what form, and how each is proven to help.
 **Modules:** none
 
@@ -60,7 +60,8 @@ The owner found these six worth keeping, 2026-12-27.
    is not converted.
 2. **Intent per module:** a few lines saying what is deliberate, what is accidental and what is
    unknown.
-3. **At most three skills per job,** holding cues and contrasts ("this looks right and is wrong,
+3. **At most three skills per job,** reached by loading one skill a step and never by merging skills (the owner,
+   2026-12-31), holding cues and contrasts ("this looks right and is wrong,
    because") taken from the owner's real corrections.
 4. **A task is told by its intent:** purpose, end state, unwanted result, limits.
 5. **A short finish list made for the job.** What a program can measure goes to the check command.

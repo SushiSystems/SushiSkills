@@ -15,7 +15,7 @@ The aim is maintenance cost. A reader who knows one repository already knows the
 | `skills/` | One folder per rule set; the table of skills is in `skills/README.md` |
 | `claude/` | The owner's global instructions; see `claude/README.md` |
 | `template/` | The files a new repository starts from |
-| `tools/` | The checkers every repository copies; see `tools/README.md` |
+| `tools/` | This repository's own checks, the script that starts a repository, and the benchmark; see `tools/README.md` |
 | `sushisystems/` | The skills and settings that belong to Sushi Systems alone |
 | `docs/` | The manual |
 
@@ -34,7 +34,8 @@ python tools/repository/init_repository.py <target> --lang <name>
 
 The last release is v0.1.1. 32 general skills and 7 of Sushi Systems are written, and a new repository can
 start in Python, C++ or Rust; TypeScript and C# have their skill and no template. How much the
-skills change what an agent writes is not measured yet. Open work is in the
+skills change what an agent writes is measured on small tasks only
+([results](docs/design/SKILLS/MEASUREMENT.md)). Open work is in the
 [backlog](docs/backlog/README.md), planned work in the [design map](docs/design/README.md).
 
 ## Documentation

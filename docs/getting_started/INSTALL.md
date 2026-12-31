@@ -28,4 +28,5 @@ leaving them.
 
 ## Inside a Sushi Systems repository
 
-`AGENTS.md` and `CLAUDE.md` at the repository root name the skills that repository follows.
+`AGENTS.md` at the repository root declares this standard, the company layer and the language and technology
+skills in its `Packs:` line; `CLAUDE.md` imports it.
