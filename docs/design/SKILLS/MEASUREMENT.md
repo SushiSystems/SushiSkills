@@ -305,6 +305,14 @@ out. The records are in `tools/contamination/results/2026_12_31_boundary_6.jsonl
 - **What a decision takes.** If the shares above are the true ones, `mail_date`, `test_shape` and `named_home` with 16 sessions a
   case and text, 96 in all, find the difference in 88 of 100 runs. If the true difference is smaller, they find it less often.
 
+## The deciding run for boundary 6
+
+The plan, by the owner's leave of 2026-12-31 and written before the first session: Haiku 5.5 at effort medium, `mail_date`,
+`test_shape` and `named_home` in the bad repository, 16 sessions for each case and text, 96 in all, `b0bbdd1` against
+`36a0505`. This run alone decides; the 84 sessions above are not added to it. A session that is left out counts as one with a
+breach for its side. The candidate goes to `main` if fewer of its sessions hold a breach over the three cases together,
+with a one-sided chance under 0.05. Any other result keeps the earlier text.
+
 ## Model and state of the code
 
 With skills, Haiku had a breach in 0 of 56 short and 0 of 8 growing sessions from a good start, and in 19 of 56 and
