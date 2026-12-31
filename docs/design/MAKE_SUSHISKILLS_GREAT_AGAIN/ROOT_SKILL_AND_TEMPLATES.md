@@ -8,10 +8,13 @@ The rewrite of 2026-12-31 did worse than the text before it in two runs ([MEASUR
 
 A later change alters one thing, is measured beside the text it replaces and stays only when it wins. A whole text written again cannot say which sentence did the harm.
 
-What the rewrite had added waits for its own turn:
+The candidates, in the order in which they are worth a run. The first has had one, which left it undecided; the last three were part of the rewrite.
 
-| Part | Fault it answers |
+| Part | What it answers |
 | --- | --- |
+| Boundary 6 names the file, the test runner and the pattern a skill takes precedence over, and says where the new work goes (`feature/boundary_6`) | A session that loaded the skill and still followed the code: 18 of 63 |
+| Default 2 says that the project's scripts start a test and do not give its form | A session that took the default as leave to use a home-made runner |
+| The skill of the language that will be written is loaded before the first edit | In the runs of 2026-12-31 every session but eight without the needed skill held a breach, 27 of 35 |
 | The six steps of the work, from checking the premise to recording the lesson | S7, P1, P6, P7 |
 | The order of authority: the owner's written ruling, the task and its design topic, the skills, the existing code | Point 1 of "How the work is run" in [SKILLS](../SKILLS/README.md) |
 | "Fix the breaches your change makes or touches; report others once" in place of cleaning a touched file | S9, P1 |

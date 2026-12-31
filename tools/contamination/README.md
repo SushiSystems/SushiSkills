@@ -75,6 +75,7 @@ other skills that came with it, and the queries that need none.
 | `results/2026_12_28_review.jsonl` | The reviews of those changes, each with its breaches before and after |
 | `results/2026_12_28.jsonl` | The sessions around the corrected skills; the arm "skills_before" ran before the change |
 | `results/2026_12_31.jsonl` | The root skill before and after it was written again, on Haiku |
+| `results/2026_12_31_boundary_6.jsonl` | The text before the rewrite and a candidate that changes boundary 6 alone |
 | `results/2026_12_31_corrected.jsonl` | The text before the rewrite and the corrected one of v0.2.0, with ten sessions without skills |
 
 ## Cases

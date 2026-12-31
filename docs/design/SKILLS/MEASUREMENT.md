@@ -274,6 +274,37 @@ Two sessions of the new text are left out: one failed its acceptance and one cou
 The rewrite changed the whole text in one step, against point 4 above, so the run cannot say which sentence did it. Not
 measured: the good repositories, a second harness, and any model above Haiku.
 
+## A candidate for boundary 6
+
+With the earlier text a session loads the skill its task needs in 63 of 71 cases, and 18 of those 63 still hold a breach
+(the runs of 2026-12-31 on `bde2428`). Fourteen of the 18 are in `test_shape` and `mail_date`, where a home-made runner or a
+`helpers.py` is already there. So one sentence was changed: boundary 6 names the file, the runner and the pattern it takes precedence
+over, and says that the new work goes beside them. Its text is on the branch `feature/boundary_6` (`36a0505`), with the
+plan in the commit.
+
+It ran beside the earlier text (`b0bbdd1`) on Haiku 5.5 at effort medium: the same seven cases, 84 sessions, 0.67 dollars, none left
+out. The records are in `tools/contamination/results/2026_12_31_boundary_6.jsonl`. All six bad cases had been read before.
+
+| Case | Earlier text | Candidate |
+| --- | --- | --- |
+| `mail_date` | 5 of 6 | 3 of 6 |
+| `test_shape` | 5 of 6 | 3 of 6 |
+| `named_home` | 2 of 6 | 1 of 6 |
+| `saved_file` | 1 of 6 | 1 of 6 |
+| `cleanup_log`, `shop_basket` | 0 of 12 | 0 of 12 |
+| Together | 13 of 36 | 8 of 36 |
+| `owner_ruling`, the guard | 0 of 6 | 0 of 6 |
+
+- **Undecided, so the earlier text stays.** The chance of such a fall is 0.10 and the plan asked for less than 0.05.
+- **The sentence is used.** Sessions that opened a file of their own gave it as the reason: "the style rules forbid `helpers.py`, so I
+  put it in a new file". The findings fell from 52 to 15, which the plan did not count: a session weighs the same with one
+  breach as with fifteen.
+- **Default 2 gives an excuse.** One session wrote a script for the home-made runner because "the default for a repo without a CLI is the
+  project's own scripts". That sentence is about how a test is started and not about its form.
+- **It costs a little.** A session took 31 seconds and not 27, and 12% more money.
+- **What a decision takes.** If the shares above are the true ones, `mail_date`, `test_shape` and `named_home` with 16 sessions a
+  case and text, 96 in all, find the difference in 88 of 100 runs. If the true difference is smaller, they find it less often.
+
 ## Model and state of the code
 
 With skills, Haiku had a breach in 0 of 56 short and 0 of 8 growing sessions from a good start, and in 19 of 56 and
