@@ -135,7 +135,8 @@ def rule_cited_paths(page: Page) -> Iterator[str]:
     for number, line in body_lines(page.lines):
         for cited in K_CODE_SPAN.findall(line) if not line.startswith(K_DESCRIBES) else ():
             path = normal_path(cited) if K_PATH.match(cited) else ""
-            if path and (page.root / path.split("/")[0]).exists() and not _exists(page.root, path):
+            top = path.split("/")[0]
+            if top != ".." and (page.root / top).exists() and not _exists(page.root, path):
                 yield _issue(page, number, "rule_cited_paths", f"cites a missing path {cited}")
 
 

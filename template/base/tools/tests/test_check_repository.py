@@ -89,6 +89,12 @@ class CheckRepositoryTest(unittest.TestCase):
         message = "page.md:1: rule_cited_paths: cites a missing path backlog/absent.py"
         self.assertEqual(([message], []), (found, exempt))
 
+    def test_cited_path_that_climbs_from_its_page_is_passed_over(self) -> None:
+        """Passes over a path that starts at the page's parent, not at an entry of the root."""
+        found = [*rule_cited_paths(Page(K_HERE, "docs/a/README.md", ("`../data/absent.tsv`",)))]
+
+        self.assertEqual([], found)
+
     def test_describes_line_citing_a_missing_path_is_reported(self) -> None:
         """Reports the missing path and accepts an existing file and a matching glob."""
         line = "**Describes:** `__init__.py`, `test_*.py`, `absent.py`"

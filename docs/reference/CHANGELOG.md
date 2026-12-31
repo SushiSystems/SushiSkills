@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-31 — template: Stopped the cited path rule from reading a path that starts with `..` as one from the root (`check_repository.py`, `rule_cited_paths`).
 - 2026-12-31 — documentation: Removed the Status section from the root README's shape and from the template (`root-readme.md`, `template/base/README.md`).
 
 ## v0.2.1 — 2026-12-31
