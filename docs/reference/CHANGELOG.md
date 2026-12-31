@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.2.0 — 2026-12-31
+
 - 2026-12-31 — deps: Raised `sushicore` to 0.33.0, whose checks this repository's text describes (`.github/workflows/ci.yml`, `shared_settings.py`).
 - 2026-12-31 — docs: Corrected what the pages say of `tools/`, of the benchmark, of the install and of the words the skills use (`README.md`, `INSTALL.md`, `GLOSSARY.md`, `tools/README.md`).
 - 2026-12-31 — docs: Brought the topics on the doctrine and on the skills to what is built (`docs/design/DOCTRINE_SPLIT/`, `docs/design/SKILLS/`).
@@ -499,8 +501,3 @@
 - 2026-10-03 — storage-discipline: Added the skill that caps agent scratch space and bans binaries and copies in it (`skills/storage-discipline`).
 - 2026-09-24 — claude: Added the global Claude Code instructions (`claude/CLAUDE.md`).
 - 2026-09-17 — marketing-copy: Added the skill banning AI-style marketing copy, with English and Turkish files (`skills/marketing-copy`).
-
-## v0.1.1 — 2026-09-16
-
-- 2026-09-16 — humanizer: Renamed the language files to `generic_english.md` and `generic_turkish.md`.
-- 2026-09-16 — humanizer: Added the `plain_english`, `hood_english` and `hood_turkish` registers (`skills/humanizer`).
