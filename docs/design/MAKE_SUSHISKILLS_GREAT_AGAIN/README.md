@@ -1,6 +1,6 @@
 # Make SushiSkills great again
 
-**Status:** Open — audited twice, decisions final; the phase table says what is built
+**Status:** Open — released in v0.2.0 with sushicore 0.33.0; SushiSYCL has not moved to that sushicore (phase 10)
 **About:** Fixes every contradiction, engineering fault and layering leak in SushiSkills and sets up how it takes in a lesson and stays true.
 **Modules:** none
 
@@ -81,15 +81,15 @@ The pages above hold the structure. The order of the phases follows two rules. W
 
 | Id | Phase | State |
 | --- | --- | --- |
-| 1 | Delete the packs that are not engineering, with every reference to them | built |
+| 1 | Delete the packs that are not engineering, with every reference to them | verified |
 | 2 | Bring each doctrine and company skill to its final text in one pass | built |
 | 3 | Fill the eight slots of C++, Python, Rust, TypeScript and C# in their own idiom, and write the section on kernels | built |
 | 4 | Write the root skill again, with the reminder hook, the dispatch block, the lesson intake and every citation of a rule number | built |
-| 5 | Bring the shared checks, the approval of a backlog entry, the Rust layout and the conformance rows into sushicore | built |
-| 6 | Correct the template's tools and the init script, fill the same rows there, and replace its AGENTS.md and CLAUDE.md | built |
-| 7 | Add the registry and the repository's own checks | built |
+| 5 | Bring the shared checks, the approval of a backlog entry, the Rust layout and the conformance rows into sushicore | verified |
+| 6 | Correct the template's tools and the init script, fill the same rows there, and replace its AGENTS.md and CLAUDE.md | verified |
+| 7 | Add the registry and the repository's own checks | verified |
 | 8 | Repair the benchmark, then measure the commits before and after phase 4 beside each other, with trigger queries added | built |
-| 9 | Reconcile DOCTRINE_SPLIT and SKILLS, and release sushicore and SushiSkills | building |
+| 9 | Reconcile DOCTRINE_SPLIT and SKILLS, and release sushicore and SushiSkills | verified |
 | 10 | Move the repositories to the new release in tier order | building |
 
 ## Open questions

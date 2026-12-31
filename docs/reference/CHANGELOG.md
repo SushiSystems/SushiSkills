@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-31 — docs: Moved the phases the release proves to `verified` and named what phase 10 waits for (`docs/design/MAKE_SUSHISKILLS_GREAT_AGAIN/README.md`).
+- 2026-12-31 — sushisystems-dependencies: Said that `hub bump` moves the `sushicore` CI installs (`sushisystems/sushisystems-dependencies/references/roles-and-commands.md`).
+
 ## v0.2.0 — 2026-12-31
 
 - 2026-12-31 — deps: Raised `sushicore` to 0.33.0, whose checks this repository's text describes (`.github/workflows/ci.yml`, `shared_settings.py`).
