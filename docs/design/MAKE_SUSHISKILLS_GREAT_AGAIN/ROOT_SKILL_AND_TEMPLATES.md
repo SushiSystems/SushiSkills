@@ -30,20 +30,20 @@ The references stay one level deep: `skill-map.md`, `solid.md`, `excuses.md`, `l
 
 ## The templates
 
-They live in `template/agents/`. `init_repository.py` installs them in a new repository, and the company layer's settings run fills the commands of an existing one.
+They live in `template/base/`, in place of the `AGENTS.md` and `CLAUDE.md` there today, whose table of where a repository keeps its state goes into `## Commands`. `init_repository.py` installs them in a new repository. In a repository of the company the settings run keeps writing the block between the `agent-block` markers of `AGENTS.md`, as ruling K12 of `DOCTRINE_SPLIT` says; the block then holds `## Commands` and `## Work`, and no skill map.
 
 | Template | Installed as | Limit |
 | --- | --- | --- |
-| `AGENTS.root.md` | `AGENTS.md` | 80 lines, 3,500 characters |
+| `AGENTS.md` | `AGENTS.md` | 80 lines, 3,500 characters |
 | `AGENTS.module.md` | `<module>/AGENTS.md`, only where a module has a command or a trap of its own | 40 lines, 1,800 characters |
 | `CLAUDE.md` | `CLAUDE.md` | 20 lines, 900 characters; `@AGENTS.md` unless one harness needs more |
 
 The root file has these parts, in this order:
 
-1. `Standard:`, `Company layer:` and `Packs:`, one line each. `Packs:` names the language and technology skills the repository uses. It replaces the pasted table of 35 skills, most of whose rows never apply.
+1. `Standard:`, `Company layer:` and `Packs:`, one line each. `Packs:` names the language and technology skills the repository uses. It replaces the pasted table of 32 rows, most of which never apply.
 2. One sentence on what the repository is.
 3. `## Commands`: check, build, test, backlog, design, hooks.
-4. `## Work`: the order of a session, in at most five lines.
+4. `## Work`: the order of a session, in at most five lines. One of them says: where this file and the code disagree on a path, a command or a behaviour, the code is right; follow it and report the line. How new work is shaped is the skills' subject and not this file's.
 5. `## Traps`: what an agent cannot see in the code and no tool enforces.
 
 There is no layout section. Agents find files as fast without an overview, and an overview goes stale.
@@ -52,22 +52,22 @@ There is no layout section. Agents find files as fast without an overview, and a
 
 A trap is added when an agent would miss it in the code, no compiler or checker can hold it, and it matters in most tasks of that folder. A trap of one module goes in that module's file; one that is true in every repository goes through the lesson intake.
 
-Each trap names a path or a symbol and says why it is there:
+Each trap names a path or a symbol and carries its reason in three fields:
 
 ```markdown
-- `source/link/device.cmake`: pass the device flags `PRIVATE`. <!-- why: a public flag made every test link the device image -->
+- `source/link/device.cmake`: pass the device flags `PRIVATE`. <!-- failed: every test linked the device image; cause: the flag was public; outcome: gone since the change -->
 ```
 
-The reason is what lets the next reader delete the line. Files without reasons grew by 226% because nobody could tell which lines still mattered. The harness strips an HTML comment from `CLAUDE.md` before the model reads it, and other harnesses may not, so a reason is one short clause.
+The reason is what lets the next reader delete the line. The study this rests on tested fixed fields and free prose, and the prose lost nearly all of the gain. Reasons are for whoever maintains the file: shown to the working agent they cost size and helped nothing. A harness that does not strip an HTML comment shows them, so each field is a few words.
 
 ## What the checker holds
 
 `check_agent_files` fails on:
 
 - a file over its limit;
-- a trap with no path or symbol in backticks, or with no reason;
+- a trap with no path or symbol in backticks, one whose path does not exist, or one that lacks a field of its reason;
 - a skill map: a table with more than three rows that name skills;
 - a code block over five lines, commands apart;
 - a `CLAUDE.md` that repeats a section of `AGENTS.md`.
 
-`check_docs_truth` already fails on a path or symbol that does not exist. When a file is above 80% of its limit, the check prints which traps have the oldest reasons, and a new one replaces an old one.
+It resolves paths with the reader of `check_docs_truth`, which does not read these two files itself. When a file is above 80% of its limit, the check prints its traps, oldest line first by `git blame`, and a new one replaces an old one.

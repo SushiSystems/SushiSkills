@@ -12,7 +12,7 @@ Each file belongs to one layer, and a layer names only the layers above it in th
 | Language and technology packs | `cpp-code-style`, `python-code-style`, `rust-code-style`, `typescript-code-style`, `unity-project-layout`, `gpu-development` | How one stack does it | A company name; a rule that contradicts the doctrine |
 | Company and harness | `sushisystems/`, `claude/` | Products, commands, the logger's interface, the licence text; one harness's instructions and hooks | A copy of a rule from the other two |
 
-No folder moves. The registry records the layer of each skill, so the layers cost no renamed path and no broken link.
+No folder moves. The registry records the layer of each skill in its `[skills]` table, so the layers cost no renamed path and no broken link.
 
 ## The eight language slots
 
@@ -29,14 +29,19 @@ A pack answers the same eight questions, each under its own heading in `referenc
 | `Testing` | Where do unit and integration tests go, and how is a size marked? |
 | `Logging` | How is a logger taken and called? |
 
-The generic skill states the rule and links the slot. It lists no languages, so it cannot omit one.
+The generic skill states the rule and names the slot by its role, "the `Testing` slot of the language's pack", without a link: the doctrine stands above the packs, and a new repository receives only the packs of its languages. It lists no languages, so it cannot omit one. `gpu-development` is about a technology and has no slots.
 
 ## The registry
 
-`skills/registry.toml` has one entry per subject:
+`tools/skills/registry.toml` has one entry per subject. It lies beside its checker, because a file under `skills/` may not name a company skill:
 
 ```toml
 format_version = 1
+
+[skills]
+testing = "doctrine"
+cpp-code-style = "pack"
+sushisystems-testing = "company"
 
 [subjects.test-placement]
 owner = "skills/repository-layout/TESTS.md"
@@ -46,10 +51,10 @@ enforced_by = "C17"
 
 [subjects.minimal-diff]
 owner = "skills/sushiskills/SKILL.md"
-anchor = "Boundaries"
+anchor = "Work"
 kind = "model-aid"
 added = 2026-12-31
-because = "Agents edited 2.33 times the lines of the human patch (arXiv 2611.34875)."
+because = "Agents edited 2.33 times the lines of the human patch, 1.09 outside tests (arXiv 2611.34875)."
 ```
 
 - A subject has one owner. Another file links the owner.
@@ -80,7 +85,7 @@ First ask what failed, since three of the four answers add no rule.
 | Check | Holds | Where it runs |
 | --- | --- | --- |
 | `check_registry` | Owners, anchors, kinds, layers and conformance rows | This repository |
-| `check_language_slots` | Each pack has the eight headings, none empty | This repository |
+| `check_language_slots` | Each of the five language packs has the eight headings, none empty | This repository |
 | `check_skill_snippets` | Python, TOML and JSON examples parse. Other languages need a compiler and are read by a person | This repository |
 | `check_skill_budget` | 350 words for the root skill, 800 for the others, 1,024 characters for a description | This repository |
 | `check_agent_files` | Size, reasons and pasted text of `AGENTS.md` and `CLAUDE.md` | Every repository |
@@ -88,9 +93,11 @@ First ask what failed, since three of the four answers add no rule.
 | Tampering rules of `check_test_value` | Removed assertions and new skips in a `fix` or `feat` | Every repository, printed |
 | `check_duplication` | Clones of 100 tokens or more in changed files | Every repository, printed |
 
-A check that fails a run has no known false positive. One that can be wrong prints and exits 0. Each rule has one case it must flag and one it must not.
+A check that fails a run has no known false positive. One that can be wrong prints and exits 0. A rule of a shared check has one case it must flag and one it must not, in the tests of sushicore or of `template/`. This repository holds no tests of its own rules, by the owner's ruling of 2026-12-05, so its four checks stay small enough to read.
 
-Two checks of the first draft are not built. A fixture check for `terms.txt` is a test of `check_agnostic`, where it belongs. A "self conformance" check would have been a collection of facts that the documentation checkers already hold.
+No check runs while an agent works, by the owner's ruling of 2026-12-28. The commit that adds a check states the time it adds to the check command.
+
+Two checks of the first draft are not built. A fixture check for `terms.txt` belongs to `check_agnostic`, which refuses a pattern that cannot match. A "self conformance" check would have been a collection of facts that the documentation checkers already hold.
 
 ## Pruning
 
