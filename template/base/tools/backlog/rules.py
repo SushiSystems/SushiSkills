@@ -21,6 +21,7 @@ from tools.backlog.entry import (
 )
 from tools.backlog.store import K_BACKLOG, BacklogFile, Row, parse_backlog
 from tools.finding import format_finding
+from tools.text_files import read_text
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +44,12 @@ def rule_table(layout: BacklogFile, today: datetime.date) -> Iterator[Problem]:
     """Yields a problem when the table header is missing."""
     if layout.header_line == 0:
         yield Problem(1, f"needs the table headed | {' | '.join(K_COLUMNS)} |")
+
+
+def rule_stray_row(layout: BacklogFile, today: datetime.date) -> Iterator[Problem]:
+    """Yields a problem for each entry that stands outside the table, where no command reads it."""
+    for line in layout.stray_lines:
+        yield Problem(line, "an entry stands outside the table; move it under the header")
 
 
 def rule_row_values(layout: BacklogFile, today: datetime.date) -> Iterator[Problem]:
@@ -87,6 +94,7 @@ def rule_opened(layout: BacklogFile, today: datetime.date) -> Iterator[Problem]:
 K_RULES: tuple[Callable[[BacklogFile, datetime.date], Iterator[Problem]], ...] = (
     rule_next_id,
     rule_table,
+    rule_stray_row,
     rule_row_values,
     rule_required_cells,
     rule_unique_ids,
@@ -109,7 +117,7 @@ def check_backlog(root: Path, today: datetime.date | None = None) -> list[str]:
     path = root / K_BACKLOG
     if not path.is_file():
         return [format_finding(K_BACKLOG, 1, "rule_table", "the backlog file is missing")]
-    return check_backlog_text(path.read_text(encoding="utf-8"), today or datetime.date.today())
+    return check_backlog_text(read_text(path), today or datetime.date.today())
 
 
 def _entries(layout: BacklogFile) -> Iterator[tuple[Row, Entry]]:

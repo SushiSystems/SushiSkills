@@ -10,7 +10,13 @@ import datetime
 import unittest
 
 from tools.backlog.entry import Entry
-from tools.backlog.queries import EntryFilter, entries_on, filter_entries, next_entries
+from tools.backlog.queries import (
+    EntryFilter,
+    entries_on,
+    filter_entries,
+    next_entries,
+    source_path,
+)
 
 K_TEST_SIZE = "small"
 K_TODAY = datetime.date(2026, 12, 1)
@@ -53,3 +59,14 @@ class QueriesTest(unittest.TestCase):
         found = entries_on(K_ENTRIES, "source/a/b.py")
 
         self.assertEqual(["B-1", "B-2"], [e.ident for e in found])
+
+    def test_source_is_read_whole_and_as_git_writes_it(self) -> None:
+        """Keeps a space, drops a section and turns a Windows path around."""
+        cases = {
+            "docs/a b.md": "docs/a b.md",
+            "`docs/a b.md` §2": "docs/a b.md",
+            ".\\source\\a\\": "source/a",
+            "": "",
+        }
+
+        self.assertEqual(cases, {source: source_path(source) for source in cases})

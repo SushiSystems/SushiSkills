@@ -21,6 +21,7 @@ from tools.check_repository import check_repository
 from tools.check_source_comments import check_source_comments
 from tools.check_test_mirror import check_test_mirror
 from tools.check_test_modules import check_test_modules
+from tools.check_text_files import check_text_files
 from tools.check_workflows import check_workflows
 from tools.design.rules import check_design
 from tools.known_findings import apply_known, read_known, read_previous
@@ -29,6 +30,7 @@ from tools.settings import K_SETTINGS
 
 #: One row per checker; a new checker is a new module and a new row.
 K_CHECKERS: tuple[Callable[[Path], list[str]], ...] = (
+    check_text_files,
     check_repository,
     check_backlog,
     check_design,

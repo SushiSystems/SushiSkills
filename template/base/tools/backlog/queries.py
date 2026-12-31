@@ -12,10 +12,11 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from tools.backlog.entry import K_AGE_LIMITS, BacklogError, Entry
+from tools.repository_files import is_under, normal_path
 
 K_READY_STATES = ("open", "unmeasured")
 K_PRIORITY_RANGE = re.compile(r"^(P[0-3])(?:\.\.(P[0-3]))?$")
-K_SOURCE_PATH = re.compile(r"`([^`]+)`|^([^\s`]+)")
+K_SOURCE_CODE = re.compile(r"`([^`]+)`")
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,16 +57,14 @@ def filter_entries(
 
 def entries_on(entries: Sequence[Entry], path: str) -> list[Entry]:
     """Returns the entries whose Source is the path, a folder holding it or a file inside it."""
-    wanted = path.strip().strip("/").replace("\\", "/")
+    wanted = normal_path(path)
     return [entry for entry in entries if _covers(source_path(entry.source), wanted)]
 
 
 def source_path(source: str) -> str:
     """Returns the path a Source cell names, without code marks or a `§<n>` section."""
-    match = K_SOURCE_PATH.search(source.strip())
-    if match is None:
-        return ""
-    return (match[1] or match[2]).split("§")[0].strip().strip("/")
+    match = K_SOURCE_CODE.search(source)
+    return normal_path((match[1] if match else source).split("§")[0])
 
 
 def summary_line(entry: Entry, today: datetime.date) -> str:
@@ -89,4 +88,4 @@ def _covers(source: str, path: str) -> bool:
     """Returns whether a source path and a wanted path are the same or one holds the other."""
     if not source or not path:
         return False
-    return source == path or path.startswith(source + "/") or source.startswith(path + "/")
+    return is_under(path, source) or is_under(source, path)

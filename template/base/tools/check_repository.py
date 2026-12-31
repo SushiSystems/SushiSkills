@@ -2,7 +2,7 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Checks each Markdown page: changelog, skill front matter, links and Describes paths."""
+"""Checks each Markdown page: changelog, skill front matter, links and cited paths."""
 
 from __future__ import annotations
 
@@ -14,10 +14,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tools.finding import format_finding
-from tools.repository_files import list_files
+from tools.markdown import body_lines, relative_links
+from tools.repository_files import list_files, normal_path
+from tools.text_files import read_lines
 
 K_CHANGELOG = "docs/reference/CHANGELOG.md"
-K_LINK = re.compile(r"\]\(([^)\s]+)\)")
 K_INLINE_CODE = re.compile(r"`[^`]*`")
 K_CODE_SPAN = re.compile(r"`([^`]+)`")
 K_DESCRIBES = "**Describes:**"
@@ -45,6 +46,12 @@ K_UNSIZED = (
 )
 
 
+#: Pages whose cited paths may be gone or yet to come.
+K_UNCITED = (*K_UNSIZED, "docs/design/")
+#: A code span that is a path: folders and a name, with no placeholder, option or glob.
+K_PATH = re.compile(r"^(?:\./)?[\w.-]+(?:[/\\][\w.-]+)+[/\\]?$|^[\w.-]+/$")
+
+
 @dataclass(frozen=True, slots=True)
 class Page:
     """Holds one Markdown file and its path from the repository root."""
@@ -57,7 +64,7 @@ class Page:
 def collect(root: Path) -> list[Page]:
     """Returns every Markdown file that is neither ignored nor foreign."""
     return [
-        Page(root, key, tuple((root / key).read_text(encoding="utf-8").splitlines()))
+        Page(root, key, read_lines(root / key))
         for key in list_files(root, (".md",))
     ]
 
@@ -102,22 +109,13 @@ def rule_links(page: Page) -> Iterator[str]:
     """Yields a finding for each relative link that leaves the repository or has no file."""
     folder = (page.root / page.key).parent
     top = page.root.resolve()
-    fenced = False
-    for number, line in enumerate(page.lines, 1):
-        if line.lstrip().startswith("```"):
-            fenced = not fenced
-            continue
-        if fenced:
-            continue
-        for target in K_LINK.findall(K_INLINE_CODE.sub("", line)):
-            if "://" in target or target.startswith(("#", "mailto:")):
-                continue
-            wanted = Path(os.path.normpath(folder.resolve() / target.split("#")[0]))
-            if not wanted.is_relative_to(top):
-                message = f"link leaves the repository: {target}"
-                yield _issue(page, number, "rule_links", message)
-            elif not wanted.exists():
-                yield _issue(page, number, "rule_links", f"broken link {target}")
+    for number, target in relative_links(page.lines):
+        wanted = Path(os.path.normpath(folder.resolve() / target))
+        if not wanted.is_relative_to(top):
+            message = f"link leaves the repository: {target}"
+            yield _issue(page, number, "rule_links", message)
+        elif not wanted.exists():
+            yield _issue(page, number, "rule_links", f"broken link {target}")
 
 
 def rule_describes(page: Page) -> Iterator[str]:
@@ -128,6 +126,17 @@ def rule_describes(page: Page) -> Iterator[str]:
         for cited in K_CODE_SPAN.findall(line):
             if not _exists(page.root, cited):
                 yield _issue(page, number, "rule_describes", f"describes a missing path {cited}")
+
+
+def rule_cited_paths(page: Page) -> Iterator[str]:
+    """Yields a finding for each path in code that starts at an entry of the root and is not there."""
+    if page.key.startswith(K_UNCITED):
+        return
+    for number, line in body_lines(page.lines):
+        for cited in K_CODE_SPAN.findall(line) if not line.startswith(K_DESCRIBES) else ():
+            path = normal_path(cited) if K_PATH.match(cited) else ""
+            if path and (page.root / path.split("/")[0]).exists() and not _exists(page.root, path):
+                yield _issue(page, number, "rule_cited_paths", f"cites a missing path {cited}")
 
 
 def rule_length(page: Page) -> Iterator[str]:
@@ -143,6 +152,7 @@ K_RULES: tuple[Callable[[Page], Iterator[str]], ...] = (
     rule_skill,
     rule_links,
     rule_describes,
+    rule_cited_paths,
     rule_length,
 )
 
@@ -187,7 +197,7 @@ def _entry_problem(
 
 def _exists(root: Path, cited: str) -> bool:
     """Returns whether a cited path, or any match of a glob, is in the repository."""
-    cited = cited.strip().rstrip("/")
+    cited = normal_path(cited)
     if "*" in cited:
         return any(root.glob(cited))
     return (root / cited).exists()

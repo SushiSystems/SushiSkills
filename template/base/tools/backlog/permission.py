@@ -2,47 +2,73 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Asks the owner on their screen whether an entry may be opened, so no agent answers for them."""
+"""Asks the owner at the terminal whether an entry may be opened; without one nobody is asked."""
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Callable
-from typing import Any
+
+from tools.backlog.entry import BacklogError
 
 #: The priorities that need the owner's permission (the `backlog` skill, step 4).
 K_ASKED_PRIORITIES = ("P2", "P3")
-K_WAIT_MS = 55_000
+K_YES = ("y", "yes")
+K_APPROVED = "approved: "
+
+
+def is_at_terminal() -> bool:
+    """Returns whether a person can read the question and type an answer."""
+    return all(stream is not None and stream.isatty() for stream in (sys.stdin, sys.stdout))
 
 
 def ask_owner(
-    question: str, wait_ms: int = K_WAIT_MS, open_window: Callable[[], Any] | None = None
+    question: str,
+    at_terminal: Callable[[], bool] = is_at_terminal,
+    read: Callable[[str], str] = input,
 ) -> bool:
-    """Returns whether the owner allows the entry; no window and no answer both mean no.
+    """Returns whether the owner allows the entry; no terminal and no answer both mean no.
 
     Args:
-        wait_ms: How long the window waits before it closes itself.
-        open_window: Returns the window to ask in; a new Tk window by default.
+        at_terminal: Tells whether there is a terminal to ask at.
+        read: Prints a prompt and returns the line typed after it.
     """
-    try:
-        import tkinter
-    except ImportError:
+    if not at_terminal():
         return False
     try:
-        window = (open_window or tkinter.Tk)()
-    except (RuntimeError, tkinter.TclError):
+        answer = read(f"{question}\n\nOpen it? [y/N] ")
+    except (EOFError, KeyboardInterrupt):
         return False
-    answers: list[bool] = []
+    return answer.strip().casefold() in K_YES
 
-    def answer(allowed: bool) -> None:
-        """Keeps the answer and closes the window."""
-        answers.append(allowed)
-        window.destroy()
 
-    window.title("Backlog: your permission")
-    window.attributes("-topmost", True)
-    tkinter.Label(window, text=question, wraplength=520, justify="left", padx=16, pady=16).pack()
-    tkinter.Button(window, text="Allow", command=lambda: answer(True)).pack(side="left", padx=16)
-    tkinter.Button(window, text="Refuse", command=lambda: answer(False)).pack(side="right", padx=16)
-    window.after(wait_ms, lambda: answer(False))
-    window.mainloop()
-    return answers == [True]
+def require_owner(
+    priority: str, title: str, done_when: str, approved: str, ask: Callable[[str], bool]
+) -> None:
+    """Returns when an entry of a priority may be written.
+
+    Args:
+        approved: The words the owner allowed it with, empty when they were not asked yet.
+
+    Raises:
+        BacklogError: the owner did not allow it, or words were given for an entry that needs none.
+    """
+    if priority not in K_ASKED_PRIORITIES:
+        if approved:
+            raise BacklogError(f"--approved goes with P2 and P3; {priority} needs none")
+        return
+    if approved or ask(f"Open a {priority} backlog entry?\n\n{title}\n\nDone when: {done_when}"):
+        return
+    raise BacklogError(
+        f"a {priority} entry needs the owner's permission, and nothing was written. "
+        f'Proposal: "{title}", done when: {done_when}. Finish it in the change, or ask the owner '
+        'and run the command again with --approved "<their words>"'
+    )
+
+
+def origin_with(origin: str, approved: str) -> str:
+    """Returns an Origin cell that ends with the owner's words, in place of any it held."""
+    if not approved:
+        return origin
+    kept = origin.partition(K_APPROVED)[0].rstrip("; ")
+    return "; ".join(part for part in (kept, f"{K_APPROVED}{approved.strip()}") if part)

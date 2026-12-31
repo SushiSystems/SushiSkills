@@ -12,9 +12,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tools.backlog.entry import K_COLUMNS, BacklogError, Entry, entry_from_cells
+from tools.markdown import table_cells
 
 K_BACKLOG = "docs/BACKLOG.md"
 K_NEXT_ID = re.compile(r"^Next ID: B-(\d+)$")
+K_ROW = re.compile(r"^\s*\|\s*B-\d+\s*\|")
 K_HEADER = "| " + " | ".join(K_COLUMNS) + " |"
 K_RULE = "| " + " | ".join("---" for _ in K_COLUMNS) + " |"
 
@@ -52,12 +54,16 @@ class Backlog:
 
 @dataclass(frozen=True, slots=True)
 class BacklogFile:
-    """Holds the backlog file as written, for the check and for rewriting it."""
+    """Holds the backlog file as written, for the check and for rewriting it.
+
+    `stray_lines` are the lines that look like an entry and stand outside the table.
+    """
 
     lines: tuple[str, ...]
     next_lines: tuple[tuple[int, int], ...]
     header_line: int
     rows: tuple[Row, ...]
+    stray_lines: tuple[int, ...] = ()
 
     def backlog(self) -> Backlog:
         """Returns the entries and the next number.
@@ -83,26 +89,31 @@ def parse_backlog(text: str) -> BacklogFile:
     )
     header_line = next((n for n, line in enumerate(lines, 1) if line == K_HEADER), 0)
     rows: list[Row] = []
-    # The line under the header is the rule; the rows follow until the table ends.
+    # The line under the header is the rule; a blank line ends no table, any other text does.
     for number in range(header_line + 2, len(lines) + 1 if header_line else 0):
         line = lines[number - 1]
-        if not line.startswith("|"):
+        if line.startswith("|"):
+            rows.append(Row(number, table_cells(line)))
+        elif line.strip():
             break
-        cells = tuple(cell.strip() for cell in line.strip().strip("|").split("|"))
-        rows.append(Row(number, cells))
-    return BacklogFile(lines, next_lines, header_line, tuple(rows))
+    held = {row.line for row in rows}
+    strays = tuple(n for n, line in enumerate(lines, 1) if K_ROW.match(line) and n not in held)
+    return BacklogFile(lines, next_lines, header_line, tuple(rows), strays)
 
 
 def read_backlog(root: Path) -> BacklogFile:
     """Returns the parts of the repository's backlog file.
 
     Raises:
-        BacklogError: the file is missing.
+        BacklogError: the file is missing or is not UTF-8 text, which a rewrite would damage.
     """
     path = root / K_BACKLOG
     if not path.is_file():
         raise BacklogError(f"no {K_BACKLOG}")
-    return parse_backlog(path.read_text(encoding="utf-8"))
+    try:
+        return parse_backlog(path.read_text(encoding="utf-8-sig"))
+    except UnicodeDecodeError as error:
+        raise BacklogError(f"{K_BACKLOG} is not UTF-8 text: {error}") from error
 
 
 def read_open_ids(root: Path) -> frozenset[str]:
@@ -115,7 +126,7 @@ def read_open_ids(root: Path) -> frozenset[str]:
 
 def render_backlog(layout: BacklogFile, backlog: Backlog) -> str:
     """Returns the file text with the next number and the entries in place of the old ones."""
-    if layout.header_line == 0 or len(layout.next_lines) != 1:
+    if layout.header_line == 0 or len(layout.next_lines) != 1 or layout.stray_lines:
         raise BacklogError(f"{K_BACKLOG} is out of shape; run the backlog check")
     next_line = layout.next_lines[0][0]
     head = [
@@ -129,7 +140,8 @@ def render_backlog(layout: BacklogFile, backlog: Backlog) -> str:
 
 def write_backlog(root: Path, layout: BacklogFile, backlog: Backlog) -> None:
     """Writes the backlog over the repository's backlog file."""
-    (root / K_BACKLOG).write_text(render_backlog(layout, backlog), encoding="utf-8")
+    text = render_backlog(layout, backlog)
+    (root / K_BACKLOG).write_text(text, encoding="utf-8", newline="\n")
 
 
 def _ordered(entries: Sequence[Entry]) -> list[Entry]:

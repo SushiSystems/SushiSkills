@@ -13,8 +13,9 @@ from collections.abc import Callable
 from pathlib import Path
 
 from tools.backlog.edits import NewEntry, add_entry, close_entry, set_column
-from tools.backlog.permission import K_ASKED_PRIORITIES, ask_owner
 from tools.backlog.entry import K_AGE_LIMITS, K_COLUMNS, BacklogError
+from tools.backlog.lock import backlog_lock
+from tools.backlog.permission import ask_owner, origin_with, require_owner
 from tools.backlog.queries import (
     EntryFilter,
     entries_on,
@@ -24,8 +25,10 @@ from tools.backlog.queries import (
 )
 from tools.backlog.rules import check_backlog
 from tools.backlog.store import K_BACKLOG, read_backlog, write_backlog
+from tools.repository_files import normal_path
 
 K_NEXT_COUNT = 5
+K_APPROVED_HELP = "the owner's own words, when they allowed a P2 or P3 entry"
 
 
 def main(
@@ -79,49 +82,51 @@ def _here(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
 
 def _add(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
     """Adds an entry and prints its ID; a P2 or P3 entry only when the owner allows it."""
-    question = _question(root, options.priority, options.title, options.done_when)
-    if options.priority in K_ASKED_PRIORITIES and not options.ask(question):
-        print(f"error: the owner did not allow a {options.priority} entry", file=sys.stderr)
-        return 1
-    layout = read_backlog(root)
+    approved = options.approved
+    require_owner(options.priority, options.title, options.done_when, approved, options.ask)
     new = NewEntry(
         options.priority,
         options.title,
         options.done_when,
         options.source or "",
         options.blocked_by or "",
-        options.origin or "",
+        origin_with(options.origin or "", approved),
         options.decision,
     )
-    backlog, entry = add_entry(layout.backlog(), new, today)
-    write_backlog(root, layout, backlog)
+    with backlog_lock(root):
+        layout = read_backlog(root)
+        backlog, entry = add_entry(layout.backlog(), new, today)
+        write_backlog(root, layout, backlog)
     print(entry.ident)
     return 0
 
 
-def _question(root: Path, priority: str, title: str, done_when: str) -> str:
-    """Returns what the owner reads before answering."""
-    return f"Open a {priority} backlog entry?\n\n{title}\n\nDone when: {done_when}\n\n{root}"
-
-
 def _set(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
     """Changes one column of an entry; making it a P2 or P3 needs the owner's permission."""
-    layout = read_backlog(root)
-    backlog = set_column(layout.backlog(), options.ident, options.column, options.value)
-    old, new = layout.backlog().find(options.ident), backlog.find(options.ident)
-    if new.priority != old.priority and new.priority in K_ASKED_PRIORITIES:
-        if not options.ask(_question(root, new.priority, new.title, new.done_when)):
-            print(f"error: the owner did not allow a {new.priority} entry", file=sys.stderr)
-            return 1
-    write_backlog(root, layout, backlog)
+    ident, column, value = options.ident, options.column, options.value
+    old = read_backlog(root).backlog()
+    new = set_column(old, ident, column, value).find(ident)
+    if new.priority != old.find(ident).priority:
+        require_owner(new.priority, new.title, new.done_when, options.approved, options.ask)
+    elif options.approved:
+        raise BacklogError("--approved goes with a change of Pri")
+    # The owner may take minutes to answer, so the file is read again before it is written.
+    with backlog_lock(root):
+        layout = read_backlog(root)
+        backlog = set_column(layout.backlog(), ident, column, value)
+        if options.approved:
+            origin = origin_with(backlog.find(ident).origin, options.approved)
+            backlog = set_column(backlog, ident, "Origin", origin)
+        write_backlog(root, layout, backlog)
     return 0
 
 
 def _close(root: Path, options: argparse.Namespace, today: datetime.date) -> int:
     """Deletes an entry and prints the changelog line to write."""
-    layout = read_backlog(root)
-    backlog, line = close_entry(layout.backlog(), options.ident, today, options.commit or "")
-    write_backlog(root, layout, backlog)
+    with backlog_lock(root):
+        layout = read_backlog(root)
+        backlog, line = close_entry(layout.backlog(), options.ident, today, options.commit or "")
+        write_backlog(root, layout, backlog)
     print(line)
     return 0
 
@@ -155,7 +160,7 @@ def _relative(root: Path, path: str) -> str:
     resolved = candidate.resolve() if candidate.is_absolute() or candidate.exists() else None
     if resolved is not None and resolved.is_relative_to(root.resolve()):
         return resolved.relative_to(root.resolve()).as_posix()
-    return path.replace("\\", "/")
+    return normal_path(path)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -181,9 +186,11 @@ def _parser() -> argparse.ArgumentParser:
     adding.add_argument("--blocked-by")
     adding.add_argument("--origin")
     adding.add_argument("--decision", action="store_true")
+    adding.add_argument("--approved", default="", help=K_APPROVED_HELP)
     setting = commands.add_parser("set", help="change one column of an entry")
     for name in ("ident", "column", "value"):
         setting.add_argument(name)
+    setting.add_argument("--approved", default="", help=K_APPROVED_HELP)
     closing = commands.add_parser("close", help="delete an entry and print its changelog line")
     closing.add_argument("ident")
     closing.add_argument("--commit", help="the commit that did the work, when it exists")

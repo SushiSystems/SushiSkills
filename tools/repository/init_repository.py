@@ -27,6 +27,12 @@ from manifest import (  # noqa: E402
     read_manifest,
     write_manifest,
 )
+from owned_files import (  # noqa: E402
+    InitError,
+    is_upstream_owned,
+    replace_owned,
+    write_files,
+)
 
 K_SOURCE = Path(__file__).resolve().parents[2]
 #: The skills every repository receives; a language adds its code-style skill.
@@ -54,16 +60,10 @@ K_SKILL_MAP = "skills/sushiskills/references/skill-map.md"
 K_MAP_ROW = re.compile(r"^\|.*\| `([a-z0-9-]+)` \|$")
 K_MAP_NOTE = "> Changed from SushiSkills: init removed the rows of skills not copied here.\n"
 K_URL = "https://github.com/SushiSystems/SushiSkills"
-#: Files under skills/ or tools/ that become the project's own.
-K_PROJECT_OWNED = frozenset({"tools/steps.toml", "tools/README.md"})
 K_SOURCE_LICENCE_LINE = b"# Licensed under the Apache License 2.0. See LICENSE."
 K_COPIED_LICENCE_LINE = (
     b"# Licensed under the Apache License 2.0. See skills/LICENSE. Path set by init."
 )
-
-
-class InitError(Exception):
-    """Reports a request that init refuses."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,28 +92,25 @@ def plan(request: Request) -> dict[str, bytes]:
     unknown = set(request.languages) - set(languages_available())
     if unknown:
         raise InitError(f"unknown language: {', '.join(sorted(unknown))}")
-    files = _base_files(request)
-    files.update(_skill_files(request.languages))
-    files.update(_language_files(request.languages))
+    names = _skill_names(request.languages)
+    copied = _copied_files(request.languages)
+    files = _base_files(request, [name for name in names if name not in K_CORE_SKILLS])
+    files.update(_skill_files(names))
+    files.update(_language_settings(request.languages))
+    files.update(copied)
     if request.with_ci:
         files.update(_ci_files(request.languages))
-    files["NOTICE.md"] = _notice()
+    files["NOTICE.md"] = _notice(sorted(copied))
     return files
-
-
-def is_upstream_owned(key: str) -> bool:
-    """Returns whether --update replaces the file."""
-    if key in K_PROJECT_OWNED:
-        return False
-    return key.startswith(("skills/", "tools/"))
 
 
 def initialise(request: Request) -> list[str]:
     """Writes the planned files and the manifest and returns the paths written.
 
     Raises:
-        InitError: a file exists already, an update target has no manifest, or an update
-            would replace or delete a file the project edited.
+        InitError: a file exists already; or, of an update, the target has no manifest, its
+            manifest names a file init does not own, a language or the workflow is asked for, or
+            a file the project edited would be replaced or deleted.
     """
     if request.is_update:
         return _update(request)
@@ -121,49 +118,25 @@ def initialise(request: Request) -> list[str]:
     taken = sorted(key for key in files if (request.target / key).exists())
     if taken:
         raise InitError(f"will not overwrite: {', '.join(taken)}")
-    _write(request.target, files)
+    write_files(request.target, files)
     _record(request.target, request.languages, files)
     return sorted(files)
 
 
 def _update(request: Request) -> list[str]:
     """Replaces the upstream-owned files and deletes those no longer copied."""
+    if request.languages or request.with_ci:
+        raise InitError(
+            "--update replaces skills/ and tools/ only; copy a language or the workflow from "
+            "template/languages/ or template/ci/ by hand"
+        )
     manifest = read_manifest(request.target)
     if manifest is None:
         raise InitError(f"--update needs {K_MANIFEST}, which init writes")
-    languages = tuple(dict.fromkeys((*manifest.languages, *request.languages)))
-    planned = plan(replace(request, languages=languages))
-    files = {key: data for key, data in planned.items() if is_upstream_owned(key)}
-    edited = sorted(
-        key
-        for key in {*manifest.files, *files}
-        if _is_edited(request.target / key, manifest.files.get(key), files.get(key))
-    )
-    if edited:
-        raise InitError(f"edited since init, move or restore: {', '.join(edited)}")
-    for key in set(manifest.files) - set(files):
-        (request.target / key).unlink(missing_ok=True)
-    _write(request.target, files)
-    _record(request.target, languages, files)
+    planned = plan(replace(request, languages=manifest.languages))
+    files = replace_owned(request.target, manifest.files, planned)
+    _record(request.target, manifest.languages, files)
     return sorted(files)
-
-
-def _is_edited(path: Path, recorded: str | None, planned: bytes | None) -> bool:
-    """Returns whether a file holds something neither init wrote nor would write."""
-    if not path.is_file():
-        return False
-    current = digest(path.read_bytes())
-    return current != recorded and (planned is None or current != digest(planned))
-
-
-def _write(target: Path, files: Mapping[str, bytes]) -> None:
-    """Writes each file under the target."""
-    for key, data in files.items():
-        path = target / key
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-        if key.startswith("tools/hooks/"):
-            path.chmod(0o755)
 
 
 def _record(target: Path, languages: tuple[str, ...], files: Mapping[str, bytes]) -> None:
@@ -184,22 +157,32 @@ def _source_commit() -> str:
     return done.stdout.strip() or "unknown"
 
 
-def _base_files(request: Request) -> dict[str, bytes]:
-    """Returns the base template with the project name filled in."""
+def _base_files(request: Request, packs: Sequence[str]) -> dict[str, bytes]:
+    """Returns the base template with the project's name and its language skills filled in."""
     name = request.name.encode("utf-8")
+    pack_line = (", ".join(packs) or "none").encode("utf-8")
     files = {}
     for key, data in _tree(K_SOURCE / "template" / "base", "").items():
         if key.endswith(".md"):
-            data = data.replace(b"{{name}}", name)
-        files[key] = data.replace(K_SOURCE_LICENCE_LINE, K_COPIED_LICENCE_LINE)
+            data = data.replace(b"{{name}}", name).replace(b"{{packs}}", pack_line)
+        files[key] = _with_copied_licence(data)
     return files
 
 
-def _skill_files(languages: Sequence[str]) -> dict[str, bytes]:
-    """Returns the copied skills, their licence and the filtered skill map."""
+def _with_copied_licence(data: bytes) -> bytes:
+    """Returns a file whose header names the place init writes the licence to."""
+    return data.replace(K_SOURCE_LICENCE_LINE, K_COPIED_LICENCE_LINE)
+
+
+def _skill_names(languages: Sequence[str]) -> list[str]:
+    """Returns the skills a repository of these languages receives."""
     names = [*K_CORE_SKILLS, *(f"{language}-code-style" for language in languages)]
     names += [name for language in languages for name in _language_skills(language)]
-    names = list(dict.fromkeys(names))
+    return list(dict.fromkeys(names))
+
+
+def _skill_files(names: Sequence[str]) -> dict[str, bytes]:
+    """Returns the copied skills, their licence and the filtered skill map."""
     files: dict[str, bytes] = {}
     for name in names:
         folder = K_SOURCE / "skills" / name
@@ -228,8 +211,17 @@ def _language_skills(language: str) -> list[str]:
     return listed.read_text(encoding="utf-8").split() if listed.is_file() else []
 
 
-def _language_files(languages: Sequence[str]) -> dict[str, bytes]:
-    """Returns steps.toml and .gitignore extended by each language, and the files each copies."""
+def _copied_files(languages: Sequence[str]) -> dict[str, bytes]:
+    """Returns the files each language brings as they stand."""
+    return {
+        key: _with_copied_licence(data)
+        for language in languages
+        for key, data in _tree(K_SOURCE / "template" / "languages" / language / "files", "").items()
+    }
+
+
+def _language_settings(languages: Sequence[str]) -> dict[str, bytes]:
+    """Returns steps.toml and .gitignore extended by each language."""
     base = K_SOURCE / "template" / "base"
     steps = (base / "tools" / "steps.toml").read_bytes()
     ignore = (base / ".gitignore").read_bytes()
@@ -237,12 +229,7 @@ def _language_files(languages: Sequence[str]) -> dict[str, bytes]:
         folder = K_SOURCE / "template" / "languages" / language
         steps += b"\n" + (folder / "steps.toml").read_bytes()
         ignore += (folder / "gitignore").read_bytes()
-    copied = {
-        key: data
-        for language in languages
-        for key, data in _tree(K_SOURCE / "template" / "languages" / language / "files", "").items()
-    }
-    return {**copied, "tools/steps.toml": steps, ".gitignore": ignore}
+    return {"tools/steps.toml": steps, ".gitignore": ignore}
 
 
 def _ci_files(languages: Sequence[str]) -> dict[str, bytes]:
@@ -264,8 +251,10 @@ def _tree(folder: Path, prefix: str) -> dict[str, bytes]:
     }
 
 
-def _notice() -> bytes:
-    """Returns the notice naming the source and the outside works its rules draw on."""
+def _notice(copied: Sequence[str]) -> bytes:
+    """Returns the notice naming the source, the files copied from it and the works it draws on."""
+    listed = "".join(f"- `{key}`\n" for key in copied)
+    also = f"These files come from there too, and belong to this repository:\n\n{listed}\n"
     return (
         "# Notices\n\n"
         f"`skills/` and the code under `tools/` come from [SushiSkills]({K_URL}),\n"
@@ -274,7 +263,8 @@ def _notice() -> bytes:
         "`skills/sushiskills/references/skill-map.md` was changed: rows of skills not copied\n"
         "were removed. The licence path in the headers under `tools/` was set to\n"
         "`skills/LICENSE`. `tools/steps.toml` and `tools/README.md` belong to this repository.\n\n"
-        "The rules of `skills/humanizer` draw on these works:\n\n"
+        + (also if copied else "")
+        +         "The rules of `skills/humanizer` draw on these works:\n\n"
         "- Wikipedia, \"Signs of AI writing\" (CC BY-SA 4.0),\n"
         "  https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing\n"
         "- GOV.UK A to Z style guide (Open Government Licence v3.0),\n"

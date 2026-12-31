@@ -13,3 +13,4 @@ name = "cargo-nextest"
 command = ["cargo", "nextest", "run", "--workspace"]
 requires = "Cargo.toml"
 test = true
+junit = "target/nextest/default/junit.xml"

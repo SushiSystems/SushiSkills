@@ -22,7 +22,7 @@ def pytest_configure(config: pytest.Config) -> None:
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """Adds the timeout of each test's size, and raises when a test has none."""
+    """Adds the timeout of each test's size and its size to the report; raises for one without."""
     unsized = []
     for item in items:
         sizes = [size for size in K_TIMEOUTS if item.get_closest_marker(size) is not None]
@@ -30,5 +30,6 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
             unsized.append(item.nodeid)
             continue
         item.add_marker(pytest.mark.timeout(K_TIMEOUTS[sizes[0]]))
+        item.user_properties.append(("size", sizes[0]))
     if unsized:
         raise pytest.UsageError("tests without exactly one size: " + ", ".join(unsized))

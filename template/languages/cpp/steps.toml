@@ -10,6 +10,10 @@ requires = "CMakeLists.txt"
 
 [[step]]
 name = "ctest"
-command = ["ctest", "--test-dir", "build", "--output-on-failure", "--timeout", "120"]
+command = [
+    "ctest", "--test-dir", "build", "--output-on-failure", "--no-tests=error", "--timeout", "120",
+    "--output-junit", "ctest.xml",
+]
 requires = "CMakeLists.txt"
 test = true
+junit = "build/ctest.xml"

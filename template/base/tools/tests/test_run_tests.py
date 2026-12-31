@@ -60,12 +60,33 @@ class RunTestsTest(unittest.TestCase):
         self.assertNotEqual(0, done.returncode)
         self.assertIn("Timeout", done.stderr)
 
+    def test_hang_outside_every_case_is_ended(self) -> None:
+        """Ends a run whose test module never finishes importing."""
+        (self.folder / "test_import.py").write_text("import time\ntime.sleep(5)\n", encoding="utf-8")
+        script = (
+            "import sys; from pathlib import Path; from tools import run_tests; "
+            "run_tests.K_OUTSIDE_TIMEOUT = 0.5; run_tests.main(Path.cwd(), sys.argv[1:])"
+        )
+
+        done = subprocess.run(
+            [sys.executable, "-B", "-c", script, str(self.folder)],
+            cwd=K_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=4,
+            check=False,
+        )
+
+        self.assertEqual((1, True), (done.returncode, "Timeout" in done.stderr))
+
     def test_large_case_runs_only_when_asked(self) -> None:
         """Skips a failing large case by default and runs it with --size large."""
         write_tests(self.folder, "big", "large", "self.fail('ran')")
 
-        self.assertEqual(0, run_folder(self.folder).returncode)
-        self.assertEqual(1, run_folder(self.folder, "--size", "large").returncode)
+        by_default = run_folder(self.folder)
+        self.assertEqual(1, by_default.returncode)
+        self.assertIn("no case of size small, medium ran", by_default.stdout)
+        self.assertIn("FAIL", run_folder(self.folder, "--size", "large").stderr)
 
     def test_case_without_a_size_is_named(self) -> None:
         """Returns the unsized case and leaves it out of the suite."""

@@ -6,13 +6,14 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import unittest
-from pathlib import Path
 
-from tools.check_commit_message import check_message, rule_subject, rule_tests
+from tools.check_commit_message import check_message, main, rule_subject, rule_tests
+from tools.tests.git_repository import GitRepositoryCase
 
-
-K_TEST_SIZE = "small"
+K_TEST_SIZE = "medium"
 
 
 class SubjectTest(unittest.TestCase):
@@ -63,14 +64,41 @@ class TestsRuleTest(unittest.TestCase):
                 self.assertEqual([], list(rule_tests(message, changed)))
 
 
-class CheckMessageTest(unittest.TestCase):
-    """Tests check_message."""
+class CheckMessageTest(GitRepositoryCase):
+    """Tests check_message and main."""
+
+    def refusals(self, message: str) -> str:
+        """Returns what the hook prints for a message."""
+        path = self.root / ".git" / "COMMIT_EDITMSG"
+        path.write_text(message, encoding="utf-8")
+        error = io.StringIO()
+        with contextlib.redirect_stderr(error):
+            main(self.root, [str(path)])
+        return error.getvalue()
+
+    def test_amend_of_a_tested_feature_is_accepted(self) -> None:
+        """Judges a reworded commit by the test it holds and not by the empty change over it."""
+        self.commit("source/a.py", "x = 1\n")
+        self.commit("tests/test_a.py", "x = 1\n")
+
+        self.assertEqual("", self.refusals("feat(core): add the value\n"))
+
+    def test_merge_answers_for_its_subject_only(self) -> None:
+        """Asks no test and no page of what a merge brings in."""
+        self.commit("a.txt", "a")
+        self.git("checkout", "-q", "-b", "side")
+        self.commit("source/a.py", "x = 1\n")
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--no-ff", "--no-commit", "side")
+
+        self.assertEqual("", self.refusals("feat(core): bring the value\n"))
+        self.assertIn("the subject is", self.refusals("Bring the value\n"))
 
     def test_message_reports_its_subject(self) -> None:
         """Returns the problem of a refused subject."""
-        root = Path(__file__).resolve().parent
+        self.commit("a.txt", "a")
 
-        problems = check_message("Fixed it\n", root, [])
+        problems = check_message("Fixed it\n", self.root, "HEAD")
 
         self.assertEqual(1, len(problems))
         self.assertTrue(problems[0].startswith("the subject is"))

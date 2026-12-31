@@ -30,13 +30,13 @@ The references stay one level deep: `skill-map.md`, `solid.md`, `excuses.md`, `l
 
 ## The templates
 
-They live in `template/base/`, in place of the `AGENTS.md` and `CLAUDE.md` there today, whose table of where a repository keeps its state goes into `## Commands`. `init_repository.py` installs them in a new repository. In a repository of the company the settings run keeps writing the block between the `agent-block` markers of `AGENTS.md`, as ruling K12 of `DOCTRINE_SPLIT` says; the block then holds `## Commands` and `## Work`, and no skill map.
+The root pair lives in `template/base/`, where `init_repository.py` installs it in a new repository and fills in the `Packs:` line; the table of where a repository keeps its state is part of `## Commands`. The file of a module lives in `template/module/`, so that the checker of agent files reads it as one. In a repository of the company the settings run keeps writing the block between the `agent-block` markers of `AGENTS.md`, as ruling K12 of `DOCTRINE_SPLIT` says; the block then holds `## Commands` and `## Work`, and no skill map.
 
 | Template | Installed as | Limit |
 | --- | --- | --- |
-| `AGENTS.md` | `AGENTS.md` | 80 lines, 3,500 characters |
-| `AGENTS.module.md` | `<module>/AGENTS.md`, only where a module has a command or a trap of its own | 40 lines, 1,800 characters |
-| `CLAUDE.md` | `CLAUDE.md` | 20 lines, 900 characters; `@AGENTS.md` unless one harness needs more |
+| `template/base/AGENTS.md` | `AGENTS.md` | 80 lines, 3,500 characters |
+| `template/module/AGENTS.md` | `<module>/AGENTS.md`, copied by hand, only where a module has a command or a trap of its own | 40 lines, 1,800 characters |
+| `template/base/CLAUDE.md` | `CLAUDE.md` | 20 lines, 900 characters; `@AGENTS.md` unless one harness needs more |
 
 The root file has these parts, in this order:
 

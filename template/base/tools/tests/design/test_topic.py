@@ -38,7 +38,8 @@ class TopicTest(unittest.TestCase):
             topic("NONE", "none"),
         ]
 
-        paths = ("source/audio/mix.py", "source/x.py", "docs/a.md")
+        paths = ("source/audio/mix.py", ".\\source\\audio\\", "source/x.py", "docs/a.md")
         found = [owner_of(topics, path) for path in paths]
 
-        self.assertEqual(["AUDIO", "ENGINE", None], [t.name if t else None for t in found])
+        names = [t.name if t else None for t in found]
+        self.assertEqual(["AUDIO", "AUDIO", "ENGINE", None], names)

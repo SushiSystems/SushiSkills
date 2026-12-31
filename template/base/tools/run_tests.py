@@ -21,6 +21,8 @@ from tools.junit import K_SIZES, CaseTime, write_junit
 K_SIZE_NAME = "K_TEST_SIZE"
 K_DEFAULT_SIZES = ("small", "medium")
 K_LOADER_MODULE = "unittest.loader"
+#: The timeout of what runs between two cases: an import, a class or module fixture.
+K_OUTSIDE_TIMEOUT = max(K_TIMEOUTS.values())
 
 
 class TimedResult(unittest.TextTestResult):
@@ -41,9 +43,9 @@ class TimedResult(unittest.TextTestResult):
         self._started = time.perf_counter()
 
     def stopTest(self, test: unittest.TestCase) -> None:  # noqa: N802
-        """Disarms the timeout and records the case's time."""
+        """Arms the timeout of what runs before the next case and records the case's time."""
         seconds = time.perf_counter() - self._started
-        faulthandler.cancel_dump_traceback_later()
+        faulthandler.dump_traceback_later(K_OUTSIDE_TIMEOUT, exit=True)
         if size_of(test):
             self.times.append(CaseTime(test.id(), size_of(test), seconds))
         super().stopTest(test)
@@ -95,13 +97,19 @@ def main(root: Path, arguments: list[str]) -> int:
     sizes = K_SIZES if "all" in options.size else tuple(options.size) or K_DEFAULT_SIZES
     folder = (root / options.folder).resolve()
     top = root.resolve() if folder.is_relative_to(root.resolve()) else folder
-    found = unittest.defaultTestLoader.discover(str(folder), top_level_dir=str(top))
-    suite, unsized = select_cases(found, sizes)
-    result = run_suite(suite, K_TIMEOUTS, sys.stderr)
+    faulthandler.dump_traceback_later(K_OUTSIDE_TIMEOUT, exit=True)
+    try:
+        found = unittest.defaultTestLoader.discover(str(folder), top_level_dir=str(top))
+        suite, unsized = select_cases(found, sizes)
+        result = run_suite(suite, K_TIMEOUTS, sys.stderr)
+    finally:
+        faulthandler.cancel_dump_traceback_later()
     failed = [test.id() for test, _ in (*result.failures, *result.errors)]
     if options.junit:
         write_junit(options.junit, result.times, failed)
     findings = [f"{name}: declares no {K_SIZE_NAME}" for name in unsized]
+    if not suite.countTestCases():
+        findings.append(f"{options.folder.as_posix()}: no case of size {', '.join(sizes)} ran")
     findings += judge_cases(root, options.folder.as_posix(), result.times, root / K_EXEMPTIONS)
     for finding in findings:
         print(finding)

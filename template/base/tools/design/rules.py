@@ -12,6 +12,7 @@ from pathlib import Path
 
 from tools.design.topic import K_ABOUT, K_MODULES, K_STATUS, Topic, read_topics
 from tools.finding import format_finding
+from tools.markdown import table_cells
 
 K_SECTIONS = ("Problem", "Solution", "Literature review", "Design", "Phases", "Open questions")
 #: The four status forms of `AGENT_WORK.md`.
@@ -22,7 +23,7 @@ K_STATUS_FORMS = re.compile(
     r"|Withdrawn — \d{4}-\d{2}-\d{2}, \S)"
 )
 K_STATUS_LENGTH = 160
-K_PHASE_COLUMNS = ["Id", "Phase", "State"]
+K_PHASE_COLUMNS = ("Id", "Phase", "State")
 K_PHASE_STATES = ("planned", "building", "built", "verified", "withdrawn")
 K_CLOSED_STATES = ("verified", "withdrawn")
 
@@ -69,7 +70,7 @@ def rule_phase_table(topic: Topic) -> Iterator[str]:
     if section is None:
         return
     heading, body = section[0][0], section[1:]
-    rows = [(number, _cells(line)) for number, line in body if line.startswith("|")]
+    rows = [(number, table_cells(line)) for number, line in body if line.startswith("|")]
     if not rows:
         if not any(line.strip() == "None." for _, line in body):
             message = f"Phases holds a table of {', '.join(K_PHASE_COLUMNS)}, or None."
@@ -97,21 +98,16 @@ def rule_shipped(topic: Topic) -> Iterator[str]:
         yield format_finding(topic.key, line, "rule_shipped", message)
 
 
-def _cells(line: str) -> list[str]:
-    """Returns the trimmed cells of a table row."""
-    return [cell.strip() for cell in line.strip().strip("|").split("|")]
-
-
-def _phase_rows(topic: Topic) -> list[list[str]]:
+def _phase_rows(topic: Topic) -> list[tuple[str, ...]]:
     """Returns the rows of a phase table of the right columns, none otherwise."""
     section = topic.section("Phases") or ()
-    rows = [_cells(line) for _, line in section if line.startswith("|")]
+    rows = [table_cells(line) for _, line in section if line.startswith("|")]
     if not rows or rows[0] != K_PHASE_COLUMNS:
         return []
     return [cells for cells in rows[2:] if len(cells) == len(K_PHASE_COLUMNS)]
 
 
-def _row_problems(place: int, cells: list[str]) -> Iterator[str]:
+def _row_problems(place: int, cells: Sequence[str]) -> Iterator[str]:
     """Yields what is wrong with the phase row at a place in the table."""
     if len(cells) != len(K_PHASE_COLUMNS):
         yield f"a phase row has {len(K_PHASE_COLUMNS)} cells, not {len(cells)}"

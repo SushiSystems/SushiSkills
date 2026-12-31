@@ -2,71 +2,67 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Tests asking the owner before a backlog entry is opened, without a screen."""
+"""Tests asking the owner before a backlog entry is opened."""
 
 from __future__ import annotations
 
 import unittest
-from collections.abc import Callable
-from typing import Any
-from unittest import mock
 
-from tools.backlog.permission import ask_owner
+from tools.backlog.entry import BacklogError
+from tools.backlog.permission import ask_owner, origin_with, require_owner
 
-K_TEST_SIZE = "medium"
+K_TEST_SIZE = "small"
 
 
-class Window:
-    """Stands for a Tk window: its main loop presses one button, or lets the wait run out."""
-
-    def __init__(self, press: str) -> None:
-        """Keeps the button to press, empty for no answer."""
-        self.press = press
-        self.buttons: dict[str, Callable[[], None]] = {}
-        self.timeout: Callable[[], None] = lambda: None
-
-    def after(self, wait_ms: int, call: Callable[[], None]) -> None:
-        """Keeps what runs when the wait is over."""
-        self.timeout = call
-
-    def mainloop(self) -> None:
-        """Presses the button, or times out."""
-        self.buttons.get(self.press, self.timeout)()
-
-    def __getattr__(self, name: str) -> Callable[..., None]:
-        """Accepts every other window call."""
-        return lambda *arguments, **options: None
-
-
-class Button:
-    """Stands for a button: registers its command with its window."""
-
-    def __init__(self, window: Window, text: str, command: Callable[[], None], **_: Any) -> None:
-        """Adds the command under the button's text."""
-        window.buttons[text] = command
-
-    def pack(self, **_: Any) -> None:
-        """Places nothing."""
+def refuse(question: str) -> bool:
+    """Answers no."""
+    return False
 
 
 class AskOwnerTest(unittest.TestCase):
     """Tests ask_owner."""
 
-    def answer(self, press: str) -> bool:
-        """Returns the answer when the owner presses a button."""
-        with mock.patch("tkinter.Button", Button), mock.patch("tkinter.Label"):
-            return ask_owner("Open it?", open_window=lambda: Window(press))
+    def test_only_a_typed_yes_allows(self) -> None:
+        """Takes y and yes, and neither an empty line nor another word."""
+        answers = {"y": True, " Yes ": True, "": False, "n": False, "sure": False}
 
-    def test_only_allow_means_yes(self) -> None:
-        """Takes Allow as yes, and Refuse and silence as no."""
-        self.assertEqual(
-            [True, False, False], [self.answer(press) for press in ("Allow", "Refuse", "")]
-        )
+        found = {
+            answer: ask_owner("Open it?", at_terminal=lambda: True, read=lambda prompt: answer)
+            for answer in answers
+        }
 
-    def test_no_window_means_no(self) -> None:
-        """Refuses on a machine that can open none."""
+        self.assertEqual(answers, found)
 
-        def fail() -> None:
-            raise RuntimeError("no display")
+    def test_nobody_is_asked_without_a_terminal(self) -> None:
+        """Refuses without reading a line."""
 
-        self.assertFalse(ask_owner("Open it?", open_window=fail))
+        def fail(prompt: str) -> str:
+            raise AssertionError("asked")
+
+        self.assertFalse(ask_owner("Open it?", at_terminal=lambda: False, read=fail))
+
+
+class RequireOwnerTest(unittest.TestCase):
+    """Tests require_owner and origin_with."""
+
+    def test_refused_entry_raises_its_proposal(self) -> None:
+        """Names the title, the end and the way to pass the owner's words on."""
+        with self.assertRaises(BacklogError) as raised:
+            require_owner("P3", "Tidy x", "x is tidy", "", refuse)
+
+        for words in ('"Tidy x"', "x is tidy", "--approved"):
+            self.assertIn(words, str(raised.exception))
+
+    def test_owners_words_stand_in_for_the_question(self) -> None:
+        """Passes a P2 with words, and refuses words on an entry that needs none."""
+        require_owner("P2", "t", "d", "yes, open it", refuse)
+        with self.assertRaises(BacklogError):
+            require_owner("P1", "t", "d", "yes, open it", refuse)
+
+    def test_origin_ends_with_the_last_words(self) -> None:
+        """Keeps where the entry came from and replaces older words."""
+        first = origin_with("toolchain", "yes")
+
+        self.assertEqual("toolchain; approved: yes", first)
+        self.assertEqual("toolchain; approved: lower it", origin_with(first, "lower it"))
+        self.assertEqual("approved: yes", origin_with("", "yes"))

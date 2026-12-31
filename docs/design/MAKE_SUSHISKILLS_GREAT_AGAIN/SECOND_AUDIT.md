@@ -102,19 +102,19 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | T2 | template `backlog/command.py` | `set` reads, waits for the owner, then writes the old copy over what others wrote | read | 6 | Ask first; read and write under a lock |
 | T3 | template `check_layering.py` | `from acme import app` and `import os, acme.app` cross a forbidden boundary unseen | run | 6 | `ast` for Python, whole statements for the others |
 | T4 | template `check_commit_message.py` | Amending the message of a `feat` that has its test is refused | run | 6 | An empty change list is compared with the parent commit |
-| T5 | template `check_commit_message.py` | A merge is judged as one new change | reported | 6 | Skipped while a merge is in progress |
+| T5 | template `check_commit_message.py` | A merge is judged as one new change | read | 6 | Skipped while a merge is in progress |
 | T6 | template `check_logging.py`, `comment_rules.py` | `std::printf`, `sys.stdout.write`, a `print` after `if`, and `TODO` at the end of a line pass | run | 6 | Read by syntax for Python; the C++ list gains the `std::` forms |
 | T7 | template `settings.py`, `check_source_comments.py` | A byte-order mark in `steps.toml`, or one undecodable page, ends the check in a traceback | run | 6 | One reader, `utf-8-sig`, and a finding that names the file |
 | T8 | template `languages/python/steps.toml` | A repository started with Python and C++ fails its own first check | run | 6 | The step needs a test file, not a folder |
 | T9 | template `conformance.py` | Claims C10 for cited paths, and the timeouts and budgets of C15 and C16, and does neither | run, read | 6 | Built, or the row says it is not filled |
-| T10 | template `known_findings.py` | "Only shrinks" cannot fail in CI | reported | 6 | Compared with the merge base |
-| T11 | template `docs_follow.py` | A move hides the old path from the pages that describe it | reported | 6 | `--no-renames` |
-| T12 | template `check_workflows.py` | Passes a repository whose workflows never run the check | reported | 6 | Fails when none does |
-| T13 | template `design/topic.py`, `check_test_mirror.py` | A path written with `.\` or an ending slash gives a wrong answer; `compile_` tests are refused | reported | 6 | One function normalises paths |
-| T14 | template `run_tests.py` | A hang outside a case never ends, and zero tests pass | reported | 6 | A limit on the run; zero tests fail |
-| T15 | template `store.py`, `queries.py`, `edits.py`, `check_docs_layout.py` | Rows after a blank line are ignored, a source with a space is cut, links are parsed in two places | reported | 6 | Corrected; one reader of Markdown |
+| T10 | template `known_findings.py` | "Only shrinks" cannot fail in CI | run | 6 | Compared with the merge base |
+| T11 | template `docs_follow.py` | A move hides the old path from the pages that describe it | run | 6 | `--no-renames` |
+| T12 | template `check_workflows.py` | Passes a repository whose workflows never run the check | run | 6 | Fails when none does |
+| T13 | template `design/topic.py`, `check_test_mirror.py` | A path written with `.\` or an ending slash gives a wrong answer; `compile_` tests were said to be refused, and are not | run | 6 | One function normalises paths |
+| T14 | template `run_tests.py` | A hang outside a case never ends, and zero tests pass | run, read | 6 | A limit on the run; zero tests fail |
+| T15 | template `store.py`, `queries.py`, `edits.py`, `check_docs_layout.py` | Rows after a blank line are ignored, a source with a space is cut, links are parsed in two places | run | 6 | Corrected; one reader of Markdown |
 | T16 | `tools/provision/link_skills.py` | `Path.is_junction` needs Python 3.12 and the floor is 3.11 | read | 7 | Guarded |
-| T17 | `init_repository.py` | `--update --ci` and `--update --lang` report success and add nothing; language files cite a `LICENSE` that is not there | reported | 6 | Refused with a message; the line is rewritten |
+| T17 | `init_repository.py` | `--update --ci` and `--update --lang` report success and add nothing; language files cite a `LICENSE` that is not there | read | 6 | Refused with a message; the line is rewritten |
 | T18 | `tools/repository/`, `tools/provision/` | The code that overwrites and deletes files in other repositories has no test | read | 6, 7 | The owner's ruling: these two folders have tests |
 
 ## The benchmark (M1 to M8)

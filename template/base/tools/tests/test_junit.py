@@ -42,6 +42,23 @@ class JunitTest(unittest.TestCase):
             cases,
         )
 
+    def test_size_is_read_where_each_runner_writes_the_name(self) -> None:
+        """Finds the prefix in a CTest name, in a Rust test's path and in a pytest property."""
+        cases = (
+            '<testcase classname="Medium_Io.Reads" name="Medium_Io.Reads" time="1"/>',
+            '<testcase classname="acme::api" name="time::tests::medium_reads" time="1"/>',
+            '<testcase classname="tests.test_a" name="test_b" time="1"><properties>'
+            '<property name="size" value="medium"/></properties></testcase>',
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "run.xml"
+            path.write_text(f"<testsuite>{''.join(cases)}</testsuite>", encoding="utf-8")
+
+            cases_read = read_junit(path)
+
+        self.assertEqual(["medium"] * 3, [case.size for case in cases_read])
+        self.assertEqual("Medium_Io.Reads", cases_read[0].name)
+
     def test_written_run_reads_back_with_its_sizes(self) -> None:
         """Keeps each case's name, size and time through a file."""
         cases = [CaseTime("pkg.T.test_a", "small", 0.25), CaseTime("pkg.T.test_b", "medium", 2.0)]

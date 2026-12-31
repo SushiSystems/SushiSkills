@@ -14,6 +14,7 @@ from pathlib import Path
 from tools.cargo_workspace import Package, read_packages
 from tools.finding import format_finding
 from tools.repository_files import is_under, list_files
+from tools.text_files import read_text
 
 K_TESTS = "tests"
 K_ROOT = "main.rs"
@@ -75,7 +76,7 @@ def _walk(root: Path, key: str, present: set[str], reached: set[str], owns_folde
     if key in reached:
         return
     reached.add(key)
-    text = K_LINE_COMMENT.sub("", (root / key).read_text(encoding="utf-8"))
+    text = K_LINE_COMMENT.sub("", read_text(root / key))
     for declared, owns in _declared(key, text, present, owns_folder):
         _walk(root, declared, present, reached, owns)
 

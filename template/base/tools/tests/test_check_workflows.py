@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from tools.check_workflows import K_RULES, without_comments
+from tools.check_workflows import K_RULES, rule_any_workflow, without_comments
 
 K_TEST_SIZE = "small"
 K_PLATFORMS = ("windows-latest", "ubuntu-latest")
@@ -37,6 +37,13 @@ class WorkflowsTest(unittest.TestCase):
 
         self.assertEqual(["rule_runs_check"], rules(skipped))
         self.assertEqual(["rule_platforms"], rules(K_GOOD.replace("windows-latest, ", "")))
+
+    def test_repository_whose_workflows_leave_pull_requests_alone_is_reported(self) -> None:
+        """Reports workflows none of which a pull request triggers, and no repository without any."""
+        found = list(rule_any_workflow(("on: push\n",)))
+
+        self.assertEqual((1, []), (len(found), list(rule_any_workflow(()))))
+        self.assertEqual([], list(rule_any_workflow(("on: push\n", K_GOOD))))
 
     def test_comment_satisfies_no_rule(self) -> None:
         """Reports a platform that only a comment names."""

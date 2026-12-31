@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import unittest
 
-from tools.docs_follow import pages_left_behind, readmes_left_behind
+from tools.docs_follow import pages_left_behind, readmes_left_behind, staged_files
+from tools.tests.git_repository import GitRepositoryCase
 
-K_TEST_SIZE = "small"
+K_TEST_SIZE = "medium"
 K_DESCRIPTIONS = {
     "docs/guides/AUDIO.md": ("source/audio",),
     "docs/guides/ALL.md": ("source/main*.py",),
@@ -59,3 +60,14 @@ class DocsFollowTest(unittest.TestCase):
         edited = readmes_left_behind(before, before, ["m/source/a.py"], "x")
 
         self.assertEqual((["m/README.md"], []), (gained, edited))
+
+
+class StagedFilesTest(GitRepositoryCase):
+    """Tests staged_files."""
+
+    def test_moved_file_is_both_its_paths(self) -> None:
+        """Lists the path a page may still describe beside the new one."""
+        self.commit("source/old.py", "x = 1\n" * 20)
+        self.git("mv", "source/old.py", "source/new.py")
+
+        self.assertEqual(["source/new.py", "source/old.py"], staged_files(self.root, "HEAD"))

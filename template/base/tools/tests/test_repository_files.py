@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.repository_files import is_under, list_files
+from tools.repository_files import is_under, list_files, normal_path
 
 K_TEST_SIZE = "medium"
 
@@ -31,6 +31,13 @@ class RepositoryFilesTest(unittest.TestCase):
             found = list_files(root, (".md",))
 
         self.assertEqual(["a.md", "f/g.md"], found)
+
+    def test_path_is_read_as_git_writes_it(self) -> None:
+        """Turns a Windows path, a leading `./` and an ending slash into one form."""
+        forms = (".\\src\\a", "./src/a/", " src//a ", "src/b/../a")
+
+        self.assertEqual({"src/a"}, {normal_path(form) for form in forms})
+        self.assertEqual(["", ""], [normal_path(form) for form in (".", "")])
 
     def test_folder_holds_itself_and_its_files_only(self) -> None:
         """Tells a file inside a folder from one whose name only starts like it."""

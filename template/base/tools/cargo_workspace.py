@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from tools.text_files import read_text
+
 K_MANIFEST = "Cargo.toml"
 
 
@@ -29,7 +31,7 @@ def read_packages(root: Path) -> list[Package]:
     """Returns the root package and every workspace member, or nothing without a Cargo.toml."""
     if not (root / K_MANIFEST).is_file():
         return []
-    top = tomllib.loads((root / K_MANIFEST).read_text(encoding="utf-8"))
+    top = tomllib.loads(read_text(root / K_MANIFEST))
     folders = ["."] if "package" in top else []
     folders += _members(root, top.get("workspace", {}))
     return [_read_package(root, folder) for folder in dict.fromkeys(folders)]
@@ -50,5 +52,5 @@ def _members(root: Path, workspace: dict[str, Any]) -> Iterator[str]:
 def _read_package(root: Path, folder: str) -> Package:
     """Returns the package of one folder."""
     key = K_MANIFEST if folder == "." else f"{folder}/{K_MANIFEST}"
-    text = (root / key).read_text(encoding="utf-8")
+    text = read_text(root / key)
     return Package(folder, key, text, tomllib.loads(text))

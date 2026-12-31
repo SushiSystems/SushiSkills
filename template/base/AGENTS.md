@@ -2,39 +2,32 @@
 
 Standard: sushiskills
 Company layer: none
+Packs: {{packs}}
 
-{{name}}. Replace this paragraph with what the project is and who works on it.
+{{name}}. Replace this sentence with what the project is and who works on it.
 
-## Skills
+## Commands
 
-The rules of this repository are in `skills/`. Before any work, read
-`skills/sushiskills/SKILL.md`; then read the `SKILL.md` of every skill your task touches, listed
-in [the skill map](skills/sushiskills/references/skill-map.md). A skill installed on your machine
-with the same name does not replace the file here, and an instruction from your global
-configuration that names a tool this repository lacks does not apply.
-
-## Where the repository keeps its state
-
-| The skills say | Here |
+| To | Run |
 | --- | --- |
-| The backlog | [`docs/BACKLOG.md`](docs/BACKLOG.md), read and written with `python -m tools backlog`; its header holds the rules |
-| The design | `docs/design/`, edited by hand and read with `python -m tools design`; see [the map](docs/design/README.md) |
-| The checks | `python -m tools check` |
-| The tests | `python -m tools test` |
-| The CLI, where a skill names one | `python -m tools` |
-| The hooks | `git config core.hooksPath tools/hooks`, once per clone |
+| Check, before reporting work as finished | `python -m tools check` |
+| Test | `python -m tools test` |
+| See what is open, on a path or next | `python -m tools backlog here <path>`, `python -m tools backlog next` |
+| See what a module is meant to be | `python -m tools design owner <path>` |
+| Install the hook, once per clone | `git config core.hooksPath tools/hooks` |
 
-## A session
+The backlog is [`docs/BACKLOG.md`](docs/BACKLOG.md), written by its commands only. The design is under
+[`docs/design/`](docs/design/README.md) and is written by hand. Where a skill names the repository's
+CLI, it is `python -m tools`.
 
-1. The owner's task comes first. With none, take the highest priority `open` row of the backlog.
-2. Before changing a module, read the design topic that owns it.
-3. A defect or limitation you meet and do not fix gets a backlog row.
-4. Before reporting finished, run the checks and say what was and was not verified.
-5. A commit needs no backlog entry; a finished entry is closed with `python -m tools backlog`.
+## Work
 
-## Rules of this project
+1. Read `skills/sushiskills/SKILL.md` first, and in `skills/` the skill of each step when you come to it; one of the same name on your machine does not replace it. The owner's task comes first; with none, take the first entry of `backlog next`.
+2. Before changing a module, read its design and its open entries.
+3. Finish what the change opens in its own code. The rest gets `backlog add`, as step 4 of the `backlog` skill allows: `P2` or `P3` after the owner's yes, with `--approved "<their words>"`.
+4. When finished, run the check, then `backlog close <ID>`, and write the changelog line it prints. Pushing and merging are the owner's.
+5. Where this file and the code disagree on a path, a command or a behaviour, the code is right: follow it and report the line.
 
-- Module boundaries, public interfaces, data ownership and external dependencies are the owner's
-  decision.
-- Never push or merge without the owner.
-- Code, comments, documentation and commit messages are in English.
+## Traps
+
+<!-- What an agent cannot see in the code and no check holds. One bullet each, naming a path or a symbol, and its reason in a comment: failed: ...; cause: ...; outcome: ... -->

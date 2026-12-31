@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- 2026-12-31 — repository: Refused an update whose manifest names a file init does not own, and one asked to add a language or the workflow (`tools/repository/`).
+- 2026-12-31 — template: Wrote `AGENTS.md` again with its commands, the five steps of a session and its traps, and added the one of a module (`template/base/AGENTS.md`, `template/module/`).
+- 2026-12-31 — template: Asked for a `P2` or `P3` entry at the terminal or by `--approved`, and wrote the backlog under a lock (`template/base/tools/backlog/`).
+- 2026-12-31 — template: Read imports, output calls and comments by syntax, so that a multi-line import and a `TODO` after code are found (`imports.py`, `slash_source.py`).
+- 2026-12-31 — template: Judged an amend against its parent, left a merge alone, and followed both paths of a moved file (`commit_base.py`, `docs_follow.py`).
+- 2026-12-31 — template: Held the known findings to the shortest earlier list, and asked for one workflow that runs the check (`known_findings.py`, `check_workflows.py`).
+- 2026-12-31 — template: Held the times of `pytest`, CTest and nextest to the budgets, failed an empty run and ended a hang between tests (`run_steps.py`, `run_tests.py`).
+- 2026-12-31 — template: Named a file that is not UTF-8 or does not parse, and a cited path that is gone (`check_text_files.py`, `check_repository.py`).
+- 2026-12-31 — repository-layout: Said when a module has an `AGENTS.md` of its own (`skills/repository-layout/references/root.md`).
+- 2026-12-31 — docs: Gave the root README its sections and the root `AGENTS.md` the shared block (`README.md`, `AGENTS.md`).
 - 2026-12-31 — sushisystems-tooling: Replaced the pasted skill map in the agent block by the commands and the five steps of a session (`sushisystems/sushisystems-tooling/CLAUDE_TEMPLATE.md`).
 - 2026-12-31 — sushisystems-tooling: Opened a `P2` or `P3` entry with `--approved` and the owner's words, with no window (`sushisystems/sushisystems-tooling/references/backlog-commands.md`).
 - 2026-12-31 — sushisystems-tooling: Made the settings run a package that reads TOML and imported names, and takes the lowest tooling release from the CLI (`sushisystems/sushisystems-tooling/settings_run/`).

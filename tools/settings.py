@@ -61,3 +61,6 @@ K_TEST_ADDITIONS_SINCE = "f4c74c8e137bb2a825239767debe72035435e33c"
 K_SKILL_WORD_CEILINGS: dict[str, int] = {}
 #: A fix or feature commit stages a test or says `Tests: none (<reason>)`; read by the commit-msg hook.
 K_TESTS_LINE = False
+K_MODULE_DEPENDENCY_FILE = 'cli/sushistack.deps.toml'
+K_MODULE_HEADINGS = ('## Standalone', '## With SushiHub')
+K_MODULE_WORKSPACE_READ = '\\bhub (?:install|add|link|doctor|status|pin)\\b|SUSHISTACK_HOME|\\.sushistack\\b|workspace\\.toml'

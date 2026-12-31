@@ -16,6 +16,7 @@ from tools.comment_rules import read_comments
 from tools.finding import format_finding
 from tools.repository_files import is_under, list_files
 from tools.settings import read_table
+from tools.text_files import read_lines
 
 K_PYTHON = (".py",)
 K_CPP = (".hpp", ".h", ".cpp", ".cc", ".glsl", ".ts", ".tsx")
@@ -122,8 +123,7 @@ def rule_rust_file_block(source: Source) -> Iterator[tuple[int, str]]:
 
 def rule_comments(source: Source) -> Iterator[tuple[int, str]]:
     """Yields each problem of the comments below the licence block."""
-    python = source.key.endswith(K_PYTHON)
-    comments = read_comments(source.lines, _licence_end(source), python)
+    comments = read_comments(source.key, source.lines, _licence_end(source))
     for rule in K_COMMENT_RULES:
         yield from rule(comments)
 
@@ -157,9 +157,7 @@ def check_source_comments(root: Path) -> list[str]:
     return [
         finding
         for key in keys
-        for finding in check_source(
-            Source(key, tuple((root / key).read_text(encoding="utf-8").splitlines()), licence)
-        )
+        for finding in check_source(Source(key, read_lines(root / key), licence))
     ]
 
 

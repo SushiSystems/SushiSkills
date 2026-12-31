@@ -12,6 +12,7 @@ from typing import Any
 
 from tools.finding import format_finding
 from tools.settings import read_table
+from tools.text_files import read_lines
 
 K_README = "README.md"
 K_STANDALONE = "Standalone"
@@ -36,8 +37,9 @@ def rule_install_headings(root: Path, module: Mapping[str, Any]) -> Iterator[str
     path = root / K_README
     headings = []
     if path.is_file():
-        lines = path.read_text(encoding="utf-8").splitlines()
-        headings = [line.lstrip("#").strip() for line in lines if line.startswith("#")]
+        headings = [
+            line.lstrip("#").strip() for line in read_lines(path) if line.startswith("#")
+        ]
     tool = str(module.get("workspace_tool", ""))
     for wanted in (K_STANDALONE, f"With {tool}" if tool else "With "):
         if not any(heading.startswith(wanted) for heading in headings):

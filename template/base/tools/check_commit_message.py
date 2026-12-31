@@ -6,11 +6,13 @@
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from collections.abc import Callable, Collection, Iterator
 from pathlib import Path
 
+from tools.commit_base import commit_base, is_merging
 from tools.docs_follow import (
     pages_left_behind,
     read_descriptions,
@@ -18,6 +20,7 @@ from tools.docs_follow import (
     staged_files,
     tree_files,
 )
+from tools.text_files import read_text
 
 # Git writes these subjects itself.
 K_GENERATED = ("Merge ", 'Revert "', "fixup! ", "squash! ")
@@ -58,12 +61,13 @@ def rule_tests(message: str, changed: Collection[str]) -> Iterator[str]:
 K_RULES: tuple[Callable[[str, Collection[str]], Iterator[str]], ...] = (rule_subject, rule_tests)
 
 
-def check_message(message: str, root: Path, changed: Collection[str]) -> list[str]:
-    """Returns every problem of a message, the pages left behind by its changes included."""
+def check_message(message: str, root: Path, base: str) -> list[str]:
+    """Returns every problem of a message, the pages its changes against a commit leave included."""
+    changed = staged_files(root, base)
     problems = [problem for rule in K_RULES for problem in rule(message, changed)]
     for page in pages_left_behind(read_descriptions(root), changed, message):
         problems.append(f"{page} describes a changed file; stage it or add a Docs line")
-    before = tree_files(root, "HEAD")
+    before = tree_files(root, base)
     for page in readmes_left_behind(before, tree_files(root), changed, message) if before else []:
         problems.append(f"{page} lists a folder that gained or lost an entry; stage it")
     return problems
@@ -74,8 +78,12 @@ def main(root: Path, arguments: list[str]) -> int:
     if len(arguments) != 1:
         print("usage: python -m tools commit-msg <message file>", file=sys.stderr)
         return 2
-    message = Path(arguments[0]).read_text(encoding="utf-8")
-    problems = check_message(message, root, staged_files(root))
+    message = read_text(Path(arguments[0]))
+    # A merge brings changes their own commits were judged for.
+    if is_merging(root):
+        problems = list(rule_subject(message))
+    else:
+        problems = check_message(message, root, commit_base(root, os.environ))
     for problem in problems:
         print(problem, file=sys.stderr)
     return 1 if problems else 0

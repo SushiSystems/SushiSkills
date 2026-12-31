@@ -13,6 +13,7 @@ from tools.check_repository import (
     K_CHANGELOG,
     Page,
     rule_changelog,
+    rule_cited_paths,
     rule_describes,
     rule_length,
     rule_links,
@@ -71,6 +72,22 @@ class CheckRepositoryTest(unittest.TestCase):
         found = list(rule_links(Page(K_HERE, "page.md", (line,))))
 
         self.assertEqual(["page.md:1: rule_links: broken link no.md"], found)
+
+    def test_cited_path_that_is_gone_is_reported(self) -> None:
+        """Reports a path under an entry of the root; passes over any other text in code."""
+        lines = (
+            "`backlog/absent.py`",
+            "`backlog/test_store.py`, `backlog/`, `other/absent.py`, `backlog/<name>.py`, `a|b`",
+            "```",
+            "`backlog/absent.py`",
+            "```",
+        )
+
+        found = [*rule_cited_paths(Page(K_HERE, "page.md", lines))]
+        exempt = [*rule_cited_paths(Page(K_HERE, "docs/design/A/README.md", lines))]
+
+        message = "page.md:1: rule_cited_paths: cites a missing path backlog/absent.py"
+        self.assertEqual(([message], []), (found, exempt))
 
     def test_describes_line_citing_a_missing_path_is_reported(self) -> None:
         """Reports the missing path and accepts an existing file and a matching glob."""

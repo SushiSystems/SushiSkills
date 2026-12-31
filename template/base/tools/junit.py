@@ -30,8 +30,9 @@ def read_junit(path: Path, default_size: str = "") -> list[CaseTime]:
     cases = []
     for case in ElementTree.parse(path).getroot().iter("testcase"):
         classname, name = case.get("classname", ""), case.get("name", "")
-        full = f"{classname}.{name}" if classname else name
-        size = _size(case, classname, default_size)
+        # CTest writes the whole name in both places.
+        full = f"{classname}.{name}" if classname not in ("", name) else name
+        size = _size(case, classname, name, default_size)
         cases.append(CaseTime(full, size, float(case.get("time", 0))))
     return cases
 
@@ -58,11 +59,17 @@ def write_junit(path: Path, cases: Sequence[CaseTime], failed: Sequence[str]) ->
     ElementTree.ElementTree(suite).write(path, encoding="utf-8", xml_declaration=True)
 
 
-def _size(case: ElementTree.Element, classname: str, default_size: str) -> str:
-    """Returns a case's size from its `size` property, its suite's size prefix or the default."""
+def _size(case: ElementTree.Element, classname: str, name: str, default_size: str) -> str:
+    """Returns a case's size from its `size` property, a size prefix or the default.
+
+    The prefix opens the suite's name, in the class name or before the case's, or the last part of
+    a Rust test's path.
+    """
     for prop in case.iter("property"):
         if prop.get("name") == "size" and prop.get("value") in K_SIZES:
             return str(prop.get("value"))
-    suite = classname.rsplit(".", 1)[-1] if classname else case.get("name", "")
-    match = K_SIZE_PREFIX.match(suite + ".")
-    return match[1].lower() if match else default_size
+    for word in (classname.rsplit(".", 1)[-1], name, name.rsplit("::", 1)[-1]):
+        match = K_SIZE_PREFIX.match(word + ".")
+        if match:
+            return match[1].lower()
+    return default_size

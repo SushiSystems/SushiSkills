@@ -10,6 +10,8 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
+from tools.text_files import read_text
+
 K_SETTINGS = "tools/steps.toml"
 
 
@@ -18,7 +20,7 @@ def read_settings(root: Path) -> dict[str, Any]:
     path = root / K_SETTINGS
     if not path.is_file():
         return {}
-    return tomllib.loads(path.read_text(encoding="utf-8"))
+    return tomllib.loads(read_text(path))
 
 
 def read_table(root: Path, name: str) -> dict[str, Any]:

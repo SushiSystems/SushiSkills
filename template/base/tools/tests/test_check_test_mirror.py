@@ -41,6 +41,7 @@ class TestMirrorTest(unittest.TestCase):
             "tests/core/clock/test_main.py",
             "modules/core/clock/include/Acme/clock/tick.hpp",
             "tests/core/clock/test_tick.cpp",
+            "tests/core/clock/compile_tick.cpp",
             "tools/x.py",
             "tools/tests/test_x.py",
         ]
@@ -52,8 +53,12 @@ class TestMirrorTest(unittest.TestCase):
         self.assertEqual([], orphan_tests(["source/acme/audio/mix.py", "tools/x.py"]))
 
     def test_folders_that_mirror_nothing_are_left_alone(self) -> None:
-        """Skips test support, the package test and the integration tests of a Rust package in src/."""
-        keys = ["tests/support/test_clock.py", "tests/package/test_install.py", "tests/integration/test_reads.rs"]
+        """Skips test support, the package test and a Rust package's integration tests."""
+        keys = [
+            "tests/support/test_clock.py",
+            "tests/package/test_install.py",
+            "tests/integration/test_reads.rs",
+        ]
 
         self.assertEqual([keys[2]], orphan_tests(keys))
         self.assertEqual([], orphan_tests([*keys, "src/lib.rs"]))
@@ -63,7 +68,3 @@ class TestMirrorTest(unittest.TestCase):
         keys = ["app/a.py", "checks/test_a.py", "checks/test_b.py", "tests/test_c.py"]
 
         self.assertEqual(["checks/test_b.py"], orphan_tests(keys, (Mirror("app", "checks"),)))
-
-
-if __name__ == "__main__":
-    unittest.main()

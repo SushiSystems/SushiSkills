@@ -16,7 +16,7 @@ docs/
 | `COMMERCIAL.md` | How a company obtains a commercial licence; absent from a closed repository |
 | `CMakeLists.txt` | `project()`, options, `include()` of `cmake/` files and `add_subdirectory`; no `if`, `foreach` or guard, which go in a `cmake/` function |
 | `CMakePresets.json` | The configure presets, when the project has them; CMake reads them from the root only |
-| `AGENTS.md`, `CLAUDE.md` | Agent instructions and skill declarations; names the skills the repository follows |
+| `AGENTS.md`, `CLAUDE.md` | Agent instructions: the standard, the commands, the order of a session and the traps. A module has an `AGENTS.md` of its own only for a command or a trap that is its alone |
 | the module manifest | The file a workspace tool reads from the root, where there is one |
 | `.config/` | Configuration a flag or a key can point a tool at, such as `doxygen/Doxyfile` and `docker/Dockerfile`; its `README.md` has one row per file, naming the tool and the call site that passes the path |
 | `.github/` | The files GitHub finds by their path: workflows, templates, `SECURITY.md` and `CODE_OF_CONDUCT.md`; the last two are the organisation's, edited only at their source |

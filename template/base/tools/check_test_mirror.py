@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tools.finding import format_finding
-from tools.repository_files import is_under, list_files
+from tools.repository_files import is_under, list_files, normal_path
 from tools.settings import read_list
 
 #: Files that hold no unit of their own, by name.
@@ -65,7 +65,7 @@ def layout_folder(key: str) -> str | None:
 def read_mirrors(root: Path) -> tuple[Mirror, ...]:
     """Returns the mirrors the settings set, none when the skill's layout holds."""
     return tuple(
-        Mirror(row["source"], row["tests"], int(row.get("strip", 0)))
+        Mirror(normal_path(row["source"]), normal_path(row["tests"]), int(row.get("strip", 0)))
         for row in read_list(root, "mirror")
     )
 
@@ -120,7 +120,7 @@ def _test_folders(keys: Sequence[str], mirrors: Sequence[Mirror]) -> dict[str, t
 
 
 def _is_test(key: str) -> bool:
-    """Returns whether a file is named as the test of a unit."""
+    """Returns whether a file is named as the test of a unit; a `compile_` check is none."""
     name = key.rsplit("/", 1)[-1]
     return name.startswith("test_") or ".test." in name
 

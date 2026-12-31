@@ -15,6 +15,7 @@ requires = ["pyproject.toml", "modules/*/*/pyproject.toml"]
 
 [[step]]
 name = "pytest"
-command = ["python", "-m", "pytest", "-q", "tests"]
-requires = "tests"
+command = ["python", "-m", "pytest", "-q", "tests", "--junitxml", "build/pytest.xml"]
+requires = "tests/**/test_*.py"
 test = true
+junit = "build/pytest.xml"

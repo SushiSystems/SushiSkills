@@ -38,6 +38,15 @@ class StoreTest(unittest.TestCase):
         read = ([e.ident for e in backlog.entries], backlog.next_number)
         self.assertEqual((["B-2", "B-1"], 3), read)
 
+    def test_blank_line_does_not_end_the_table(self) -> None:
+        """Reads the row after it, and names a row that other text cuts off."""
+        row = "| B-1 | P2 | open | Fix x |"
+        parted = parse_backlog(K_TEXT.replace(row, "\n" + row))
+        cut = parse_backlog(K_TEXT.replace(row, "Text.\n" + row))
+
+        self.assertEqual((2, ()), (len(parted.rows), parted.stray_lines))
+        self.assertEqual((1, (9,)), (len(cut.rows), cut.stray_lines))
+
     def test_rendering_keeps_the_text_and_orders_rows_by_number(self) -> None:
         """Rewrites the Next ID and the rows, nothing else."""
         layout = parse_backlog(K_TEXT)

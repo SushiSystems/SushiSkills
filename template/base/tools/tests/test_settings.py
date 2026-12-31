@@ -30,6 +30,16 @@ class SettingsTest(unittest.TestCase):
 
         self.assertEqual((["vendor"], {"platforms": ["ubuntu-latest"]}, {}), read)
 
+    def test_byte_order_mark_is_not_part_of_the_text(self) -> None:
+        """Reads the settings of a file an editor saved with a mark."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "tools").mkdir()
+            data = b"\xef\xbb\xbfexclude = ['vendor']\n"
+            (root / "tools" / "steps.toml").write_bytes(data)
+
+            self.assertEqual(["vendor"], read_list(root, "exclude"))
+
     def test_repository_without_settings_reads_empty(self) -> None:
         """Returns empty values when tools/steps.toml is absent."""
         with tempfile.TemporaryDirectory() as folder:

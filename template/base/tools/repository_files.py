@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import posixpath
 import subprocess
 from pathlib import Path
 
@@ -29,10 +30,19 @@ def list_files(root: Path, suffixes: tuple[str, ...]) -> list[str]:
     ]
 
 
+def normal_path(text: str) -> str:
+    """Returns a path as git writes it: forward slashes, no `./` before and no `/` after.
+
+    The root itself is an empty string.
+    """
+    path = posixpath.normpath(text.strip().replace("\\", "/")).strip("/") if text.strip() else ""
+    return "" if path == "." else path
+
+
 def is_under(key: str, folder: str) -> bool:
     """Returns whether a path is the folder or lies inside it."""
-    folder = folder.strip("/")
-    return folder in ("", ".") or key == folder or key.startswith(folder + "/")
+    folder = normal_path(folder)
+    return folder == "" or key == folder or key.startswith(folder + "/")
 
 
 def _candidate_keys(root: Path) -> list[str]:

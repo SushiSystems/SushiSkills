@@ -9,11 +9,15 @@ from __future__ import annotations
 import contextlib
 import io
 import tempfile
-
 import unittest
 from pathlib import Path
 
 from tools.run_steps import Step, main, run_steps
+
+K_TEST_SIZE = "medium"
+K_REPORT = (
+    '<testsuite><testcase classname="Small_A" name="Adds" time="{seconds}"/></testsuite>'
+)
 
 
 def step(code: int, requires: str) -> Step:
@@ -22,7 +26,10 @@ def step(code: int, requires: str) -> Step:
     return Step("s", command, (requires,), False)
 
 
-K_TEST_SIZE = "medium"
+def reporting_step(text: str) -> Step:
+    """Returns a test step that writes a text to its report, or no report for an empty text."""
+    write = f"from pathlib import Path; Path('run.xml').write_text({text!r})" if text else "pass"
+    return Step("s", ("python", "-c", write), (".",), True, "run.xml")
 
 
 class RunStepsTest(unittest.TestCase):
@@ -40,6 +47,17 @@ class RunStepsTest(unittest.TestCase):
             failed = run_steps(self.root, [step(1, ".")])
 
         self.assertEqual(["s"], failed)
+
+    def test_step_over_its_budget_or_without_its_report_fails(self) -> None:
+        """Judges the report the step writes, never one an earlier run left."""
+        within, over = (K_REPORT.format(seconds=seconds) for seconds in ("0.01", "0.5"))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            found = [run_steps(self.root, [reporting_step(text)]) for text in (within, over, "")]
+
+        self.assertEqual([[], ["s"], ["s"]], found)
+        self.assertIn("over the small budget", out.getvalue())
+        self.assertIn("s wrote no run.xml", out.getvalue())
 
     def test_test_command_runs_only_the_test_steps(self) -> None:
         """Passes while a failing step that is no test stays unrun."""

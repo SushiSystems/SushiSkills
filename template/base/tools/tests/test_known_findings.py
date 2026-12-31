@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import unittest
 
-from tools.known_findings import Known, apply_known, parse_known
+from tools.known_findings import K_KNOWN as K_FILE
+from tools.known_findings import Known, apply_known, parse_known, read_previous
+from tools.tests.git_repository import GitRepositoryCase
 
-K_TEST_SIZE = "small"
+K_TEST_SIZE = "medium"
 K_FINDING = "docs/a.md:3: rule_links: broken link b.md"
 K_KNOWN = (Known("docs/a.md: rule_links: broken link b.md", 1, "B-4"),)
 K_OPEN = frozenset({"B-4"})
@@ -46,3 +48,23 @@ class KnownFindingsTest(unittest.TestCase):
         text = '[[finding]]\nfinding = "docs/a.md: rule_links: broken link b.md"\nbacklog = "B-4"\n'
 
         self.assertEqual(list(K_KNOWN), parse_known(text))
+
+
+class PreviousListTest(GitRepositoryCase):
+    """Tests read_previous."""
+
+    def test_growth_that_is_committed_still_shows(self) -> None:
+        """Returns the shorter list of the parent when HEAD holds the longer one."""
+        entry = '[[finding]]\nfinding = "a: r: m"\ncount = {}\nbacklog = "B-1"\n'
+        self.commit(K_FILE, entry.format(1))
+        self.commit(K_FILE, entry.format(5))
+
+        previous = read_previous(self.root)
+
+        self.assertEqual([Known("a: r: m", 1, "B-1")], previous)
+
+    def test_repository_whose_commits_hold_no_list_has_none(self) -> None:
+        """Returns None, so the first list may have any length."""
+        self.commit("a.txt", "a")
+
+        self.assertIsNone(read_previous(self.root))

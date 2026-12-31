@@ -24,13 +24,22 @@ K_ROWS: dict[str, str] = {
     "C7": "python -m tools design list|show|owner",
     "C8": "python -m tools design check, run by the check command",
     "C9": "tools/check_docs_layout.py",
-    "C10": "rule_links and rule_describes of tools/check_repository.py",
+    "C10": (
+        "rule_links, rule_describes and rule_cited_paths of tools/check_repository.py; "
+        "a public name a page cites is not checked"
+    ),
     "C11": "tools/docs_follow.py, run by the commit-msg hook",
     "C12": "rule_changelog of tools/check_repository.py",
     "C13": "tools/check_source_comments.py",
     "C14": "tools/check_layering.py, and tools/check_crate_layers.py for a Cargo workspace",
-    "C15": "python -m tools test, with python -m tools run-tests for unittest",
-    "C16": "python -m tools budget, also run by run-tests",
+    "C15": (
+        "python -m tools test; run-tests, conftest.py and .config/nextest.toml end a case at its "
+        "size's timeout, and a CTest case ends at 120 s and fails its budget past its size's"
+    ),
+    "C16": (
+        "tools/budget.py, run by run-tests and over the report of each step of steps.toml "
+        "that sets junit"
+    ),
     "C17": "tools/check_test_mirror.py, and tools/check_test_modules.py for Rust",
     "C18": "tests/support/tolerance.hpp, from the template's cpp language",
     "C19": "tools/check_logging.py",

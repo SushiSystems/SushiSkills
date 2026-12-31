@@ -10,7 +10,9 @@ A rule changes here first, in its own skill, and every repository follows it fro
    released before this repository relies on it; a checker of this repository's own changes in the same
    commit.
 3. Add one changelog line under `## Unreleased`, with the skill's folder name as its scope.
-4. Run `python -m sushicore.tools check .`; see [`tools/README.md`](../tools/README.md).
+4. Run `python -m sushicore.tools check .`; see [`tools/README.md`](../tools/README.md). After a change
+   under `template/base/tools/`, also run `python -m tools run-tests tools/tests` in `template/base`; CI
+   runs both.
 
 Every repository takes the shared checkers from SushiCore, as "Shared and own tools" in
 `sushisystems/sushisystems-tooling/references/checker-contract.md` says.

@@ -6,21 +6,15 @@
 
 from __future__ import annotations
 
-import re
-from collections.abc import Iterator, Sequence
+from collections.abc import Collection, Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from tools.finding import format_finding
-from tools.repository_files import is_under, list_files
+from tools.imports import K_READERS, read_imports
+from tools.repository_files import is_under, list_files, normal_path
 from tools.settings import read_list
-
-K_IMPORTS = {
-    (".py",): re.compile(r"^\s*(?:from|import)\s+([\w.]+)"),
-    (".hpp", ".h", ".cpp", ".cc"): re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]'),
-    (".ts", ".tsx"): re.compile(r"""^\s*(?:import|export)\b.*\bfrom\s+['"]([^'"]+)['"]"""),
-    (".rs",): re.compile(r"^\s*(?:pub(?:\([^)]*\))?\s+)?use\s+([\w:]+)"),
-}
+from tools.text_files import read_text
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,24 +36,32 @@ class Boundary:
 def read_boundaries(root: Path) -> list[Boundary]:
     """Returns the boundaries `[[layering]]` sets in the settings."""
     return [
-        Boundary(str(row["folder"]).strip("/"), tuple(row.get("forbid", [])))
+        Boundary(normal_path(str(row["folder"])), tuple(row.get("forbid", [])))
         for row in read_list(root, "layering")
     ]
 
 
-def rule_boundary(key: str, lines: Sequence[str], boundaries: Sequence[Boundary]) -> Iterator[str]:
-    """Yields a finding for each import of a file that a boundary on its folder forbids."""
-    pattern = next((regex for suffixes, regex in K_IMPORTS.items() if key.endswith(suffixes)), None)
-    if pattern is None:
-        return
-    for boundary in boundaries:
-        if not is_under(key, boundary.folder):
-            continue
-        for number, line in enumerate(lines, 1):
-            match = pattern.match(line)
-            prefix = boundary.refuses(match[1]) if match else ""
-            if prefix:
-                message = f"{boundary.folder} may not import {prefix} ({match[1]})"
+def package_of(key: str, keys: Collection[str]) -> str:
+    """Returns the dotted package of a Python file: the folders above it that hold `__init__.py`."""
+    parts = key.split("/")[:-1]
+    start = len(parts)
+    while start and "/".join([*parts[:start], "__init__.py"]) in keys:
+        start -= 1
+    return ".".join(parts[start:])
+
+
+def rule_boundary(
+    key: str, imports: Iterable[tuple[int, str]], boundaries: Sequence[Boundary]
+) -> Iterator[str]:
+    """Yields one finding for each line of a file that crosses a boundary on its folder."""
+    reported: set[tuple[int, str]] = set()
+    own = [boundary for boundary in boundaries if is_under(key, boundary.folder)]
+    for number, imported in imports:
+        for boundary in own:
+            prefix = boundary.refuses(imported)
+            if prefix and (number, prefix) not in reported:
+                reported.add((number, prefix))
+                message = f"{boundary.folder} may not import {prefix} ({imported})"
                 yield format_finding(key, number, "rule_boundary", message)
 
 
@@ -68,11 +70,15 @@ def check_layering(root: Path) -> list[str]:
     boundaries = read_boundaries(root)
     if not boundaries:
         return []
-    suffixes = tuple(suffix for group in K_IMPORTS for suffix in group)
+    keys = list_files(root, tuple(suffix for group in K_READERS for suffix in group))
+    present = frozenset(keys)
     return [
         finding
-        for key in list_files(root, suffixes)
+        for key in keys
+        if any(is_under(key, boundary.folder) for boundary in boundaries)
         for finding in rule_boundary(
-            key, (root / key).read_text(encoding="utf-8").splitlines(), boundaries
+            key,
+            read_imports(key, read_text(root / key), package_of(key, present)),
+            boundaries,
         )
     ]

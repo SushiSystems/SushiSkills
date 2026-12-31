@@ -15,6 +15,7 @@ from pathlib import Path
 from tools.backlog.store import read_open_ids
 from tools.finding import format_finding
 from tools.junit import K_SIZES, CaseTime, read_junit
+from tools.text_files import read_text
 
 #: The timeout that ends a hung case, per size (the `testing` skill).
 K_TIMEOUTS = {"small": 1.0, "medium": 10.0, "large": 120.0}
@@ -133,7 +134,7 @@ def parse_exemptions(text: str) -> tuple[Exemption, ...]:
 
 def read_exemptions(path: Path) -> tuple[Exemption, ...]:
     """Returns the exemptions of a file, none when it is absent."""
-    return parse_exemptions(path.read_text(encoding="utf-8")) if path.is_file() else ()
+    return parse_exemptions(read_text(path)) if path.is_file() else ()
 
 
 def judge_cases(root: Path, source: str, cases: Sequence[CaseTime], exemptions: Path) -> list[str]:

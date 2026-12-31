@@ -6,13 +6,15 @@
 
 from __future__ import annotations
 
-import os
+import posixpath
 import re
 from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 
 from tools.finding import format_finding
+from tools.markdown import relative_links
 from tools.repository_files import list_files
+from tools.text_files import read_lines
 
 K_DOCS = "docs"
 K_INDEX = "docs/README.md"
@@ -42,8 +44,6 @@ K_FOLDERS = frozenset(
 #: Folders whose pages need no link from the index.
 K_UNLINKED_FOLDERS = ("docs/archive/", "docs/backlog/")
 K_PAGE_NAME = re.compile(r"^[A-Z0-9_]+\.md$")
-K_LINK = re.compile(r"\]\(([^)\s]+)\)")
-K_INLINE_CODE = re.compile(r"`[^`]*`")
 
 
 def rule_required(keys: Sequence[str], root: Path) -> Iterator[str]:
@@ -113,9 +113,5 @@ def _reached(root: Path, pages: set[str]) -> set[str]:
 
 def _linked(root: Path, key: str) -> Iterator[str]:
     """Yields the repository paths a page links to."""
-    folder = os.path.dirname(key)
-    text = K_INLINE_CODE.sub("", (root / key).read_text(encoding="utf-8"))
-    for target in K_LINK.findall(text):
-        if "://" in target or target.startswith(("#", "mailto:")):
-            continue
-        yield os.path.normpath(os.path.join(folder, target.split("#")[0])).replace("\\", "/")
+    for _, target in relative_links(read_lines(root / key)):
+        yield posixpath.normpath(posixpath.join(posixpath.dirname(key), target))

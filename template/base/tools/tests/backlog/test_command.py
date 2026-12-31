@@ -11,9 +11,11 @@ import datetime
 import io
 import tempfile
 import unittest
+from collections.abc import Callable
 from pathlib import Path
 
 from tools.backlog.command import main
+from tools.backlog.lock import lock_path
 
 K_TEST_SIZE = "medium"
 K_TODAY = datetime.date(2026, 12, 1)
@@ -32,14 +34,19 @@ class BacklogCommandTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
+        self.addCleanup(lock_path(self.root).unlink, missing_ok=True)
         (self.root / "docs").mkdir()
         (self.root / "docs" / "BACKLOG.md").write_text(K_EMPTY, encoding="utf-8")
 
     def run_command(self, *arguments: str, allowed: bool = True) -> tuple[int, str]:
         """Runs one command, answering for the owner, and returns its exit code and output."""
+        return self.run_asking(lambda question: allowed, *arguments)
+
+    def run_asking(self, ask: Callable[[str], bool], *arguments: str) -> tuple[int, str]:
+        """Runs one command with an answer of its own and returns its exit code and output."""
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-            code = main(self.root, list(arguments), K_TODAY, ask=lambda question: allowed)
+            code = main(self.root, list(arguments), K_TODAY, ask=ask)
         return code, out.getvalue()
 
     def test_added_entry_is_found_by_here_on_its_source(self) -> None:
@@ -88,6 +95,29 @@ class BacklogCommandTest(unittest.TestCase):
 
         _, shown = self.run_command("show", "B-1")
         self.assertEqual((1, True), (code, "Pri: P1" in shown))
+
+    def test_entry_written_while_the_owner_answers_is_kept(self) -> None:
+        """Changes the priority of B-1 and keeps the B-2 another command added meanwhile."""
+        self.run_command("add", "--priority", "P1", "--title", "Fix w", "--done-when", "w passes")
+
+        def answer(question: str) -> bool:
+            self.run_command("add", "--priority", "P0", "--title", "Fix v", "--done-when", "v runs")
+            return True
+
+        self.run_asking(answer, "set", "B-1", "Pri", "P3")
+
+        _, listed = self.run_command("list")
+        self.assertEqual("B-1 P3 open 0d: Fix w\nB-2 P0 open 0d: Fix v\n", listed)
+
+    def test_owners_words_are_kept_with_the_entry(self) -> None:
+        """Opens a P2 without a question and writes who allowed it into Origin."""
+        words = ("--approved", "yes, open it")
+        entry = ("--priority", "P2", "--title", "Fix x", "--done-when", "x passes")
+
+        code, _ = self.run_command("add", *entry, *words, allowed=False)
+
+        _, shown = self.run_command("show", "B-1")
+        self.assertEqual((0, True), (code, "Origin: approved: yes, open it\n" in shown))
 
     def test_check_reports_a_late_entry_and_passes(self) -> None:
         """Exits 0 and names the entry past its limit."""

@@ -7,14 +7,16 @@
 from __future__ import annotations
 
 import re
-import subprocess
 import tomllib
 from collections import Counter
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from tools.commit_base import earlier_commits
 from tools.finding import format_finding
+from tools.git_runner import git
+from tools.text_files import read_text
 
 K_KNOWN = "tools/known_findings.toml"
 K_LINE_NUMBER = re.compile(r"^([^:]+):\d+: ")
@@ -70,16 +72,13 @@ def apply_known(
 def read_known(root: Path) -> list[Known]:
     """Returns the repository's list, empty when it has none."""
     path = root / K_KNOWN
-    return parse_known(path.read_text(encoding="utf-8")) if path.is_file() else []
+    return parse_known(read_text(path)) if path.is_file() else []
 
 
 def read_previous(git_root: Path) -> list[Known] | None:
-    """Returns the list as the last commit holds it, or None outside git or before the list."""
-    command = ["git", "show", f"HEAD:./{K_KNOWN}"]
-    done = subprocess.run(command, cwd=git_root, capture_output=True, check=False)
-    if done.returncode != 0:
-        return None
-    return parse_known(done.stdout.decode("utf-8"))
+    """Returns the shortest list the earlier commits hold, or None when none of them holds one."""
+    texts = (git(git_root, "show", f"{commit}:./{K_KNOWN}") for commit in earlier_commits(git_root))
+    return min((parse_known(text) for text in texts if text is not None), key=_total, default=None)
 
 
 def _total(known: Sequence[Known]) -> int:

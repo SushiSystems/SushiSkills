@@ -10,12 +10,15 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from tools.markdown import body_lines
+from tools.repository_files import is_under, normal_path
+from tools.text_files import read_lines
+
 K_DESIGN = "docs/design"
 K_STATUS = "**Status:**"
 K_ABOUT = "**About:**"
 K_MODULES = "**Modules:**"
 K_CODE = re.compile(r"`([^`]*)`")
-K_FENCE = re.compile(r"^\s*(```|~~~)")
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,19 +50,13 @@ class Topic:
         text = self._field(K_MODULES)
         if text in ("", "none", "`none`"):
             return ()
-        names = (K_CODE.sub(r"\1", part).strip().strip("/") for part in text.split(","))
+        names = (normal_path(K_CODE.sub(r"\1", part)) for part in text.split(","))
         return tuple(name for name in names if name)
 
     @property
     def body(self) -> tuple[tuple[int, str], ...]:
         """Returns the number and text of each line outside fenced blocks."""
-        kept, fenced = [], False
-        for number, line in enumerate(self.lines, 1):
-            if K_FENCE.match(line):
-                fenced = not fenced
-            elif not fenced:
-                kept.append((number, line))
-        return tuple(kept)
+        return tuple(body_lines(self.lines))
 
     def section(self, name: str) -> tuple[tuple[int, str], ...] | None:
         """Returns the heading and body lines of a `##` section, or None without it."""
@@ -94,7 +91,7 @@ def read_topics(root: Path) -> list[Topic]:
         Topic(
             path.parent.name,
             path.relative_to(root).as_posix(),
-            tuple(path.read_text(encoding="utf-8").splitlines()),
+            read_lines(path),
         )
         for path in sorted(folder.glob("*/README.md"))
     ]
@@ -102,11 +99,10 @@ def read_topics(root: Path) -> list[Topic]:
 
 def owner_of(topics: list[Topic], path: str) -> Topic | None:
     """Returns the topic naming the deepest module that holds the path, if any does."""
-    wanted = path.strip().strip("/").replace("\\", "/")
+    wanted = normal_path(path)
     best: tuple[int, Topic] | None = None
     for topic in topics:
         for module in topic.modules:
-            holds = wanted == module or wanted.startswith(module + "/")
-            if holds and (best is None or len(module) > best[0]):
+            if is_under(wanted, module) and (best is None or len(module) > best[0]):
                 best = (len(module), topic)
     return best[1] if best else None

@@ -16,17 +16,31 @@ The aim is maintenance cost. A reader who knows one repository already knows the
 | `claude/` | The owner's global instructions; see `claude/README.md` |
 | `template/` | The files a new repository starts from |
 | `tools/` | The checkers every repository copies; see `tools/README.md` |
-| `docs/` | The manual, starting at [`docs/README.md`](docs/README.md) |
+| `sushisystems/` | The skills and settings that belong to Sushi Systems alone |
+| `docs/` | The manual |
 
-To install the skills, read [`docs/getting_started/INSTALL.md`](docs/getting_started/INSTALL.md).
+## Build
 
-## Starting a repository
-
-To start a repository of your own from these skills, run this in a checkout of SushiSkills:
+Nothing is compiled. The first command links the skills into the agents on this machine, the second
+checks this repository, and the third starts a repository of your own from the skills:
 
 ```
+python tools/provision/link_skills.py link
+python -m sushicore.tools check .
 python tools/repository/init_repository.py <target> --lang <name>
 ```
+
+## Status
+
+The last release is v0.1.1. 32 general skills and 7 of Sushi Systems are written, and a new repository can
+start in Python, C++ or Rust; TypeScript and C# have their skill and no template. How much the
+skills change what an agent writes is not measured yet. Open work is in the
+[backlog](docs/backlog/README.md), planned work in the [design map](docs/design/README.md).
+
+## Documentation
+
+The manual starts at [`docs/README.md`](docs/README.md); [installing](docs/getting_started/INSTALL.md) and
+[contributing](docs/CONTRIBUTING.md) are its first pages.
 
 ## Licence
 

@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import fnmatch
 import re
-import subprocess
 from collections.abc import Collection, Iterable, Mapping
 from pathlib import Path
 
-from tools.repository_files import is_under, list_files
+from tools.git_runner import git_paths
+from tools.repository_files import is_under, list_files, normal_path
+from tools.text_files import read_lines
 
 K_DESCRIBES = "**Describes:**"
 K_DESCRIBES_LINES = 12
@@ -28,9 +29,9 @@ def read_descriptions(root: Path) -> dict[str, tuple[str, ...]]:
     """Returns each page with a Describes line and the paths that line cites."""
     descriptions: dict[str, tuple[str, ...]] = {}
     for key in list_files(root, (".md",)):
-        head = (root / key).read_text(encoding="utf-8").splitlines()[:K_DESCRIBES_LINES]
+        head = read_lines(root / key)[:K_DESCRIBES_LINES]
         cited = tuple(
-            path.strip().rstrip("/")
+            normal_path(path)
             for line in head
             if line.startswith(K_DESCRIBES)
             for path in K_CODE_SPAN.findall(line)
@@ -70,23 +71,16 @@ def readmes_left_behind(
     return _unexcused(stale, changed, message)
 
 
-def staged_files(root: Path) -> list[str]:
-    """Returns the paths the commit being made changes, empty outside a git repository."""
-    command = ["git", "diff", "--cached", "--name-only", "-z"]
-    done = subprocess.run(command, cwd=root, capture_output=True, check=False)
-    if done.returncode != 0:
-        return []
-    return [key for key in done.stdout.decode("utf-8").split("\0") if key]
+def staged_files(root: Path, base: str) -> list[str]:
+    """Returns the paths the commit being made changes against a commit; a move is both its paths."""
+    return git_paths(root, "diff", "--cached", "--name-only", "--no-renames", base)
 
 
 def tree_files(root: Path, commit: str = "") -> list[str]:
     """Returns the files of a commit, or of the index, empty when git has none."""
-    listing = ["ls-tree", "-r", "--name-only", commit] if commit else ["ls-files"]
-    command = ["git", *listing, "-z"]
-    done = subprocess.run(command, cwd=root, capture_output=True, check=False)
-    if done.returncode != 0:
-        return []
-    return [key for key in done.stdout.decode("utf-8").split("\0") if key]
+    if commit:
+        return git_paths(root, "ls-tree", "-r", "--name-only", commit)
+    return git_paths(root, "ls-files")
 
 
 def _unexcused(pages: Iterable[str], changed: Collection[str], message: str) -> list[str]:

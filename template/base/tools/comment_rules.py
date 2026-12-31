@@ -12,6 +12,8 @@ import tokenize
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 
+from tools.slash_source import comments_of
+
 K_BLOCK_LINES = 8
 K_SEPARATOR = re.compile(r"[-=*_~#]{5,}")
 K_TAG = re.compile(r"\b(TODO|FIXME|HACK|XXX)\b")
@@ -24,16 +26,26 @@ K_DATE_TAG = re.compile(r"[@\\]date\b")
 
 @dataclass(frozen=True, slots=True)
 class Comments:
-    """Holds a file's comments below its licence block: each `(line number, text)`."""
+    """Holds a file's comments below its licence block: each `(line number, text)`.
+
+    `lines` are the comments with a line of their own; `trailing` stand after code on a line.
+    """
 
     lines: tuple[tuple[int, str], ...]
     hash_marked: bool
+    trailing: tuple[tuple[int, str], ...] = ()
 
 
-def read_comments(lines: Sequence[str], start: int, python: bool) -> Comments:
-    """Returns the comment lines from index *start* on, in Python or a C-like language."""
-    found = _python_comments(lines) if python else _slash_comments(lines)
-    return Comments(tuple(entry for entry in found if entry[0] > start), python)
+def read_comments(key: str, lines: Sequence[str], start: int) -> Comments:
+    """Returns the comments of a file from line index *start* on."""
+    is_python = key.endswith(".py")
+    found = _python_comments(lines) if is_python else _slash_comments(key, lines)
+    below = [entry for entry in found if entry[0] > start]
+    return Comments(
+        tuple((number, text) for number, text, trailing in below if not trailing),
+        is_python,
+        tuple((number, text) for number, text, trailing in below if trailing),
+    )
 
 
 def rule_separator(comments: Comments) -> Iterator[tuple[int, str]]:
@@ -45,7 +57,7 @@ def rule_separator(comments: Comments) -> Iterator[tuple[int, str]]:
 
 def rule_history(comments: Comments) -> Iterator[tuple[int, str]]:
     """Yields a problem for each TODO tag, history word and date tag."""
-    for number, text in comments.lines:
+    for number, text in sorted((*comments.lines, *comments.trailing)):
         match = K_TAG.search(text) or K_HISTORY.search(text) or K_DATE_TAG.search(text)
         if match:
             yield number, f"{match[0]!r} belongs in the backlog or in git"
@@ -97,19 +109,15 @@ def _runs(comments: Comments, wanted: Callable[[str, bool], bool]) -> Iterator[t
         yield first, length
 
 
-def _slash_comments(lines: Sequence[str]) -> Iterator[tuple[int, str]]:
-    """Yields each line of a C-like file that opens or continues a comment."""
-    inside = False
-    for number, line in enumerate(lines, 1):
-        text = line.strip()
-        if inside or text.startswith(("//", "/*")):
-            yield number, text
-        if text.startswith("/*") or inside:
-            inside = "*/" not in text
+def _slash_comments(key: str, lines: Sequence[str]) -> Iterator[tuple[int, str, bool]]:
+    """Yields the number, the text and whether code stands before it of each comment line."""
+    for comment in comments_of(key, "\n".join(lines)):
+        for offset, text in enumerate(comment.lines):
+            yield comment.line + offset, text.strip(), comment.is_trailing
 
 
-def _python_comments(lines: Sequence[str]) -> Iterator[tuple[int, str]]:
-    """Yields each Python comment that has its line to itself."""
+def _python_comments(lines: Sequence[str]) -> Iterator[tuple[int, str, bool]]:
+    """Yields the number, the text and whether code stands before it of each Python comment."""
     source = io.StringIO("\n".join(lines) + "\n")
     try:
         tokens = list(tokenize.generate_tokens(source.readline))
@@ -117,5 +125,5 @@ def _python_comments(lines: Sequence[str]) -> Iterator[tuple[int, str]]:
         return
     for token in tokens:
         row, column = token.start
-        if token.type == tokenize.COMMENT and not lines[row - 1][:column].strip():
-            yield row, token.string
+        if token.type == tokenize.COMMENT:
+            yield row, token.string, bool(lines[row - 1][:column].strip())

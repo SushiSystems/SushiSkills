@@ -17,14 +17,16 @@ class LoggingTest(unittest.TestCase):
     """Tests rule_direct_output."""
 
     def test_output_around_the_logger_is_reported_in_each_language(self) -> None:
-        """Reports print, std::cout, console.log and println! on the line that writes."""
+        """Reports the line that writes, and neither a comment nor a string that names the call."""
         cases = (
-            ("src/a.py", ("K_LOGGER.info('x')", "print('x')")),
-            ("src/a.cpp", ("// std::cout in a comment", "std::cout << x;")),
-            ("src/a.ts", ("logger.info(x);", "console.log(x);")),
-            ("src/a.rs", ('tracing::info!("x");', 'println!("x");')),
+            ("src/a.py", "K_LOGGER.info('print(1)')\nprint('x')"),
+            ("src/a.py", "import sys\nif True: sys.stdout.write('x')"),
+            ("src/a.cpp", "// std::cout in a comment\nstd::cout << x;"),
+            ("src/a.cpp", 'log("std::cout");\nstd::printf("x");'),
+            ("src/a.ts", "logger.info(x);\nconsole.log(x);"),
+            ("src/a.rs", 'tracing::info!("x");\nprintln!("x");'),
         )
-        for key, lines in cases:
-            with self.subTest(key=key):
-                found = list(rule_direct_output(key, lines))
+        for key, text in cases:
+            with self.subTest(key=key, text=text):
+                found = list(rule_direct_output(key, text))
                 self.assertEqual([f"{key}:2"], [":".join(f.split(":")[:2]) for f in found])
