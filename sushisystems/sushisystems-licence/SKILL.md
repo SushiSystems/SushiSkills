@@ -1,6 +1,6 @@
 ---
 name: sushisystems-licence
-description: Use in a Sushi Systems repository together with the source-comments skill, when writing or checking a licence block (the holder, the licence, the addresses and the block in each language), or together with the marketing-copy skill when copy names the licence of a Sushi Systems product.
+description: Use in a Sushi Systems repository together with the source-comments skill, when writing or checking a licence block (the holder, the licence, the addresses and the block in each language), or when a page or a site names the licence of a Sushi Systems product.
 ---
 
 # The Sushi Systems licence block
@@ -29,8 +29,8 @@ The block in C++, Python, shell and CMake, ready to copy: `references/blocks.md`
 A repository ported from third-party code keeps the upstream copyright line and licence name inside
 the block, below its copyright line; see the `sushisystems-dependencies` skill.
 
-## In copy
+## In a page or a site
 
-`marketing-copy` says copy names a licence exactly. Sushi Systems libraries are open source under
-the Apache License 2.0, and copy may say "open source" or "açık kaynak" about them. SushiEngine,
-Project mobileRTS and the website are closed, and copy that mentions their source says so.
+A licence is named exactly. Sushi Systems libraries are open source under
+the Apache License 2.0, and a text may say "open source" or "açık kaynak" about them. SushiEngine,
+Project mobileRTS and the website are closed, and a text that mentions their source says so.

@@ -78,7 +78,7 @@ The pages above hold the structure. The order of the phases follows two rules. W
 
 | Id | Phase | State |
 | --- | --- | --- |
-| 1 | Delete the packs that are not engineering, with every reference to them | planned |
+| 1 | Delete the packs that are not engineering, with every reference to them | built |
 | 2 | Bring each doctrine and company skill to its final text in one pass | planned |
 | 3 | Fill the eight slots of C++, Python, Rust, TypeScript and C# in their own idiom, and write the section on kernels | planned |
 | 4 | Write the root skill again, with the reminder hook, the dispatch block, the lesson intake and every citation of a rule number | planned |
@@ -93,6 +93,6 @@ The pages above hold the structure. The order of the phases follows two rules. W
 
 Each waits for the owner. Nothing in phases 1 to 5 depends on them, except the two sentences of the third.
 
-1. **The seven work folders under `docs/agent/` (B18).** Five say Open, one of them paused by the owner on 2026-11-10. Recommended: enter in the backlog what is still wanted (test shards in the C++ repositories, the 600 s limit, J14 of the industrial tests), then delete the folders.
+1. **The seven work folders under `docs/agent/` (B18).** All say Open; the owner paused one on 2026-11-10, and the licence drafts for closed products wait for a lawyer. Recommended: enter in the backlog what is still wanted (test shards in the C++ repositories, the 600 s limit, J14 of the industrial tests, decisions D5 and D8 of the documentation work, the licence drafts), then delete the folders.
 2. **Tests for the init and link scripts (T18).** The ruling of 2026-12-05 keeps tests out of a repository of skills. These two scripts write and delete files in other repositories, and one deleted a file outside its target. Recommended: tests for `tools/repository/` and `tools/provision/` only.
 3. **Three sentences in the owner's own skills, unclear and not wrong.** `git-workflow`: `git commit -o <path>` takes the whole file, another session's edits included, against "only your own hunks"; recommended: a file with someone else's edits waits. `build-throughput`, boundary 9: "one run, a rerun included" against "lapses after its run"; recommended: the permission lasts until that build passes. `commits`: name `release` beside `deps` as a scope.

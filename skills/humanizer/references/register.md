@@ -32,9 +32,7 @@ own corpus evidence and style authorities, not translated from one another.
 | --- | --- | --- |
 | `generic_english.md` | English | Default: documentation, commits, PRs, design notes, chat replies |
 | `plain_english.md` | English | CEFR B1–B2, international readers, plain and natural |
-| `hood_english.md` | English | Informal street and internet English |
 | `generic_turkish.md` | Türkçe | Varsayılan: belge, commit, PR, tasarım notu, sohbet yanıtı |
-| `hood_turkish.md` | Türkçe | Sokak, argo ve internet Türkçesi |
 
 Every file ends with before/after pairs. Corpus evidence and full citations live in `research/`,
 one sources file per register.
@@ -44,5 +42,4 @@ one sources file per register.
 A commit message is terser than a design note; a chat reply is looser than a PR description; a guide
 addresses *you*, while an architecture chapter describes what *the renderer* does. The structural
 boundaries apply across all of them. Generic registers stay plain and direct without forced
-warmth, banter, or slang. The hood registers exist only for tasks that explicitly call for informal
-speech.
+warmth, banter, or slang.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-31 — humanizer: Deleted the two hood registers and the `marketing-copy` skill, with every reference to them (`skills/humanizer/`, `skills/README.md`).
 - 2026-12-31 — design: Audited MAKE_SUSHISKILLS_GREAT_AGAIN and the repository a second time, 100 faults with decisions; corrected its literature and phases (`SECOND_AUDIT.md`, `LITERATURE.md`).
 - 2026-12-31 — design: Settled the decisions, literature and phases of MAKE_SUSHISKILLS_GREAT_AGAIN (`LITERATURE.md`, `RESOLUTIONS.md`, `FOREVER_ARCHITECTURE.md`).
 - 2026-12-31 — design: Opened MAKE_SUSHISKILLS_GREAT_AGAIN with the audit, pathology and hardening design, root skill rewrite and 10-phase architecture (`docs/design/MAKE_SUSHISKILLS_GREAT_AGAIN/README.md`, `README.md`).

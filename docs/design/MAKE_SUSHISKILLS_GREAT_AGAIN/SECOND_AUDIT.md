@@ -81,7 +81,7 @@ What six independent readers and my own runs found on 2026-12-31, after the firs
 | B15 | sushistack `services/bump.py` | `hub bump` runs `tools/check_all.py`, which no repository has, and reports success unchecked | read | 10 | Runs `python -m sushicore.tools check .`; until then the page says to run it by hand |
 | B16 | `checkers.md`, `checker-contract.md` | Name `check_backlog_trailer`, which does not exist, and miss `check_unlinked` and `check_sushicore_pin` | read | 2 | Corrected |
 | B17 | `shared_settings.py`, `ci.yml` | The minimum is 0.26.0 and every CLI needs 0.32.4, so CI checks this repository with an older set | read | 5, 7 | The minimum is read from the repository's `cli/pyproject.toml`; the pin in CI is raised with the sushicore release |
-| B18 | `docs/agent/` | Five plans say Open, and the backlog is empty | read | 9 | The owner's decision, see [Open questions](README.md#open-questions) |
+| B18 | `docs/agent/` | All seven work folders say Open, and the backlog is empty | read | 9 | The owner's decision, see [Open questions](README.md#open-questions) |
 | B19 | `CLAUDE_TEMPLATE.md` | `sl` and `sp` are PowerShell's own `Set-Location` and `Set-ItemProperty` | run | 6 | Those two repositories get the `python -m sushicore.backlog` form |
 | B20 | `settings_sync.py` | Does not see a constant bound by an import and would append it twice | reported | 5 | Parsed with `ast` |
 | B21 | `cmake-build.md` | Names a command that does not exist, and asks for three parts that already ship | reported | 2 | Corrected |

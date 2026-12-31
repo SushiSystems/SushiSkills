@@ -7,8 +7,7 @@ agent reads the descriptions first and loads a skill only when its task matches.
 | Skill | Covers |
 | --- | --- |
 | `sushiskills` | The doctrine and a map to every other skill; load it first |
-| `humanizer` | Prose in English and Turkish: documents, comments, commits, replies. Five registers: generic, plain B1–B2 English, informal English and Turkish |
-| `marketing-copy` | Copy that presents the company to outsiders, in English and Turkish: the ban on AI-style marketing and how to write it instead |
+| `humanizer` | Prose in English and Turkish: documents, comments, commits, replies. Three registers: generic English, plain B1–B2 English, generic Turkish |
 | `repository-layout` | The root, single-module and multi-module trees, module rules |
 | `cpp-code-style` | C++ formatting, naming, files, includes, class shape, errors |
 | `python-code-style` | Python layout, formatting, naming, class shape, errors, logging, tests |
@@ -40,7 +39,7 @@ agent reads the descriptions first and loads a skill only when its task matches.
 | `storage-discipline` | Scratchpad budget, no binaries or copies in scratch, bounded output capture, cleanup before reporting |
 | `unlinked-cleanup` | What nothing references: proving it, asking before deleting, deleting it whole, its own commit |
 
-`humanizer` and `marketing-copy` carry one file per language and register beside `SKILL.md`,
-and a `research/` folder with the sources those files cite.
+`humanizer` carries one file per language and register beside `SKILL.md`, and a `research/` folder
+with the sources those files cite.
 
 A skill stays one rule set. A new concern is a new folder, not a new section in an existing one.

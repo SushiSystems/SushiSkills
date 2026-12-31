@@ -7,7 +7,7 @@ License 2.0; see `LICENSE`. The material below keeps its own licence.
 
 | Skill | Source | Licence of the source |
 | --- | --- | --- |
-| `skills/humanizer`, `skills/marketing-copy` | Wikipedia, "Wikipedia:Signs of AI writing", https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing | CC BY-SA 4.0 |
+| `skills/humanizer` | Wikipedia, "Wikipedia:Signs of AI writing", https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing | CC BY-SA 4.0 |
 | `skills/humanizer` | GOV.UK A to Z style guide, https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/ | Open Government Licence v3.0 |
 
 The full list of works the humanizer rules cite is in `skills/humanizer/research/`.

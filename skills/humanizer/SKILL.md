@@ -13,9 +13,8 @@ ground the draft in concrete facts and positive operators, then run a real edit 
 ## Workflow
 
 1. **Load the register file** beside this `SKILL.md` (not under `references/`):
-   `generic_english.md` (default), `generic_turkish.md` (varsayılan), `plain_english.md`,
-   `hood_english.md`, or `hood_turkish.md`. Use a non-generic register only when the owner or task
-   asks.
+   `generic_english.md` (default), `generic_turkish.md` (varsayılan) or `plain_english.md`. Use
+   the plain register only when the owner or task asks.
 2. **Inventory concrete material before drafting.** List the real numbers, file paths, tool names,
    commands, dates, limits, or specific mechanics the piece will name. When writing an essay
    without supplied metrics, ground it in concrete scenes and named mechanisms (`git blame`, a
@@ -61,7 +60,7 @@ ground the draft in concrete facts and positive operators, then run a real edit 
    **Rule:** match editing depth to the artifact — full edit pass on docs, PRs, articles, and
    reports; light cut on one-line status replies. Keep generic registers plain, concrete, and free
    of forced personality, slang, or grand essay metaphors.
-   **Not when:** the owner asks for an informal, literary, or hood register.
+   **Not when:** the owner asks for an informal or literary piece.
 
 ## Gotchas
 
