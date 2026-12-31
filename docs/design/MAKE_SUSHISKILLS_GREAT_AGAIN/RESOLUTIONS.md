@@ -1,83 +1,106 @@
 # Resolutions
 
-One-to-one engineering decision for every item in [Problem catalog](PROBLEM_CATALOG.md), mapped to its delivery phase. The owner's git rules (`git-workflow`, `commits`) and build rules (`build-throughput`) stay intact; where another skill conflicts with them, that other skill yields.
+One decision for every finding of the [problem catalog](PROBLEM_CATALOG.md), for the nine agent faults (P1 to P9) and for the ten gaps (G1 to G10), with the phase that carries it out. The evidence is in [Literature](LITERATURE.md). The owner's git and build skills stay as they are; where another skill contradicts them, the other one changes.
 
-## Structural resolutions (S1 to S10)
+## Structure (S1 to S10)
 
 | ID | Phase | Decision |
 | --- | --- | --- |
-| S1 | 6, 8, 10 | Consolidate overlapping micro-skills so normal work loads at most 2 to 3 skills. Cap each `SKILL.md` at 350 words and 5 to 9 core checks, cut unnecessary `Not when` branches, and push mechanical rules from prose into fast checkers. Re-verify on `tools/contamination/`. |
-| S2 | 4 | Move SushiLog's exact C++ API and wire format from `skills/logging/` into `sushisystems-logging/`. Keep `skills/logging/` strictly conceptual (levels, structured context, no silent failure, single logger sink). Move CMake, GTest, CTest, and Unity specifics out of generic skills into language/technology packs. Move `claude/` references into `harnesses/claude/`. |
-| S3 | 5 | Define the 8-slot Language Conformance Schema in [Forever architecture](FOREVER_ARCHITECTURE.md) and apply it equally to C++, Python, Rust, TypeScript, and C#/Unity. Let each language keep its idiomatic toolchain, formatting, comments, and test organization. |
-| S4 | 8 | Introduce `skills/registry.toml` (single owner per rule topic key) and fast cross-reference, heading, snippet, and parity meta-checkers so drift fails CI before merge. |
-| S5 | 4 | **Owner ruling (2026-12-31):** delete `skills/marketing-copy/`, `skills/humanizer/hood_english.md`, `skills/humanizer/hood_turkish.md`, and their `research/` source files completely. Keep `humanizer` focused on technical English and Turkish prose. |
-| S6 | 6, 7, 8 | Strip `DISPATCH.md` down to essential verifiable rules (skills, file scope, syntax check, honest diff summary). Drop scratchpad size commands when no scratch file was written, replace the 158-process check chain with one in-process runner, and replace the desktop GUI popup (E12). |
-| S7 | 6 | **Owner ruling (2026-12-31):** rewrite `skills/sushiskills/SKILL.md` from scratch as strictly company-neutral (`check_agnostic` clean), specified in [Root skill and templates](ROOT_SKILL_AND_TEMPLATES.md): teach the 6-step abstract engineering loop, the 4-level authority order, 6 non-overlapping boundaries, 3 defaults, and one-level reference links within 350 words; pair with `sushisystems-specific` via `AGENTS.md`. |
-| S8 | 7, 8 | Ship `templates/agents/AGENTS.root.md` (80 lines / 3,500 chars), optional `AGENTS.module.md` (40 lines / 1,800 chars), and `CLAUDE.md` (`@AGENTS.md`, 20 lines max) as specified in [Root skill and templates](ROOT_SKILL_AND_TEMPLATES.md); drop the pasted 35-row skill map and enforce budgets and grounded citations via `check_agent_files`. |
-| S9 | 3, 6, 8, 10 | Apply the pathology-to-skill matrix in [Agent pathologies](AGENT_PATHOLOGIES.md) across all affected skills (`sushiskills`, `testing`, `dependencies`, `documentation`, `source-comments`, `debugging`, `logging`, `unlinked-cleanup`, `multi-agent-work`, `storage-discipline`, `humanizer`, and language packs): embed Minimal Diff, Search-Before-Create, Read-Before-Cite, Anti-Slopsquatting, Test Integrity, Fresh Scope-Bound Evidence, Verify Premises, No Unrequested Docs, and Fail Loud; add `check_duplication` and the test-tampering guard in Phase 8; verify on expanded bloat, cloning, hallucination, test-tampering, and sycophancy suites in Phase 10. |
-| S10 | 1, 3, 4, 6, 7, 8, 9, 10 | Close all ten systems-hardening gaps (G1 to G10) specified in [Design gaps and hardening](DESIGN_GAPS_AND_HARDENING.md): security/secrets/prompt-injection and concurrency/lifetime boundaries (Phase 3), dangling junction pruning (Phase 4), MAST single-agent default, negative triggers, reviewable diff hygiene, and shift-work checkpointing (Phase 6), lockstep `remind_doctrine.py` and `template/` updates (Phase 7), Tier A/B expiry metadata, 4-way failure triage, `check_secrets`, and Tricorder Precision Contract (Phase 1, Phase 8), `sushicore` and staged fleet rollout (Phase 9), and trigger-routing precision/recall benchmarks (Phase 10). |
+| S1 | 2, 3, 4 | No skill is merged. A task loads the root skill, the company skill and the skill of the step at hand; the next one loads when its step begins. A language pack carries its own rules for comments, tests and logging, so that editing one language needs one pack. The root skill has 350 words, every other `SKILL.md` keeps the limit of 800. |
+| S2 | 2, 3 | The logger's types and wire format leave `logging` for `sushisystems-logging`. CMake, GoogleTest and CTest detail leaves the generic skills for the C++ pack. `claude/` stays where it is: it already is the adapter of one harness, and the owner's global configuration imports it by path. |
+| S3 | 3 | Every language fills the eight slots of [the architecture](FOREVER_ARCHITECTURE.md). C# fills them inside `unity-project-layout`; no new skill is opened. |
+| S4 | 6 | `skills/registry.toml` names the one owner of each subject; its checker holds owners and anchors. |
+| S5 | 1 | Owner's ruling: `skills/marketing-copy/`, `hood_english.md`, `hood_turkish.md` and their sources are deleted. |
+| S6 | 4, 7 | `DISPATCH.md` keeps its thirteen numbers, since the owner's global file cites them, and loses the text that repeats a skill. A worker that wrote no scratch file reports no scratch size. The window goes with E12. The check command stays as it is: it runs 26 checkers in 1.5 s, so the draft's complaint about its process count does not hold. |
+| S7 | 4 | Owner's ruling: the root skill is written again, see [Root skill and templates](ROOT_SKILL_AND_TEMPLATES.md). |
+| S8 | 5 | Owner's ruling: governed templates and `check_agent_files`. They live in `template/agents/`, beside the files a new repository already starts from. |
+| S9 | 2 to 8 | The table of P1 to P9 below. |
+| S10 | 2 to 9 | The table of G1 to G10 below. |
 
-## Contradiction resolutions (X1 to X24)
+## Contradictions (X1 to X24)
 
-| ID | Phase | Winning rule and exact change |
+| ID | Phase | Decision |
 | --- | --- | --- |
-| X1 | 2 | **Promise-based testing wins.** Update `repository-layout/TESTS.md`, `conformance.md` C17, and `sushisystems-tooling/references/checkers.md`: the mirror defines *where* a test file lives when a unit has tests; it never mandates a 1-to-1 file for every header or type-only file. Rename C17 from missing-file enforcement to mirror-path placement validation. |
-| X2 | 2 | **Scope SOLID to architectural boundaries.** Clarify `sushiskills` Boundary 1: Single Responsibility, Liskov Substitution, and Interface Segregation hold across design; Open/Closed applies to growing extension points (removing duplicate Default 1); Dependency Inversion applies at architectural I/O and module seams, never forcing virtual dispatch inside hot per-element data loops (`performance`). Amend `unlinked-cleanup`: a single-implementation interface is kept when it is a documented test/platform/I/O seam, and deleted only when it wraps pure deterministic logic with no seam role. |
-| X3 | 2 | **`cpp-code-style` wins.** Remove the contradictory permission in `repository-layout/TESTS.md` line 86. Only the dedicated umbrella smoke test and external consumer examples include the umbrella header; module tests include the specific headers they exercise. |
-| X4 | 2 | **Separate build-time deployment from runtime search paths.** `dependencies` states the portable rule: executables find shared libraries through the CLI runtime search path (`PATH` on Windows, `LD_LIBRARY_PATH` or `RPATH` on Linux) during development, and through install/package staging (`TARGET_RUNTIME_DLLS` on Windows, `$ORIGIN` `RPATH` on Linux) for packaged installs and standalone runs. Remove contradictory per-test DLL copying from development rules. |
-| X5 | 2 | **`dependencies` ("The build never downloads") wins.** Remove the "except test frameworks" clause from `module-install/references/elements-and-checking.md`. `setup` provisions test frameworks offline/cached alongside dependencies so builds stay hermetic. |
-| X6 | 2 | **Adopt Expand-and-Contract (Parallel Change) for cross-repo releases.** Breaking upstream changes ship in two releases (or behind a deprecation window before removal, per `api-stability`): Release N adds the new API while keeping the deprecated surface so upstream's downstream CI stays green; downstream repos migrate to N; Release N+1 removes the deprecated surface with downstream CI testing against an explicit migration branch or opt-in compatibility matrix rather than deadlocking `main`. |
-| X7 | 2 | **Fix `storage-discipline` and `DISPATCH.md`.** Replace the `Get-ChildItem -Recurse` instruction in `storage-discipline/references/detail.md` with either a single-directory non-recursive check or a built-in helper, and exempt subagents that created zero scratch files from running any disk-size command. |
-| X8 | 2 | **Align `storage-discipline` with `documentation` and `multi-agent-work`.** Explicitly exempt `PLAN.md` in the session's scratch folder from "Create no plan" while the session is active, and specify that `PLAN.md` is deleted only when the whole piece of work closes (not mid-plan between dispatches). |
-| X9 | 2 | **Keep `check` read-only and separate from `test`.** Update `conformance.md` C1 so the check command runs all static checkers only (zero builds, zero project test execution), while C15 owns test execution. Subagents can then run `check` safely without violating `DISPATCH.md` Rule 3. |
-| X10 | 2 | **`sushiskills` wins.** Rewrite the opening lines of `unity-project-layout/references/rationale.md`, `continuous-integration/references/rationale.md`, and `gpu-development/references/rationale.md` to match `sushiskills/references/rationale.md`: rationale explains why a rule exists and never grants an exception; unforeseen cases go to the owner. |
-| X11 | 2 | **The owner's `commits` skill wins.** Remove the Linux-kernel commit message section from `humanizer/generic_english.md`, `generic_turkish.md`, and `plain_english.md` and replace it with a one-line link to `commits` (keeping only prose-quality guidance for commit bodies). |
-| X12 | 2 | **`source-comments` (with language-pack specialization) wins.** Remove the Go-style symbol-name-first API comment rule from `humanizer/generic_english.md` and link to `source-comments` and the active language pack. |
-| X13 | 2 | **`documentation` (`DESIGN_FORMAT.md`) wins.** Remove the append-only ADR section from `humanizer/generic_english.md` and link to `design` and `documentation`. |
-| X14 | 2 | **Unify em-dash policy.** `documentation/references/manual.md` owns technical page punctuation (zero em dashes in prose, kept only in changelog entries and design status lines); `humanizer/generic_english.md` defers to `documentation` for repository manuals while keeping its density guidance only for long-form external essays. |
-| X15 | 2 | **Make `continuous-integration` the single owner of CI stage placement.** Remove stage scheduling from `testing/references/running.md` and `determinism.md` and link to `continuous-integration/references/stages.md`. Fix `continuous-integration/SKILL.md` line 30 to state accurately that push to `main` runs the post-merge stage (not the same subset as PR). Pick one stage per check: TSan post-merge, diff coverage pre-merge summary (informational), full coverage and quarantined tests nightly. |
-| X16 | 2 | **Keep format-version history inside the owning format's schema table.** Update `file-formats/SKILL.md`: the owning module's `README.md` records both the schema diff and the release tag where each `format_version` shipped, since `CHANGELOG.md` intentionally prunes older releases. |
-| X17 | 2 | **`AGENT_WORK.md` wins.** Remove "a closed work folder" from the never-unlinked list in `unlinked-cleanup/references/detail.md`; closed `docs/agent/` folders are deleted once decisions move to their design topic. |
-| X18 | 2 | **Resolve `support` naming conflict.** Rename `tests/support/` in `TESTS.md`, `testing/references/architecture.md`, and `oracles.md` to `tests/harness/` (or explicitly document `tests/support/` as the one reserved test-infrastructure directory in `repository-layout/SKILL.md`). Renaming to `tests/harness/` keeps rule 1 clean without special exceptions. |
-| X19 | 2 | **Ruling K7/K8 wins.** Remove hardcoded `tests/support/tolerance.hpp` paths from `testing/references/oracles.md` and `repository-layout/TESTS.md`; refer by role ("the tooling implementation's tolerance helper") and let `sushisystems-testing` map it to `sushicore` while `template/` ships its own primitive copy. |
-| X20 | 2 | **Standardize Python licence block to 4 `#` lines.** Update `source-comments/SKILL.md` and `detail.md` from five `#` lines to four `#` lines (file, project + URL, copyright, single licence line), matching `sushisystems-licence/references/blocks.md`, `shared_settings.py`, and all existing Python files. |
-| X21 | 2 | **`K_LOGGER` wins.** Update `logging/references/examples.md` line 57 from `_log` to `K_LOGGER` (or the language pack's constant convention once Phase 5 settles naming). |
-| X22 | 2 | **Align test naming across all language packs.** Define one clear rule in `testing/SKILL.md`: test names state the promise clearly; size labeling follows each language pack's runner mechanism (`Small_` suite prefix in C++, `pytest.mark.small` in Python, `describe("small: ...")` in TypeScript, `small_` test prefix in Rust, `[Category("small")]` in C#). Fix the Rust, Python, and TypeScript examples in their language skills to match. |
-| X23 | 2 | **Reconcile `root-readme.md`, `module-install`, and `versioning-and-release`.** Update `root-readme.md` `## Build`: single-block for standalone non-workspace repos, `Standalone` and `With <workspace tool>` subsections for workspace modules. Update `versioning-and-release` to remove "manual page naming the version" so version facts keep one home (`module-install` Default 3). |
-| X24 | 2 | **Fix remaining three contradictions.** In `gpu-development`, defer device-debugger tree creation to `build-throughput` Boundary 1 / `storage-discipline` (owner-approved named configuration tree, never an ad-hoc second tree). In `model-routing`, make `middle low` explicit in the escalation ladder (or drop `middle low` and start `middle` at `medium`). In `performance`, drop the invalid `file-formats` citation on plain `<name> <value> <unit>` lines and use versioned JSON/TOML or a `# format_version=1` header comment for committed raw benchmark files. |
+| X1 | 2, 7 | A promise decides whether a test exists; the mirror decides where its file goes. No rule asks for a file per header. Conformance row C17 and the mirror checker's `rule_untested_unit` follow. |
+| X2 | 2, 4 | SOLID stays by name and first. Single responsibility, substitution and narrow interfaces hold everywhere; open/closed where a set of kinds grows; inversion at input, output and module seams, never per element in a hot loop. An interface with one implementation stays when it is such a seam. |
+| X3 | 2 | Only the umbrella's own test and an example of a consumer's program include the umbrella header. |
+| X4 | 2, 3 | During development the CLI sets the search path. A package carries the runtime files beside the program. No library is copied beside each test. |
+| X5 | 2 | The build downloads nothing. `setup` fetches the test framework too. |
+| X6 | 2 | A break across repositories ships in two releases: one adds the new surface and keeps the old, the callers move, the next removes it. |
+| X7 | 2 | The scratchpad is measured with one command on that folder, and only when something was written there. |
+| X8 | 2 | `PLAN.md` in scratch is allowed while the work is open and deleted at its close. |
+| X9 | 2 | The check command reads and never builds or runs the project's tests. It runs the checkers and the checkers' own tests. The test command is row C15. |
+| X10 | 2 | A rationale explains a rule and grants no exception; an unforeseen case goes to the owner. The three files that said otherwise change. |
+| X11 | 2 | `commits` owns the commit message; `humanizer` links it. |
+| X12 | 2 | `source-comments` owns comments; `humanizer` links it. |
+| X13 | 2 | `documentation` owns the design record; `humanizer` drops its section on decision records. |
+| X14 | 2 | No em dash in the prose of a repository page. `humanizer` keeps its advice for essays. |
+| X15 | 2 | `continuous-integration` owns what runs at which stage; `testing` links it. A push to `main` runs post-merge. ThreadSanitizer runs post-merge, the coverage of the diff is printed pre-merge, full coverage and quarantined tests run nightly. |
+| X16 | 2 | The format's own version table names the release each `format_version` shipped in, because the changelog drops old releases. |
+| X17 | 2 | A closed work folder is deleted, so the list of history leaves it out. |
+| X18 | 2 | `tests/support/` keeps its name and is written down as the one reserved folder under rule 1. Six repositories use it, one in 667 files; renaming it would buy nothing. |
+| X19 | 2 | The doctrine names the tolerance helper by its role; the company layer names the file. |
+| X20 | 2 | The Python licence block has four `#` lines, as every file and the writer already do. |
+| X21 | 3 | A Python module's logger is `K_LOGGER`, in both skills. |
+| X22 | 3 | A test's name states its promise; its size is marked as the language's runner reads it. The examples of each pack match its own rule. |
+| X23 | 2 | A repository with a workspace tool splits its README build section in two; any other has one block. No manual page names the version. |
+| X24 | 2 | A device debugger's tree is a named configuration the owner approved. The escalation order gains `middle` at `low`. A raw benchmark file names its format version in its first line. |
 
-## Engineering flaw resolutions (E1 to E12)
+## Engineering faults (E1 to E12)
 
-| ID | Phase | Literature-backed fix |
+| ID | Phase | Decision |
 | --- | --- | --- |
-| E1 | 3, 5 | Replace `source-comments` rules using Ousterhout and Steidl et al.: mandate doc comments on **public surfaces** (contracts, preconditions, ownership, units, errors) and encourage short multi-line `//` comments explaining non-obvious **why** (invariants, lock order, hardware workarounds, subtle math) right next to the code. Drop forced doc comments on obvious private fields/helpers. Delegate comment syntax to each language pack (Doxygen for C++/GLSL, Google docstrings for Python, TSDoc/JSDoc for TypeScript, `///` Rustdoc for Rust, XML docs for C#). |
-| E2 | 3, 5 | Bring `rust-code-style` into Cargo conformance: use `src/` as the crate source root, keep white-box unit tests in `#[cfg(test)] mod tests` inside `src/` (so `pub(crate)` internals stay encapsulated), keep black-box integration tests in package-local `tests/` (so `cargo package` works), and use idiomatic `UPPER_SNAKE` constants without `K_`. |
-| E3 | 3, 5 | **Owner ruling (2026-12-31):** bring `typescript-code-style` into idiomatic TypeScript by adopting 1TBS/K&R braces (eliminating ECMA-262 `[no LineTerminator here]` ASI traps and removing the ad-hoc `return` workaround), allowing Prettier or Biome, using TSDoc instead of Doxygen, using idiomatic `UPPER_SNAKE` constants, and fixing the class member order contradiction. |
-| E4 | 3 | Fix `platform-portability/references/export-macro.md` to add `#if defined(<PREFIX>_STATIC) #define <PREFIX>_API` before the `_WIN32` branch (matching CMake `GenerateExportHeader` and `SUSHILOG_STATIC`). |
-| E5 | 3 | Replace CMake-only `TARGET_RUNTIME_DLLS` in `dependencies` with platform-neutral runtime staging wording (DLL staging on Windows, `$ORIGIN` `RPATH` on Linux; details in the C++ pack). Narrow the wrapper rule: wrap third-party libraries that cross module boundaries, carry volatile APIs, or perform I/O; allow direct use of stable value/math/standard-ecosystem libraries (`glm`, `serde`, `numpy`, `React`) when approved in the module README. |
-| E6 | 3 | Move in-memory fakes out of production binaries into dedicated test-support targets owned by the port's module (per *Software Engineering at Google*). Permit scoped test stubs/closures for fault injection (I/O error, timeout, disk full) so production fakes stay clean. Require thread-local or injected logger instances for parallel `small` tests instead of mutating a process-wide sink. Scope Higham's `c * f(n) * u * gauge` formula to numerical kernels while permitting documented domain tolerances for graphics, physics, audio, and UI. |
-| E7 | 3 | Fix `logging/references/runtime.md`: document Construct-on-First-Use (immortal logger) with an atomic `shutting_down` flag so any log call arriving after the worker thread joins falls back safely to direct synchronous stderr writes without UB. In `sushisystems-logging/INTERFACE.md`, constrain `LogProject` and `LogCategory` constructors with `template <std::size_t N> constexpr LogProject(const char (&name)[N], ...)` (or C++20 `consteval`) so temporary strings cannot dangle. |
-| E8 | 3, 5 | Fix `unity-project-layout`: introduce a dedicated `Integrations/<Vendor>/` (or `Adapters/`) assembly layer that references `Core` and `ThirdParty` and implements `Core` contracts wired in `App`, keeping `Simulation` pure while letting any feature consume third-party capabilities through `Core` interfaces. Replace manual `LargeFiles/` copying with Git LFS (`.gitattributes` rules) keeping `.meta` files tracked in Git, or Unity Addressables/remote artifact cache with versioned manifests. |
-| E9 | 3 | Update `file-formats`: distinguish **additive backward-compatible** schema changes (new optional fields with defaults: MINOR bump, reader reads old files with defaults) from **incompatible** changes (removed/renamed fields, semantic/type changes: MAJOR bump and `format_version` increment, per Kleppmann Ch. 4). Scope `format_version` strictly to **project-owned persistent formats**, explicitly excluding third-party tool manifests (`Cargo.toml`, `pyproject.toml`, `package.json`) and documenting schema versions on internal tooling stores (`backlog.toml`, `ids.toml`). |
-| E10 | 3, 6 | Align `model-routing` with `MEASUREMENT.md`: route implementation in existing/legacy repositories to `middle` or `strong`, reserving `light` for read-only exploration, grep/indexing, and mechanically verified edits where a deterministic checker catches every breach. Make `effort` an optional hint applied only on harnesses that expose a per-dispatch effort parameter (`claude/CLAUDE.md` updated to match). |
-| E11 | 3 | Upgrade `performance/references/measurement.md` (per Georges et al. and Kalibera and Jones): use interleaved multi-process invocations (A/B/A/B...) with bootstrap 95% confidence intervals or Mann-Whitney U tests (`p < 0.01` plus practical effect-size threshold above measured run-to-run variance) instead of N=5 min-max non-overlap and single A/B/A pairs. |
-| E12 | 3, 6 | **Owner ruling (2026-12-31):** replace the 55-second desktop GUI popup in `backlog add` / `backlog set` with a headless-safe mechanism: interactive TTY confirmation when a human runs the CLI, and an explicit approval flow when an agent proposes a P2/P3 entry. |
+| E1 | 2, 3 | Every public name carries its contract. A private one carries a sentence only when its name does not say enough. A `//` comment states what the code relies on and does not show: an invariant, a lock order, a hardware fault, a step of the mathematics; it may take a few lines. Why a design was chosen stays in its topic. |
+| E2 | 3 | Rust uses `src/`, unit tests in the file they test, integration tests in the package's `tests/`, and `UPPER_SNAKE` constants. |
+| E3 | 3 | Owner's ruling: braces on the same line, Prettier or Biome. TSDoc comments, `UPPER_SNAKE` constants, one order for class members. |
+| E4 | 2 | The export macro gains a branch for a static build, `<PREFIX>_STATIC`. |
+| E5 | 2 | A wrapper is for a library that crosses modules, changes often or does input and output. A stable library of values or mathematics is used directly once the owner accepted it. |
+| E6 | 2 | A fake lives in a target only tests link, owned by the port's module. A test may stub one fault. A `small` test receives its log sink. The derived error bound is for numerical kernels; elsewhere a named tolerance states its source. |
+| E7 | 2, 9 | The skill states what a log call does once the logger's thread has stopped: it writes directly. The change of constructor in SushiLog is an entry in that repository's backlog, not a skill's text. |
+| E8 | 3 | A Unity vendor package is reached through `Integrations/<Vendor>/`, which implements an interface of `Core`. Large assets are in Git LFS with their `.meta` files tracked. |
+| E9 | 2 | A new optional field with a default is compatible. `format_version` rises when an old reader would misread the file. The rule is for formats the project owns. |
+| E10 | 2 | Writing code starts at `middle`. `light` explores and makes edits a checker proves. A harness with no effort setting ignores the effort. The owner's limits stay. |
+| E11 | 2 | At least five processes per side, run alternately; the median of each; a 95% interval on the ratio. A result counts when the interval leaves out 1 and the gap is wider than two runs of the same build. |
+| E12 | 7 | Owner's ruling: no window. At a terminal the command asks. Without one it writes nothing and prints the proposal; the agent passes it on, and records the owner's answer with `--approved "<their words>"`, which the entry keeps. |
 
-## Bug and self-violation resolutions (B1 to B14, all in Phase 1)
+## Bugs (B1 to B14)
 
-| ID | Exact fix |
-| --- | --- |
-| B1 | Trim leading/trailing spaces on `technology:` in `sushisystems/sushisystems-specific/terms.txt` and add a positive/negative regex fixture test; remove `Unity:` from `skills/continuous-integration/SKILL.md` (move to `unity-project-layout`). |
-| B2 | Add `final` to `PhysicsWorld` in `skills/cpp-code-style/references/examples.md`, and revise the `rules.md` reference-member rule (C++ Core Guidelines C.12/C.20: prefer non-owning pointers/handles or explicit deleted copy/move rather than forcing 5 boilerplate members on every DI class). |
-| B3 | Replace `Logging::` with `SushiLog::` in `sushisystems/sushisystems-logging/references/detail.md`. |
-| B4 | Format `sushisystems/sushisystems-logging/INTERFACE.md` to match `cpp-code-style` (indented `public:`, Allman enum braces, `final`) and remove `From v0.4.0` history wording. |
-| B5 | Rewrite `sushisystems/sushisystems-tooling/repository_identity.py` to parse TOML with `tomllib`; package helper modules cleanly without `sys.path.insert` / `# noqa` hacks. |
-| B6 | Add `K_TEST_TIMES` to `sushisystems/sushisystems-tooling/references/settings.md`. |
-| B7 | Remove stray em dashes from `skills/humanizer/SKILL.md`, `generic_turkish.md` line 153, and `skills/marketing-copy/SKILL.md`; standardize spelling (UK English across repository docs, US only inside explicit US-register examples). |
-| B8 | Replace `se clean` in `skills/humanizer/plain_english.md` with `<cli> clean` and replace `3080 Ti` in `generic_english.md` and `generic_turkish.md` with `the target GPU`. |
-| B9 | Fix `"Placement, item 5"` -> `"Placement, item 4"` in `skills/documentation/references/manual.md` and fix the example-rule pointer in `skills/documentation/references/root-readme.md`. |
-| B10 | Replace `"All ten"` in `sushisystems/sushisystems-tooling/references/checker-contract.md` with `"Every checker"` (never hardcode checker counts). |
-| B11 | Update all `tools/.../*.py` paths in `documentation-tools.md`, `sushisystems-licence/SKILL.md`, and `model-routing/references/rationale.md` to `python -m sushicore.tools...` (or role names in the doctrine). |
-| B12 | Replace `<library>` with `sushicore` in `checkers.md`; fix `backlog-store.md` citations (`backlog`, section `Priority`); fix `"SushiCore's range"` in `roles-and-commands.md` to `"SushiCore's exact pin"`. |
-| B13 | Fix `**Describes:**` lines in `project-tools/SKILL.md` and `conformance.md` to name real paths or omit the tag; change `"a design phase shipped"` in `versioning-and-release/SKILL.md` to `"a design topic shipped"` (or `"a design phase verified"`); fix `continuous-integration/references/stages.md` line 18 to explain that full history supports tag/version resolution rather than single-commit trailer parsing. |
-| B14 | Bring root `README.md` into `root-readme.md` compliance (including the lifelong engineering-lessons mission statement and accurate `tools/` description); apply the `<!-- agent-block:begin -->` block to root `AGENTS.md`; add `.pytest_cache/` to `.gitignore`; ask the owner to clean untracked `skills/.trash`, `skills/synced`, and `sushisystems/tooling` (or exclude untracked directories from `check_docs_layout`). |
+| ID | Phase | Decision |
+| --- | --- | --- |
+| B1 | 2 | The two backspace characters in `terms.txt` become `\b`, and a test holds that each pattern of the file matches a sample and holds no control character. What the working rule then reports is corrected. |
+| B2 | 3 | The example class is `final`; a class that only borrows deletes its copies and needs no five members. |
+| B3, B4 | 2 | The logger pages use the `SushiLog` namespace, the C++ pack's own format, and no version history. |
+| B5 | 7 | `repository_identity.py` reads TOML with `tomllib`. |
+| B6 | 2 | `K_TEST_TIMES` is in the settings page. |
+| B7, B8 | 1, 2 | `humanizer` follows its own rules on dashes and spelling, and names no company command or device. |
+| B9 to B13 | 2 | Wrong numbers, dead paths, a placeholder, prose in a `Describes:` line and a stale word are corrected. |
+| B14 | 5 | The root README has its sections, `AGENTS.md` comes from the template. The untracked folders the draft named do not exist. |
+
+## Agent faults (P1 to P9)
+
+| ID | Phase | Decision |
+| --- | --- | --- |
+| P1 | 4 | Change what the task needs and nothing beside it. No layer for a caller that does not exist. The four rules that caused extra text go with X1, X2, E1 and the root skill. |
+| P2 | 4, 7 | Search the neighbouring modules before writing a helper. `check_duplication` prints clones of 100 tokens or more in changed files and never fails. |
+| P3 | 4 | Read a declaration, a path or a flag before naming it. |
+| P4 | 2 | Before a package is proposed: its registry entry, its source repository, its age and its licence, each looked up. |
+| P5 | 2, 7 | A test is never weakened, skipped or deleted so that a run passes. A test that contradicts the specification is reported, and that is a finished result. The value checker lists removed assertions and new skips in a `fix` or `feat`. |
+| P6 | 4 | Proof is a run after the last edit, with its command, scope and output. |
+| P7 | 2, 4 | Check what the user, an issue or a comment says about the code before acting on it, and show what contradicts it. |
+| P8 | 2 | No page, summary or section nobody asked for. |
+| P9 | 2, 4 | An error is returned or logged, never replaced by a default. |
+
+## Gaps (G1 to G10)
+
+| ID | Phase | Decision |
+| --- | --- | --- |
+| G1 | 2, 3, 7 | `dependencies` holds untrusted packages and rule files; `file-formats` holds readers of untrusted input; each language pack names its own dangerous calls. `check_secrets` fails on private keys and tokens with an issuer's prefix. |
+| G2 | 6 | A registry entry is an `invariant` or a `model-aid`; an aid carries the date and the reason it was added. |
+| G3 | 4, 5, 9 | The reminder hook changes in the commit that changes the root skill. `link_skills.py` already removes the link of a deleted skill. Repositories follow in tier order. |
+| G4 | 2, 8 | A description says "not for" where a neighbour competes. The benchmark gains trigger queries. |
+| G5 | 2 | One agent by default; several only for work that splits, under one orchestrator, and never `light` to judge a result. |
+| G6 | 3 | Lock order, no lock across a wait, a limit on each wait and stated ownership, as each language writes them. |
+| G7 | 2 | Moves and formatting are apart from behaviour. A change is as large as its one purpose. |
+| G8 | 6 | Before a rule is added: was the skill not loaded, ignored, missing or wrong? Only "missing" adds text. |
+| G9 | 2 | The precision contract is in `project-tools`. |
+| G10 | 2 | `PLAN.md` gains a `State` section: rulings, finished commits, what fails, the next step. |
