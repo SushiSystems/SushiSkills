@@ -2,10 +2,14 @@
 
 ## Changing a rule
 
-A rule changes here first, in its own skill, and every repository follows it from then on.
+A rule changes here first, in its own skill, and every repository follows it from then on. Whether a
+mistake needs a new rule at all is settled by
+[`lesson-intake.md`](../skills/sushiskills/references/lesson-intake.md).
 
-1. Edit the skill that holds the rule. If no skill holds it, add a folder; do not add a section
-   to a skill about something else.
+1. Find the owner of the subject in [`registry.toml`](../tools/skills/registry.toml) and edit that page.
+   A subject nobody owns gets a page, or a folder where no skill covers it, and an entry in the registry;
+   do not add a section to a skill about something else. A rule that makes up for what a model does is a
+   `model-aid`, with its date and what was seen.
 2. If a checker enforces the rule, change it too. A shared checker and its test change in SushiCore,
    released before this repository relies on it; a checker of this repository's own changes in the same
    commit.
@@ -22,6 +26,12 @@ it never restates the rule, not even shortened. The docs truth check reports a l
 copied between skills; a rule said twice in other words is caught only by a reader, so before
 each release a subagent reads `skills/`, `claude/` and this file for rules stated twice, and
 each finding becomes a citation.
+
+## Removing a rule
+
+At a minor release, a rule a checker or a compiler has come to hold is cut to one line. Each `model-aid`
+of the registry is run on the benchmark without its text, and removed when nothing gets worse. When the
+owner moves to a new generation of models, the aids are run first.
 
 ## Boundaries and defaults
 

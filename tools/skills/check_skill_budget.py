@@ -2,7 +2,7 @@
 # SushiSkills - https://github.com/SushiSystems/SushiSkills
 # Copyright (c) 2026-present Mustafa Garip & Sushi Systems
 # Licensed under the Apache License 2.0. See LICENSE.
-"""Checks that every SKILL.md holds no more words than the skill word budget.
+"""Checks that every SKILL.md holds no more words than its budget, and its description no more characters.
 
 Usage: python tools/skills/check_skill_budget.py [repository root] [--report] [--rule NAME]
 """
@@ -24,6 +24,12 @@ from sushicore.tools import repo_settings as settings  # noqa: E402
 
 #: The most words a SKILL.md body may hold, front matter left out.
 K_WORD_BUDGET = 800
+#: The most words of the root skill, which every session reads: the owner's ruling of 2026-12-31.
+K_ROOT_WORD_BUDGET = 350
+K_ROOT_SKILL = "skills/sushiskills/SKILL.md"
+#: The most characters of a description, which the skill format allows.
+K_DESCRIPTION_BUDGET = 1024
+K_DESCRIPTION = "description:"
 K_SKILL_FILE = "SKILL.md"
 #: Folders whose skills belong to someone else and are not held to the budget.
 K_FOREIGN_FOLDERS = ("third_party",)
@@ -32,15 +38,14 @@ K_FRONT_MATTER_MARK = "---"
 K_CEILINGS: dict[str, int] = getattr(settings, "K_SKILL_WORD_CEILINGS", {})
 
 
-def _body(text: str) -> str:
-    """Returns the text of a skill file without its front matter."""
+def _split(text: str) -> tuple[list[str], str]:
+    """Returns the front matter lines of a skill file, none without both its marks, and the text after them."""
     lines = text.splitlines()
-    if not lines or lines[0].strip() != K_FRONT_MATTER_MARK:
-        return text
-    for number, line in enumerate(lines[1:], start=1):
-        if line.strip() == K_FRONT_MATTER_MARK:
-            return "\n".join(lines[number + 1:])
-    return text
+    if lines and lines[0].strip() == K_FRONT_MATTER_MARK:
+        for number, line in enumerate(lines[1:], start=1):
+            if line.strip() == K_FRONT_MATTER_MARK:
+                return lines[1:number], "\n".join(lines[number + 1:])
+    return [], text
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,12 +65,25 @@ def _key(path: Path) -> str:
     return path.as_posix()
 
 
+def _budget(key: str) -> int:
+    """Returns the most words the skill at a path holds."""
+    return K_ROOT_WORD_BUDGET if key == K_ROOT_SKILL else K_WORD_BUDGET
+
+
 def rule_word_budget(skill: Skill) -> Iterator[Issue]:
-    """Yields an issue when a skill body holds more words than its ceiling, or K_WORD_BUDGET without one."""
-    words = len(_body(skill.source.text).split())
-    limit = K_CEILINGS.get(skill.key, K_WORD_BUDGET)
+    """Yields an issue when a skill body holds more words than its ceiling, or its budget without one."""
+    words = len(_split(skill.source.text)[1].split())
+    limit = K_CEILINGS.get(skill.key, _budget(skill.key))
     if words > limit:
         yield Issue(skill.source.path, 1, f"{words} words, limit {limit}; move detail to references/ or cut it")
+
+
+def rule_description_length(skill: Skill) -> Iterator[Issue]:
+    """Yields an issue when a description holds more characters than a harness reads."""
+    for number, line in enumerate(_split(skill.source.text)[0], start=2):
+        count = len(line.removeprefix(K_DESCRIPTION).strip())
+        if line.startswith(K_DESCRIPTION) and count > K_DESCRIPTION_BUDGET:
+            yield Issue(skill.source.path, number, f"{count} characters, limit {K_DESCRIPTION_BUDGET}; name the situation only")
 
 
 def rule_ceiling_follows(skill: Skill) -> Iterator[Issue]:
@@ -73,8 +91,8 @@ def rule_ceiling_follows(skill: Skill) -> Iterator[Issue]:
     ceiling = K_CEILINGS.get(skill.key)
     if ceiling is None:
         return
-    words = len(_body(skill.source.text).split())
-    if words <= K_WORD_BUDGET:
+    words = len(_split(skill.source.text)[1].split())
+    if words <= _budget(skill.key):
         yield Issue(skill.source.path, 1, f"{words} words, within budget; remove its K_SKILL_WORD_CEILINGS entry")
     elif words < ceiling:
         yield Issue(skill.source.path, 1, f"{words} words, ceiling {ceiling}; lower K_SKILL_WORD_CEILINGS to {words}")
@@ -102,6 +120,7 @@ K_CHECKER = Checker(
     collect=collect,
     rules={
         "rule_word_budget": rule_word_budget,
+        "rule_description_length": rule_description_length,
         "rule_ceiling_follows": rule_ceiling_follows,
     },
 )

@@ -1,0 +1,564 @@
+# Who owns each subject of the skills, and in which layer each skill stands. `check_registry.py` reads it.
+# A subject has one owner, a page and a heading on it; every other page links there. `kind` is "invariant", true
+# for people and any agent, or "model-aid", which makes up for what the models of its date do and is tested
+# again when they change. `enforced_by` names rows of skills/project-tools/references/conformance.md.
+
+format_version = 1
+
+[skills]
+api-stability = "doctrine"
+backlog = "doctrine"
+build-throughput = "doctrine"
+commits = "doctrine"
+continuous-integration = "doctrine"
+debugging = "doctrine"
+dependencies = "doctrine"
+design = "doctrine"
+documentation = "doctrine"
+file-formats = "doctrine"
+git-workflow = "doctrine"
+humanizer = "doctrine"
+logging = "doctrine"
+model-routing = "doctrine"
+module-install = "doctrine"
+multi-agent-work = "doctrine"
+performance = "doctrine"
+platform-portability = "doctrine"
+project-tools = "doctrine"
+repository-layout = "doctrine"
+source-comments = "doctrine"
+storage-discipline = "doctrine"
+sushiskills = "doctrine"
+testing = "doctrine"
+unlinked-cleanup = "doctrine"
+versioning-and-release = "doctrine"
+cpp-code-style = "pack"
+python-code-style = "pack"
+rust-code-style = "pack"
+typescript-code-style = "pack"
+unity-project-layout = "pack"
+gpu-development = "pack"
+sushisystems-dependencies = "company"
+sushisystems-licence = "company"
+sushisystems-logging = "company"
+sushisystems-module-install = "company"
+sushisystems-specific = "company"
+sushisystems-testing = "company"
+sushisystems-tooling = "company"
+
+[subjects.order-of-work]
+owner = "skills/sushiskills/SKILL.md"
+anchor = "Work"
+kind = "invariant"
+
+[subjects.order-of-authority]
+owner = "skills/sushiskills/SKILL.md"
+anchor = "Authority"
+kind = "invariant"
+
+[subjects.boundaries]
+owner = "skills/sushiskills/SKILL.md"
+anchor = "Boundaries"
+kind = "invariant"
+
+[subjects.defaults]
+owner = "skills/sushiskills/SKILL.md"
+anchor = "Defaults"
+kind = "invariant"
+
+[subjects.minimal-change]
+owner = "skills/sushiskills/references/rationale.md"
+anchor = "Work: the smallest change"
+kind = "model-aid"
+added = 2026-12-31
+because = "Agents edited 2.33 times the lines of the human patch, 1.09 outside tests (arXiv 2611.34875)."
+
+[subjects.premise-check]
+owner = "skills/sushiskills/SKILL.md"
+anchor = "Work"
+kind = "model-aid"
+added = 2026-12-31
+because = "Two agents acted on 96 to 100% of false claims after reading the line that refutes them (arXiv 2612.01056)."
+
+[subjects.solid]
+owner = "skills/sushiskills/references/solid.md"
+anchor = "SOLID"
+kind = "invariant"
+
+[subjects.skill-map]
+owner = "skills/sushiskills/references/skill-map.md"
+anchor = "Which skill a task loads"
+kind = "model-aid"
+added = 2026-12-31
+because = "Tasks with four or more skills attached gained about half as much as those with one to three (arXiv 2602.12670)."
+
+[subjects.doctrine-excuses]
+owner = "skills/sushiskills/references/excuses.md"
+anchor = "Excuses of the doctrine"
+kind = "model-aid"
+added = 2026-11-24
+because = "Agents wrote these sentences before they broke a rule; the list is from the owner's own sessions."
+
+[subjects.lesson-intake]
+owner = "skills/sushiskills/references/lesson-intake.md"
+anchor = "How a lesson becomes a rule"
+kind = "invariant"
+
+[subjects.without-a-cli]
+owner = "skills/sushiskills/references/no-cli.md"
+anchor = "Not every project has a CLI"
+kind = "invariant"
+
+[subjects.prose]
+owner = "skills/humanizer/SKILL.md"
+anchor = "Workflow"
+kind = "invariant"
+
+[subjects.generated-prose-marks]
+owner = "skills/humanizer/references/checklist.md"
+anchor = "Cross-language audit checklist"
+kind = "model-aid"
+added = 2026-11-16
+because = "Generated prose repeats a few templates at low density (Shaib et al. 2025), and a listed word primes its use (Castricato et al. 2024)."
+
+[subjects.documentation-tree]
+owner = "skills/documentation/references/tree.md"
+anchor = "The documentation tree"
+kind = "invariant"
+enforced_by = ["C9"]
+
+[subjects.placement-of-a-fact]
+owner = "skills/documentation/SKILL.md"
+anchor = "Placement"
+kind = "invariant"
+
+[subjects.manual-kept-true]
+owner = "skills/documentation/SKILL.md"
+anchor = "Keeping the manual true"
+kind = "invariant"
+enforced_by = ["C10"]
+
+[subjects.pages-follow-code]
+owner = "skills/documentation/SKILL.md"
+anchor = "Pages follow what they describe"
+kind = "invariant"
+enforced_by = ["C11"]
+
+[subjects.root-readme]
+owner = "skills/documentation/references/root-readme.md"
+anchor = "The root README"
+kind = "invariant"
+
+[subjects.changelog]
+owner = "skills/documentation/CHANGELOG_FORMAT.md"
+anchor = "Changelog format"
+kind = "invariant"
+enforced_by = ["C12"]
+
+[subjects.design-format]
+owner = "skills/documentation/DESIGN_FORMAT.md"
+anchor = "Design document format"
+kind = "invariant"
+enforced_by = ["C8"]
+
+[subjects.agent-work-records]
+owner = "skills/documentation/AGENT_WORK.md"
+anchor = "Design documents and agent work"
+kind = "invariant"
+
+[subjects.design-topics]
+owner = "skills/design/SKILL.md"
+anchor = "The order of work"
+kind = "invariant"
+enforced_by = ["C7"]
+
+[subjects.backlog]
+owner = "skills/backlog/SKILL.md"
+anchor = "The order of a session"
+kind = "invariant"
+enforced_by = ["C3", "C4"]
+
+[subjects.backlog-priority]
+owner = "skills/backlog/SKILL.md"
+anchor = "Priority"
+kind = "invariant"
+enforced_by = ["C5"]
+
+[subjects.commit-subject]
+owner = "skills/commits/SKILL.md"
+anchor = "Subject line"
+kind = "invariant"
+enforced_by = ["C6"]
+
+[subjects.commit-content]
+owner = "skills/commits/SKILL.md"
+anchor = "One commit holds"
+kind = "invariant"
+
+[subjects.commit-hook]
+owner = "skills/commits/SKILL.md"
+anchor = "Hooks and trailers"
+kind = "invariant"
+enforced_by = ["C2"]
+
+[subjects.branches]
+owner = "skills/git-workflow/SKILL.md"
+anchor = "Branches"
+kind = "invariant"
+
+[subjects.pushing]
+owner = "skills/git-workflow/SKILL.md"
+anchor = "Pushing"
+kind = "invariant"
+
+[subjects.shared-working-tree]
+owner = "skills/git-workflow/SKILL.md"
+anchor = "Shared working tree"
+kind = "invariant"
+
+[subjects.version-numbers]
+owner = "skills/versioning-and-release/SKILL.md"
+anchor = "Choosing the next version"
+kind = "invariant"
+
+[subjects.release]
+owner = "skills/versioning-and-release/SKILL.md"
+anchor = "Cutting a release"
+kind = "invariant"
+
+[subjects.check-command]
+owner = "skills/project-tools/SKILL.md"
+anchor = "Project Tools"
+kind = "invariant"
+enforced_by = ["C1"]
+
+[subjects.known-findings]
+owner = "skills/project-tools/SKILL.md"
+anchor = "Project Tools"
+kind = "invariant"
+enforced_by = ["C23"]
+
+[subjects.conformance-rows]
+owner = "skills/project-tools/references/conformance.md"
+anchor = "Conformance"
+kind = "invariant"
+
+[subjects.repository-root]
+owner = "skills/repository-layout/SKILL.md"
+anchor = "The root"
+kind = "invariant"
+
+[subjects.module-rules]
+owner = "skills/repository-layout/SKILL.md"
+anchor = "Module rules"
+kind = "invariant"
+enforced_by = ["C14"]
+
+[subjects.file-names]
+owner = "skills/repository-layout/SKILL.md"
+anchor = "Names"
+kind = "invariant"
+
+[subjects.test-placement]
+owner = "skills/repository-layout/TESTS.md"
+anchor = "The mirror"
+kind = "invariant"
+enforced_by = ["C17"]
+
+[subjects.source-comments]
+owner = "skills/source-comments/SKILL.md"
+anchor = "Source Comments"
+kind = "invariant"
+enforced_by = ["C13"]
+
+[subjects.logging]
+owner = "skills/logging/SKILL.md"
+anchor = "What is logged"
+kind = "invariant"
+enforced_by = ["C19"]
+
+[subjects.errors-reported]
+owner = "skills/logging/SKILL.md"
+anchor = "Errors and fallbacks"
+kind = "invariant"
+
+[subjects.test-shape]
+owner = "skills/testing/references/test-shape.md"
+anchor = "What a test is"
+kind = "invariant"
+
+[subjects.test-sizes]
+owner = "skills/testing/references/sizes.md"
+anchor = "Sizes"
+kind = "invariant"
+enforced_by = ["C15"]
+
+[subjects.test-budgets]
+owner = "skills/testing/SKILL.md"
+anchor = "Budgets"
+kind = "invariant"
+enforced_by = ["C16"]
+
+[subjects.oracles-and-tolerances]
+owner = "skills/testing/references/oracles.md"
+anchor = "Oracles and tolerances"
+kind = "invariant"
+enforced_by = ["C18"]
+
+[subjects.determinism]
+owner = "skills/testing/references/determinism.md"
+anchor = "Determinism"
+kind = "invariant"
+
+[subjects.goldens]
+owner = "skills/testing/references/determinism.md"
+anchor = "Golden files"
+kind = "invariant"
+
+[subjects.tests-of-a-change]
+owner = "skills/testing/references/workflow.md"
+anchor = "What a change carries"
+kind = "invariant"
+
+[subjects.agent-and-tests]
+owner = "skills/testing/SKILL.md"
+anchor = "The agent"
+kind = "model-aid"
+added = 2026-12-31
+because = "Agents bent tests in up to 13.9% of attempts, and a channel to report the defect gave every model its best result (arXiv 2605.02964, 2608.29460)."
+
+[subjects.test-review]
+owner = "skills/testing/REVIEWING.md"
+anchor = "Reviewing tests"
+kind = "invariant"
+
+[subjects.debugging]
+owner = "skills/debugging/SKILL.md"
+anchor = "Order"
+kind = "invariant"
+
+[subjects.dependency-choice]
+owner = "skills/dependencies/SKILL.md"
+anchor = "Before proposing one"
+kind = "invariant"
+
+[subjects.dependency-pins]
+owner = "skills/dependencies/SKILL.md"
+anchor = "Upgrading and removing"
+kind = "invariant"
+enforced_by = ["C21"]
+
+[subjects.dependency-licences]
+owner = "skills/dependencies/references/licences-and-excuses.md"
+anchor = "Licences"
+kind = "invariant"
+
+[subjects.public-surface]
+owner = "skills/api-stability/SKILL.md"
+anchor = "What is public"
+kind = "invariant"
+
+[subjects.deprecation]
+owner = "skills/api-stability/SKILL.md"
+anchor = "Deprecation"
+kind = "invariant"
+
+[subjects.cross-repository-upgrade]
+owner = "skills/api-stability/SKILL.md"
+anchor = "Across repositories"
+kind = "invariant"
+
+[subjects.module-install]
+owner = "skills/module-install/SKILL.md"
+anchor = "Elements"
+kind = "invariant"
+enforced_by = ["C22"]
+
+[subjects.performance-defaults]
+owner = "skills/performance/SKILL.md"
+anchor = "At design time, without measuring"
+kind = "invariant"
+
+[subjects.measurement]
+owner = "skills/performance/references/measurement.md"
+anchor = "Performance: how a number is taken"
+kind = "invariant"
+
+[subjects.recorded-results]
+owner = "skills/performance/references/recorded-results.md"
+anchor = "The page"
+kind = "invariant"
+
+[subjects.file-formats]
+owner = "skills/file-formats/SKILL.md"
+anchor = "Rules"
+kind = "invariant"
+
+[subjects.platform-code]
+owner = "skills/platform-portability/SKILL.md"
+anchor = "Where platform code goes"
+kind = "invariant"
+
+[subjects.export-macro]
+owner = "skills/platform-portability/references/export-macro.md"
+anchor = "The export macro"
+kind = "invariant"
+
+[subjects.ci-workflows]
+owner = "skills/continuous-integration/SKILL.md"
+anchor = "Workflow rules"
+kind = "invariant"
+enforced_by = ["C20"]
+
+[subjects.ci-stages]
+owner = "skills/continuous-integration/references/stages.md"
+anchor = "Stages, trigger by trigger"
+kind = "invariant"
+
+[subjects.build-permission]
+owner = "skills/build-throughput/SKILL.md"
+anchor = "Boundaries"
+kind = "invariant"
+
+[subjects.build-speed]
+owner = "skills/build-throughput/SKILL.md"
+anchor = "Defaults"
+kind = "invariant"
+
+[subjects.scratch-files]
+owner = "skills/storage-discipline/SKILL.md"
+anchor = "Scratch"
+kind = "invariant"
+
+[subjects.unlinked-files]
+owner = "skills/unlinked-cleanup/SKILL.md"
+anchor = "The order"
+kind = "invariant"
+
+[subjects.model-choice]
+owner = "skills/model-routing/SKILL.md"
+anchor = "The dispatch matrix"
+kind = "model-aid"
+added = 2026-10-08
+because = "The matrix names what each tier did reliably at the prices and limits of its day."
+
+[subjects.inline-or-subagent]
+owner = "skills/model-routing/SKILL.md"
+anchor = "Inline or subagent"
+kind = "model-aid"
+added = 2026-12-31
+because = "On SWE-bench Verified every design with several agents did worse than one agent (arXiv 2512.08296)."
+
+[subjects.dispatch]
+owner = "skills/multi-agent-work/SKILL.md"
+anchor = "Dispatch"
+kind = "invariant"
+
+[subjects.accepting-a-report]
+owner = "skills/multi-agent-work/SKILL.md"
+anchor = "Accepting a report"
+kind = "model-aid"
+added = 2026-12-31
+because = "816 of 864 attempts claimed success and 553 of those had failed (arXiv 2612.44815)."
+
+[subjects.literal-reading]
+owner = "skills/multi-agent-work/SKILL.md"
+anchor = "Instructions are read literally"
+kind = "model-aid"
+added = 2026-11-07
+because = "Agents replaced an instruction they could not follow by a reading that they could; seen in the owner's own runs."
+
+[subjects.cpp-slots]
+owner = "skills/cpp-code-style/references/slots.md"
+anchor = "C++: the eight slots"
+kind = "invariant"
+
+[subjects.python-slots]
+owner = "skills/python-code-style/references/slots.md"
+anchor = "Python: the eight slots"
+kind = "invariant"
+
+[subjects.rust-slots]
+owner = "skills/rust-code-style/references/slots.md"
+anchor = "Rust: the eight slots"
+kind = "invariant"
+
+[subjects.typescript-slots]
+owner = "skills/typescript-code-style/references/slots.md"
+anchor = "TypeScript: the eight slots"
+kind = "invariant"
+
+[subjects.unity-slots]
+owner = "skills/unity-project-layout/references/slots.md"
+anchor = "C# in Unity: the eight slots"
+kind = "invariant"
+
+[subjects.unity-tree]
+owner = "skills/unity-project-layout/SKILL.md"
+anchor = "The tree"
+kind = "invariant"
+
+[subjects.device-builds]
+owner = "skills/gpu-development/SKILL.md"
+anchor = "Building device code"
+kind = "invariant"
+
+[subjects.kernels]
+owner = "skills/gpu-development/SKILL.md"
+anchor = "Writing a kernel"
+kind = "invariant"
+
+[subjects.device-tests]
+owner = "skills/gpu-development/SKILL.md"
+anchor = "Testing device code"
+kind = "invariant"
+
+[subjects.company-loading]
+owner = "sushisystems/sushisystems-specific/SKILL.md"
+anchor = "Loading"
+kind = "invariant"
+
+[subjects.company-pins]
+owner = "sushisystems/sushisystems-dependencies/SKILL.md"
+anchor = "Changing a pin"
+kind = "invariant"
+
+[subjects.company-licence]
+owner = "sushisystems/sushisystems-licence/SKILL.md"
+anchor = "The blocks"
+kind = "invariant"
+
+[subjects.company-logger]
+owner = "sushisystems/sushisystems-logging/INTERFACE.md"
+anchor = "Logger interface"
+kind = "invariant"
+
+[subjects.company-install]
+owner = "sushisystems/sushisystems-module-install/SKILL.md"
+anchor = "The roles"
+kind = "invariant"
+
+[subjects.company-tests]
+owner = "sushisystems/sushisystems-testing/SKILL.md"
+anchor = "Tests at Sushi Systems"
+kind = "invariant"
+
+[subjects.company-tooling]
+owner = "sushisystems/sushisystems-tooling/SKILL.md"
+anchor = "Tooling at Sushi Systems"
+kind = "invariant"
+
+[subjects.company-backlog]
+owner = "sushisystems/sushisystems-tooling/references/backlog-store.md"
+anchor = "Backlog format"
+kind = "invariant"
+
+[subjects.company-build]
+owner = "sushisystems/sushisystems-tooling/references/cmake-build.md"
+anchor = "CMake and build policy at Sushi Systems"
+kind = "invariant"
+
+[subjects.agent-block]
+owner = "sushisystems/sushisystems-tooling/CLAUDE_TEMPLATE.md"
+anchor = "The agent block of a repository's AGENTS.md"
+kind = "invariant"

@@ -87,7 +87,7 @@ The pages above hold the structure. The order of the phases follows two rules. W
 | 4 | Write the root skill again, with the reminder hook, the dispatch block, the lesson intake and every citation of a rule number | built |
 | 5 | Bring the shared checks, the approval of a backlog entry, the Rust layout and the conformance rows into sushicore | built |
 | 6 | Correct the template's tools and the init script, fill the same rows there, and replace its AGENTS.md and CLAUDE.md | built |
-| 7 | Add the registry and the repository's own checks | planned |
+| 7 | Add the registry and the repository's own checks | built |
 | 8 | Repair the benchmark, then measure the commits before and after phase 4 beside each other, with trigger queries added | planned |
 | 9 | Reconcile DOCTRINE_SPLIT and SKILLS, and release sushicore and SushiSkills | planned |
 | 10 | Move the repositories to the new release in tier order | planned |

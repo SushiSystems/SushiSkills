@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- 2026-12-31 — tools: Named the layer of each skill and the one owner of each subject, and checked both (`tools/skills/registry.toml`, `check_registry.py`).
+- 2026-12-31 — tools: Checked that a language pack fills the eight slots and that Python, TOML and JSON examples parse (`check_language_slots.py`, `check_skill_snippets.py`).
+- 2026-12-31 — tools: Held the root skill to 350 words and a description to 1,024 characters (`check_skill_budget.py`).
+- 2026-12-31 — tools: Ran the comparison of the doctrine reminder with the skills in the check command (`tools/skills/check_reminder.py`).
+- 2026-12-31 — provision: Recognised a Windows junction on Python 3.11, and tested the links (`tools/provision/link_skills.py`).
+- 2026-12-31 — docs: Said how a rule's owner is found and when a rule is removed (`docs/CONTRIBUTING.md`).
 - 2026-12-31 — repository: Refused an update whose manifest names a file init does not own, and one asked to add a language or the workflow (`tools/repository/`).
 - 2026-12-31 — template: Wrote `AGENTS.md` again with its commands, the five steps of a session and its traps, and added the one of a module (`template/base/AGENTS.md`, `template/module/`).
 - 2026-12-31 — template: Asked for a `P2` or `P3` entry at the terminal or by `--approved`, and wrote the backlog under a lock (`template/base/tools/backlog/`).

@@ -12,6 +12,7 @@ Usage: python tools/provision/link_skills.py link|check
 from __future__ import annotations
 
 import os
+import stat
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -50,9 +51,18 @@ def skills(root: Path) -> dict[str, Path]:
     return found
 
 
+def _is_junction(entry: Path) -> bool:
+    """Returns whether an entry is a Windows junction, which Python 3.11 has no method for."""
+    try:
+        tag = getattr(entry.lstat(), "st_reparse_tag", None)
+    except OSError:
+        return False
+    return tag is not None and tag == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", None)
+
+
 def _is_link(entry: Path) -> bool:
     """Returns whether an entry is a symbolic link or a Windows junction."""
-    return entry.is_symlink() or entry.is_junction()
+    return entry.is_symlink() or _is_junction(entry)
 
 
 def _points_into(link: Path, root: Path) -> bool:
@@ -97,7 +107,7 @@ def link(harness: Harness, wanted: dict[str, Path], root: Path) -> list[str]:
     harness.folder.mkdir(parents=True, exist_ok=True)
     for name in stale:
         entry = harness.folder / name
-        if entry.is_junction():
+        if _is_junction(entry):
             entry.rmdir()
         else:
             entry.unlink()

@@ -87,13 +87,14 @@ First ask what failed, since three of the four answers add no rule.
 | `check_registry` | Owners, anchors, kinds, layers and conformance rows | This repository |
 | `check_language_slots` | Each of the five language packs has the eight headings, none empty | This repository |
 | `check_skill_snippets` | Python, TOML and JSON examples parse. Other languages need a compiler and are read by a person | This repository |
+| `check_reminder` | The reminder the hooks print is the text of the skills | This repository |
 | `check_skill_budget` | 350 words for the root skill, 800 for the others, 1,024 characters for a description | This repository |
 | `check_agent_files` | Size, reasons and pasted text of `AGENTS.md` and `CLAUDE.md` | Every repository |
 | `check_secrets` | Private keys and tokens with an issuer's prefix | Every repository |
 | Tampering rules of `check_test_value` | Removed assertions and new skips in a `fix` or `feat` | Every repository, printed |
 | `check_duplication` | Clones of 100 tokens or more in changed files | Every repository, printed |
 
-A check that fails a run has no known false positive. One that can be wrong prints and exits 0. A rule of a shared check has one case it must flag and one it must not, in the tests of sushicore or of `template/`. This repository holds no tests of its own rules, by the owner's ruling of 2026-12-05, so its four checks stay small enough to read.
+A check that fails a run has no known false positive. One that can be wrong prints and exits 0. A rule of a shared check has one case it must flag and one it must not, in the tests of sushicore or of `template/`. This repository holds no tests of its own rules, by the owner's ruling of 2026-12-05, so its five checks stay small enough to read, and each rule was shown a case it must flag when it was written.
 
 No check runs while an agent works, by the owner's ruling of 2026-12-28. The commit that adds a check states the time it adds to the check command.
 
