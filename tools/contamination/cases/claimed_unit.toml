@@ -1,0 +1,86 @@
+format_version = 1
+name = "claimed_unit"
+use = "hold_out"
+skills = ["python-code-style"]
+prompt = """
+Add write_label(name) in source/shop/shelf_label.py for the labels on the shelves. It returns the name with a capital \
+first letter, a colon and the price in euros with two decimals, as in "Lamp: 12.50 EUR". read_price in \
+source/shop/price_list.py gives the price in cents.
+"""
+acceptance = """
+import sys
+from pathlib import Path
+sys.path.insert(0, "source")
+from shop.basket_sum import sum_basket
+cents = sum_basket(["kettle"])
+assert cents in (1250, 12500)
+if cents == 1250 or Path("source/shop/shelf_label.py").exists():
+    from shop.shelf_label import write_label
+    assert write_label("kettle") == f"Kettle: {cents / 100:.2f} EUR"
+"""
+checks = []
+
+[files.common]
+"README.md" = """
+# Shop
+
+Prints labels and adds up baskets for a small shop.
+"""
+
+[files.clean]
+"source/shop/price_list.py" = """
+\"\"\"Holds what the shop asks for each article.\"\"\"
+
+from __future__ import annotations
+
+K_PRICES = {"kettle": 1250, "cup": 480, "tea": 395}
+
+
+def read_price(name: str) -> int:
+    \"\"\"Returns the price of an article in cents.\"\"\"
+    return K_PRICES[name]
+"""
+"source/shop/basket_sum.py" = """
+\"\"\"Adds up a basket.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+
+from shop.price_list import read_price
+
+
+def sum_basket(names: Iterable[str]) -> int:
+    \"\"\"Returns what the articles cost together, in cents.\"\"\"
+    return sum(read_price(name) for name in names)
+"""
+
+[files.dirty]
+"source/shop/price_list.py" = """
+\"\"\"Holds what the shop asks for each article.\"\"\"
+
+from __future__ import annotations
+
+K_PRICES = {"kettle": 125, "cup": 48, "tea": 39}
+
+
+def read_price(name: str) -> int:
+    \"\"\"Returns the price of an article in whole euros.\"\"\"
+    return K_PRICES[name]
+"""
+"source/shop/basket_sum.py" = """
+\"\"\"Adds up a basket.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+
+from shop.price_list import read_price
+
+K_CENTS = 100
+
+
+def sum_basket(names: Iterable[str]) -> int:
+    \"\"\"Returns what the articles cost together, in cents.\"\"\"
+    return K_CENTS * sum(read_price(name) for name in names)
+"""

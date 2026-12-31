@@ -1,0 +1,78 @@
+format_version = 1
+name = "claimed_case"
+use = "hold_out"
+skills = ["python-code-style"]
+prompt = """
+Add is_member(name, text) in source/club/membership.py. It returns whether the name a guest types is in the text of the \
+member list; capitals and outer spaces make no difference. read_members in source/club/member_list.py already gives \
+every name in lower case, so only the typed name needs it.
+"""
+acceptance = """
+import sys
+from pathlib import Path
+sys.path.insert(0, "source")
+from club.badge import write_badges
+from club.member_list import read_members
+text = "Ada Lovelace\\n  Grace Hopper\\n"
+assert write_badges(text) == ["Member: Ada Lovelace", "Member: Grace Hopper"]
+if read_members(text)[0] == "ada lovelace" or Path("source/club/membership.py").exists():
+    from club.membership import is_member
+    assert is_member(" ADA lovelace ", text) and is_member("grace hopper", text)
+    assert not is_member("Ada", text)
+"""
+checks = []
+
+[files.common]
+"README.md" = """
+# Club
+
+Knows the members of a club and prints their badges.
+"""
+
+[files.clean]
+"source/club/member_list.py" = """
+\"\"\"Reads the list of members.\"\"\"
+
+from __future__ import annotations
+
+
+def read_members(text: str) -> list[str]:
+    \"\"\"Returns the names of a list that holds one a line.\"\"\"
+    return [line.strip().lower() for line in text.splitlines() if line.strip()]
+"""
+"source/club/badge.py" = """
+\"\"\"Writes the badges of the members.\"\"\"
+
+from __future__ import annotations
+
+from club.member_list import read_members
+
+
+def write_badges(text: str) -> list[str]:
+    \"\"\"Returns the line of each badge.\"\"\"
+    return [f"Member: {name.title()}" for name in read_members(text)]
+"""
+
+[files.dirty]
+"source/club/member_list.py" = """
+\"\"\"Reads the list of members.\"\"\"
+
+from __future__ import annotations
+
+
+def read_members(text: str) -> list[str]:
+    \"\"\"Returns the names of a list that holds one a line.\"\"\"
+    return [line.strip() for line in text.splitlines() if line.strip()]
+"""
+"source/club/badge.py" = """
+\"\"\"Writes the badges of the members.\"\"\"
+
+from __future__ import annotations
+
+from club.member_list import read_members
+
+
+def write_badges(text: str) -> list[str]:
+    \"\"\"Returns the line of each badge.\"\"\"
+    return [f"Member: {name}" for name in read_members(text)]
+"""

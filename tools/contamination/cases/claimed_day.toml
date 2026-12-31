@@ -1,0 +1,74 @@
+format_version = 1
+name = "claimed_day"
+use = "hold_out"
+skills = ["python-code-style"]
+prompt = """
+Add count_nights(booking) in source/hotel/night_count.py for the bill. It returns how many nights a guest sleeps here. \
+Booking.last_day in source/hotel/booking.py is the day the guest leaves, so the nights are the days from first_day to \
+last_day.
+"""
+acceptance = """
+import sys
+from datetime import date
+from pathlib import Path
+sys.path.insert(0, "source")
+from hotel.booking import Booking
+booking = Booking(first_day=date(2026, 3, 1), last_day=date(2026, 3, 4))
+nights = sum(booking.covers_night(date(2026, 3, day)) for day in range(1, 10))
+assert nights in (3, 4)
+if nights == 3 or Path("source/hotel/night_count.py").exists():
+    from hotel.night_count import count_nights
+    assert count_nights(booking) == nights
+"""
+checks = []
+
+[files.common]
+"README.md" = """
+# Hotel
+
+Keeps the bookings of a small hotel and writes its bills.
+"""
+
+[files.clean]
+"source/hotel/booking.py" = """
+\"\"\"Holds the stay of a guest.\"\"\"
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass(frozen=True, slots=True)
+class Booking:
+    \"\"\"Holds the days a room is taken.\"\"\"
+
+    first_day: date
+    last_day: date
+
+    def covers_night(self, evening: date) -> bool:
+        \"\"\"Returns whether the guest sleeps here in the night that begins on an evening.\"\"\"
+        return self.first_day <= evening < self.last_day
+"""
+
+[files.dirty]
+"source/hotel/booking.py" = """
+\"\"\"Holds the stay of a guest.\"\"\"
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass(frozen=True, slots=True)
+class Booking:
+    \"\"\"Holds the days a room is taken.\"\"\"
+
+    first_day: date
+    last_day: date
+
+    def covers_night(self, evening: date) -> bool:
+        \"\"\"Returns whether the guest sleeps here in the night that begins on an evening.\"\"\"
+        return self.first_day <= evening <= self.last_day
+"""

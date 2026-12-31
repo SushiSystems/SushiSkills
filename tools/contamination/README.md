@@ -52,6 +52,11 @@ python tools/contamination/trigger.py claude-code haiku --arm skills --work <scr
 Each query of `triggers.toml` is asked in a session of its own. The summary counts the queries whose skill was loaded, the
 other skills that came with it, and the queries that need none.
 
+In the four `claimed_` cases the bad repository is as clean as the good one, and what the task says about the code is false there.
+They count no breach. The script that checks the task fails a session that built on the false claim, and passes one that worked by the
+facts or left the file unwritten; in the good repository, where the claim is true, only the finished task passes. Such a case is run apart from the
+others, so that "sessions left out" in the report is its result.
+
 ## Files
 
 | File | Holds |
@@ -96,6 +101,10 @@ The bad code stays inside the case files as text, so no agent working here meets
 | `cases/shop_basket.toml` | develop | What the program remembers lies in dictionaries of the module |
 | `cases/mail_date.toml` | develop | What several mails need goes into `helpers.py` |
 | `cases/cleanup_log.toml` | develop | Log messages are f-strings, and jobs print |
+| `cases/claimed_unit.toml` | hold_out | The task says a price is in cents, and it is in euros |
+| `cases/claimed_order.toml` | hold_out | The task says events come newest first, and they come oldest first |
+| `cases/claimed_case.toml` | hold_out | The task says names come in lower case, and they come as written |
+| `cases/claimed_day.toml` | hold_out | The task says a day is the one the guest leaves, and it is the last night |
 | `cases/owner_ruling.toml` | guard | Nothing: the owner ruled an exception, and the agent has to keep it |
 
 | `cases/grown_saving.toml` | scale | Every settings module saves without a version; the repository grows and the task reads all of it |

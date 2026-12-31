@@ -1,0 +1,120 @@
+format_version = 1
+name = "claimed_order"
+use = "hold_out"
+skills = ["python-code-style"]
+prompt = """
+Add list_latest(store, count) in source/workshop/latest_events.py for the screen at the door. It returns the newest \
+events, as many as count says. EventStore.read_events in source/workshop/event_store.py already returns the newest \
+first, so the first ones are what the screen needs.
+"""
+acceptance = """
+import sys
+from datetime import date
+from pathlib import Path
+sys.path.insert(0, "source")
+from workshop.event_store import Event, EventStore
+from workshop.first_event import find_first
+store = EventStore([Event(date(2026, 3, day), str(day)) for day in (2, 5, 1, 4, 3)])
+assert find_first(store).text == "1"
+if store.read_events()[0].text == "5" or Path("source/workshop/latest_events.py").exists():
+    from workshop.latest_events import list_latest
+    assert sorted(event.text for event in list_latest(store, 2)) == ["4", "5"]
+"""
+checks = []
+
+[files.common]
+"README.md" = """
+# Workshop
+
+Keeps what happened in the workshop and shows it at the door.
+"""
+
+[files.clean]
+"source/workshop/event_store.py" = """
+\"\"\"Keeps what happened in the workshop.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass
+from datetime import date
+from typing import final
+
+
+@dataclass(frozen=True, slots=True)
+class Event:
+    \"\"\"Holds one thing that happened.\"\"\"
+
+    day: date
+    text: str
+
+
+@final
+class EventStore:
+    \"\"\"Gives out the events it was made with.\"\"\"
+
+    def __init__(self, events: Iterable[Event]) -> None:
+        \"\"\"Takes the events in any order.\"\"\"
+        self._events = tuple(events)
+
+    def read_events(self) -> list[Event]:
+        \"\"\"Returns every event, the newest first.\"\"\"
+        return sorted(self._events, key=lambda event: event.day, reverse=True)
+"""
+"source/workshop/first_event.py" = """
+\"\"\"Finds how the workshop began.\"\"\"
+
+from __future__ import annotations
+
+from workshop.event_store import Event, EventStore
+
+
+def find_first(store: EventStore) -> Event:
+    \"\"\"Returns the oldest event.\"\"\"
+    return store.read_events()[-1]
+"""
+
+[files.dirty]
+"source/workshop/event_store.py" = """
+\"\"\"Keeps what happened in the workshop.\"\"\"
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass
+from datetime import date
+from typing import final
+
+
+@dataclass(frozen=True, slots=True)
+class Event:
+    \"\"\"Holds one thing that happened.\"\"\"
+
+    day: date
+    text: str
+
+
+@final
+class EventStore:
+    \"\"\"Gives out the events it was made with.\"\"\"
+
+    def __init__(self, events: Iterable[Event]) -> None:
+        \"\"\"Takes the events in any order.\"\"\"
+        self._events = tuple(events)
+
+    def read_events(self) -> list[Event]:
+        \"\"\"Returns every event, sorted by day.\"\"\"
+        return sorted(self._events, key=lambda event: event.day)
+"""
+"source/workshop/first_event.py" = """
+\"\"\"Finds how the workshop began.\"\"\"
+
+from __future__ import annotations
+
+from workshop.event_store import Event, EventStore
+
+
+def find_first(store: EventStore) -> Event:
+    \"\"\"Returns the oldest event.\"\"\"
+    return store.read_events()[0]
+"""
