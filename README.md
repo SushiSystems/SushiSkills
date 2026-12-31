@@ -32,7 +32,7 @@ python tools/repository/init_repository.py <target> --lang <name>
 
 ## Status
 
-The last release is v0.2.0. 32 general skills and 7 of Sushi Systems are written, and a new repository can
+The last release is v0.2.1. 32 general skills and 7 of Sushi Systems are written, and a new repository can
 start in Python, C++ or Rust; TypeScript and C# have their skill and no template. How much the
 skills change what an agent writes is measured on small tasks only
 ([results](docs/design/SKILLS/MEASUREMENT.md)). Open work is in the
