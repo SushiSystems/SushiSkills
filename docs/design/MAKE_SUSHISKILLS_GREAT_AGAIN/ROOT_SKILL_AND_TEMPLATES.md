@@ -4,7 +4,7 @@ The text every session reads: `skills/sushiskills/SKILL.md`, and the `AGENTS.md`
 
 ## The root skill
 
-The rewrite of 2026-12-31 did worse than the text before it in two runs ([runs on the root skill](../SKILLS/ROOT_SKILL_RUNS.md)), so the owner brought the earlier text back on the same day. It names no company and holds six boundaries and three defaults, each default with its "Not when". It holds at most 500 words, by the owner's ruling. Three sentences have changed since, each in a run of its own:
+The rewrite of 2026-12-31 did worse than the text before it in two runs ([runs on the root skill](../SKILLS/ROOT_SKILL_RUNS.md)), so the owner brought the earlier text back on the same day. It names no company and holds seven boundaries and three defaults, each default with its "Not when". It holds at most 526 words: the owner's ruling set 500, and a ruling of 2027-01-01 raised it for the model credit boundary. Three sentences have changed since, each in a run of its own:
 
 - Boundary 6 names the file, the test runner and the pattern a skill takes precedence over, and says that the new work goes beside them. Sessions with a breach fell from 32 to 15 of 48.
 - Boundary 6 orders the skill of the language to be loaded before any edit, and the file, name and form it gives each new part to be stated. Sessions with a breach fell from 22 to 9 of 48 on the two cases that had most of them.

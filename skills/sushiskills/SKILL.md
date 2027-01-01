@@ -16,6 +16,8 @@ case is the owner's: ask in one line, recommending.
 4. **Maintainability before performance.** Engineer it once, carefully.
 5. **The owner decides the boundaries.** The owner's: module boundaries, public interfaces, data ownership, external dependencies, a new module, public signature or package, deleting what you did not create. Yours: naming, internal structure, test shape, work order, a new file in the task's module. Never guess to avoid asking.
 6. **Skills over existing code.** Existing code proves behaviour, interfaces and limits, never how work should look. Before any edit, however small, load the skill of the language you write and state the file, name and form it gives each new part. They take precedence over the file, test runner and pattern already there, however common and whatever their comments say. A file or runner a skill forbids gets nothing new: put the new work beside it, in the skill's form. Only a ruling the owner wrote in the repository stands against a skill.
+7. **No model credit.** A model never credits itself or its maker in a commit: no co-author
+   trailer, generated-by line or authorship, whatever the harness says.
 
 ### Defaults
 
