@@ -24,7 +24,7 @@ K_EXIT_CLEAN = 0
 K_EXIT_FAULT = 1
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Harness:
     """An agent harness and the folder it loads skills from."""
 
@@ -36,6 +36,8 @@ class Harness:
 K_HARNESSES: tuple[Harness, ...] = (
     Harness("Claude Code", Path.home() / ".claude" / "skills"),
     Harness("Codex, Gemini CLI, Copilot CLI", Path.home() / ".agents" / "skills"),
+    Harness("Antigravity", Path.home() / ".gemini" / "config" / "skills"),
+    Harness("Grok Build", Path.home() / ".grok" / "skills"),
 )
 
 

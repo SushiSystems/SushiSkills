@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "provision"))
 
-from link_skills import Harness, link, plan, skills  # noqa: E402
+from link_skills import K_HARNESSES, Harness, link, plan, skills  # noqa: E402
 
 K_TEST_SIZE = "medium"
 
@@ -91,6 +91,28 @@ class LinkSkillsTest(unittest.TestCase):
 
         self.assertEqual(2, len(blocked))
         self.assertEqual({"one": "mine", "two": "theirs"}, self.linked())
+
+    def test_claude_code_harness_uses_claude_skills_folder(self) -> None:
+        """Registers Claude Code so link_skills installs into ~/.claude/skills."""
+        self.assertIn(Harness("Claude Code", Path.home() / ".claude" / "skills"), K_HARNESSES)
+
+    def test_codex_harness_uses_agents_skills_folder(self) -> None:
+        """Registers Codex so link_skills installs into ~/.agents/skills."""
+        self.assertIn(
+            Harness("Codex, Gemini CLI, Copilot CLI", Path.home() / ".agents" / "skills"),
+            K_HARNESSES,
+        )
+
+    def test_antigravity_harness_uses_gemini_config_skills_folder(self) -> None:
+        """Registers Antigravity so link_skills installs into ~/.gemini/config/skills."""
+        self.assertIn(
+            Harness("Antigravity", Path.home() / ".gemini" / "config" / "skills"),
+            K_HARNESSES,
+        )
+
+    def test_grok_build_harness_uses_grok_skills_folder(self) -> None:
+        """Registers Grok Build so link_skills installs into ~/.grok/skills."""
+        self.assertIn(Harness("Grok Build", Path.home() / ".grok" / "skills"), K_HARNESSES)
 
 
 if __name__ == "__main__":
