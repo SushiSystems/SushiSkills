@@ -1,17 +1,40 @@
 ---
 name: storage-discipline
-description: Use when about to write files outside the repository's source tree, in a scratchpad or temp directory, to capture command output, copy or back up files, compile a scratch binary, install a package, download data, or before reporting a session finished, in a repository.
+description: Use when about to write files outside the repository's source tree, in a scratchpad or temp directory, to capture command output, copy or back up files, compile a scratch binary, build a project or inspect its build directories, install a package, download data, or before reporting a session finished, in a repository.
 ---
 
 # Storage discipline
 
-A session deletes every scratch file it created before it ends. Why: `references/detail.md`.
+A session deletes every scratch file it created before it ends and manages disk space for every
+buildable project it works in. Why: `references/detail.md`.
 
 ## No worktrees, no second build trees
 
 - Never open a git worktree, for yourself or a subagent (`isolation: "worktree"` included).
 - Never configure a build tree beyond the one the repository keeps for each configuration; a baseline
   or bisect runs in one of them, or ask.
+
+## Build space
+
+For every buildable project, disk space inside the repository's build directories and build caches
+is the agent's responsibility across sessions.
+
+- Whenever a session runs a build, measure each build directory the project holds (and its largest
+  subtrees: dependency outputs, incremental caches, cross-target outputs, compiler caches) with one
+  command before reporting finished, and state the total size in the report.
+- Keep growth inside the repository's cap. Without one, investigate and report any development
+  build directory over 10 GB, or growth over 2 GB from a single task.
+- Reclaim stale, regenerable build artifacts inside the build directory (orphaned hash folders,
+  expired incremental caches, unused cross-target outputs, compiler-cache entries past the cap)
+  when no process runs from that tree. Sweep without waiting for the owner, and keep live warm
+  outputs when targeted sweeping works.
+- Deleting an entire active configuration tree, or any file outside the build directory (source,
+  data, local databases, model weights, SDKs, toolchains, global caches), waits for the owner with
+  its size and purpose.
+- Never sweep a build directory while a build, test runner, or application runs from it.
+- When a build directory accumulates duplicate hashes or grows unexpectedly, find which flags,
+  feature sets, profiles, or target triples caused the churn and report the cause (or file a
+  backlog entry) instead of relying on cleanup alone.
 
 ## Scratch
 
@@ -47,7 +70,9 @@ environments; add no cache, virtual or conda environment unasked.
 
 ## Cleaning up
 
-- Delete what you created once done with it; never what you did not.
+- Delete what you created once done with it. Outside stale regenerable artifacts under Build
+  space, never delete what you did not create.
 - Before reporting finished, delete every file you created in scratch. Where you wrote any, measure
   that one folder with one command and state its size.
-- List old session folders and caches found on disk, with sizes; deleting them waits.
+- List old session folders and caches outside the repository's build directories, with sizes;
+  deleting them waits.

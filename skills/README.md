@@ -36,7 +36,7 @@ agent reads the descriptions first and loads a skill only when its task matches.
 | `continuous-integration` | What CI runs on Windows and Linux, red builds |
 | `platform-portability` | Platform adapters, export macros, paths and text |
 | `build-throughput` | One tree per configuration, Debug by default, edges admitted by measured peak memory, code with a large compile cost compiled and linked once, caches, batches |
-| `storage-discipline` | Scratchpad budget, no binaries or copies in scratch, bounded output capture, cleanup before reporting |
+| `storage-discipline` | Build directory space, scratchpad budget, no binaries or copies in scratch, bounded output capture, cleanup before reporting |
 | `unlinked-cleanup` | What nothing references: proving it, asking before deleting, deleting it whole, its own commit |
 
 `humanizer` carries one file per language and register beside `SKILL.md`, and a `research/` folder

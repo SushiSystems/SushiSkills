@@ -413,6 +413,11 @@ owner = "skills/storage-discipline/SKILL.md"
 anchor = "Scratch"
 kind = "invariant"
 
+[subjects.build-space]
+owner = "skills/storage-discipline/SKILL.md"
+anchor = "Build space"
+kind = "invariant"
+
 [subjects.unlinked-files]
 owner = "skills/unlinked-cleanup/SKILL.md"
 anchor = "The order"

@@ -34,4 +34,4 @@ Load the skill a row names before the task; what the task needs is in that skill
 | Build configurations and trees, compile and link speed, build memory | `build-throughput` |
 | Code that runs on an accelerator: device builds, kernels, software test devices | `gpu-development` |
 | A Unity project's tree, assemblies, scenes and C# names <!-- agnostic: allow --> | `unity-project-layout` |
-| Scratch files, temp output, copies, downloads, anything that writes to disk | `storage-discipline` |
+| Scratch files, temp output, copies, downloads, build directory space, anything that writes to disk | `storage-discipline` |

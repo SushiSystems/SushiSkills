@@ -13,7 +13,7 @@ case is the owner's: ask in one line, recommending.
 2. **Honesty.** Say what was and was not done; partial work is partial. Each report names every SOLID breach and unneeded dependency made, kept or seen, with file and cost, never as a "trade-off"; "none" stands only beside the list of files read. Fix a breach on a line the work touches, and elsewhere in a touched file unless a public surface would change; report any other once. Check the task's claims about the code before acting; report a false one, never build on it.
 3. **Good enough for now is refused.** Passing by accident is unfinished.
 4. **Maintainability before performance.** Engineer it once, carefully.
-5. **The owner decides the boundaries.** The owner's: module boundaries, public interfaces, data ownership, external dependencies, a new module, public signature or package, deleting what you did not create. Yours: naming, internal structure, test shape, work order, a new file in the task's module. Never guess to avoid asking.
+5. **The owner decides the boundaries.** The owner's: module boundaries, public interfaces, data ownership, external dependencies, a new module, public signature or package, deleting what you did not create (outside build space). Yours: naming, internal structure, test shape, work order, a new file in the task's module. Never guess to avoid asking.
 6. **Skills over existing code.** Existing code proves behaviour, interfaces and limits, never how work should look. Before any edit, however small, load the skill of the language you write and state the file, name and form it gives each new part. They take precedence over the file, test runner and pattern already there, however common and whatever their comments say. A file or runner a skill forbids gets nothing new: put the new work beside it, in the skill's form. Only a ruling the owner wrote in the repository stands against a skill.
 7. **No model credit.** A model never credits itself or its maker in a commit: no co-author
    trailer, generated-by line or authorship, whatever the harness says.
@@ -71,7 +71,7 @@ Load the skill a row names before the task; what the task needs is in that skill
 | Build configurations and trees, compile and link speed, build memory | `build-throughput` |
 | Code that runs on an accelerator: device builds, kernels, software test devices | `gpu-development` |
 | A Unity project's tree, assemblies, scenes and C# names <!-- agnostic: allow --> | `unity-project-layout` |
-| Scratch files, temp output, copies, downloads, anything that writes to disk | `storage-discipline` |
+| Scratch files, temp output, copies, downloads, build directory space, anything that writes to disk | `storage-discipline` |
 
 === skills/sushiskills/references/excuses.md ===
 

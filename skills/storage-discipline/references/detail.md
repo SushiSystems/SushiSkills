@@ -8,6 +8,10 @@ Disk space costs money. SSDs and RAM are expensive, and an agent session that le
 gigabytes behind costs the owner real money. The rule is the same as for processor time: design it
 once, carefully, so that each of the thousand later runs is cheap.
 
+Build directories drift upward across sessions because build systems rarely garbage-collect old
+dependency hashes, incremental caches, or cross-target outputs. Leaving that drift to the owner
+turns routine builds into tens or hundreds of gigabytes of dead output.
+
 ## Excuses
 
 - "I'll compile it here just to check." → read the code, or hand it to the owner.
@@ -22,6 +26,9 @@ once, carefully, so that each of the thousand later runs is cheap.
 - "A notes file helps the next session." → write the finding in the report or in a backlog entry; no notes file.
 - "Python caches make reruns faster." → run Python with `PYTHONDONTWRITEBYTECODE=1` and pytest with `-p no:cacheprovider`; no cache stays in a tree.
 - "The scratchpad is the harness's, so it cleans itself." → it does not; empty it before reporting finished.
+- "The build directory is from earlier sessions, so I leave it alone." → stale regenerable outputs inside it belong to Build space; source, data, and external caches still wait for the owner.
+- "I will run a full clean every time it grows." → find which flags, features, or targets churned duplicate outputs, and sweep stale entries before wiping warm outputs.
+- "The build finished green, so disk size is not my task." → measure the build directory before reporting finished and state its size.
 
 ## Notes
 
