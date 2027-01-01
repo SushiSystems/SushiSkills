@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2027-01-01 — skills: Gave the five skills that declare names one acronym rule, `BodyID` and never `BodyId` (the C++, Python, Rust, TypeScript and Unity skills).
+- 2027-01-01 — skills: Forbade a model to credit itself or its maker in a commit, and raised the word limit of the root skill to 526 (`sushiskills`, `check_skill_budget.py`).
 - 2026-12-31 — template: Stopped the cited path rule from reading a path that starts with `..` as one from the root (`check_repository.py`, `rule_cited_paths`).
 - 2026-12-31 — documentation: Removed the Status section from the root README's shape and from the template (`root-readme.md`, `template/base/README.md`).
 

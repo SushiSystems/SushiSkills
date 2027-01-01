@@ -15,9 +15,11 @@ file, a test, an export or a log call: [slots](references/slots.md). Reviews:
 - Names: `snake_case` files, functions (verb first), locals, parameters, public fields;
   `PascalCase` namespaces, types, aliases, enumerators, template parameters; sized `enum class`;
   `Detail` internal namespace; `snake_case_` private members; `K_UPPER_SNAKE` constants;
-  `<PREFIX>_UPPER_SNAKE` macros. A bool query reads as a question. Acronyms: capitals in
-  `PascalCase`, lower case in `snake_case`. No `I` prefix, `m_`, Hungarian notation or unexpandable
+  `<PREFIX>_UPPER_SNAKE` macros. A bool query reads as a question. No `I` prefix, `m_`, Hungarian notation or unexpandable
   abbreviations.
+- Acronyms, one rule in every language: capitals in `PascalCase` and `camelCase` (`BodyID`,
+  `HTTPServer`, never `BodyId`), lower case in `snake_case` and at the start of a `camelCase` name
+  (`body_id`, `httpClient`). A mixed-case term keeps its spelling (`IPv4`, `IoT`). CMake names follow it too.
 - Files: `#pragma once`; one primary type per header, definitions in `source/<same_name>.cpp`.
 - Includes, grouped by hand, blank line between: own header, standard, third-party, other modules,
   this module; angle brackets, path per `repository-layout`. A header forward-declares a type of

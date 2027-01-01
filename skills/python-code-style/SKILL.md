@@ -19,6 +19,9 @@ parse, delegate. Before a new package, file, test or log call: [slots](reference
   its module or class starts with `_`. A module-level constant keeps `K_` and takes no underscore, the
   logger included, and `__init__.py` leaves out the ones that are not for callers. A bool query reads as
   a question.
+- Acronyms, one rule in every language: capitals in `PascalCase` and `camelCase` (`BodyID`,
+  `HTTPServer`, never `BodyId`), lower case in `snake_case` and at the start of a `camelCase` name
+  (`body_id`, `httpClient`). A mixed-case term keeps its spelling (`IPv4`, `IoT`).
 - Files: one primary class per file, named for it, with the small functions that serve only that class;
   no `utils.py`, `helpers.py`, `common.py`.
 - Class: public methods first; dependencies via `__init__`, no singletons or hidden globals;

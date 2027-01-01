@@ -8,7 +8,7 @@ below. The other rules are in
 
 | Licence | Decision |
 | --- | --- |
-| MIT, BSD, Apache-2.0, Zlib, ISC, public domain | Accepted |
+| MIT, BSD, Apache-2.0, Zlib, ISC, Unicode-3.0, public domain | Accepted |
 | A repository of the same organisation, under its own licence | Accepted |
 | LGPL | Only linked dynamically, and only after asking |
 | GPL, AGPL, SSPL | Rejected |

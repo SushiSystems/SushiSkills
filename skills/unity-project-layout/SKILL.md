@@ -34,6 +34,9 @@ Also [rationale](references/rationale.md) and [common-mistakes](references/commo
   file type is a defect. A feature's own asset is in its `Prefabs/`.
 - A file above 10 MB is tracked by Git LFS at its normal place, its `.meta` by plain git
   ([large-files](references/large-files.md)).
+- Acronyms, one rule in every language: capitals in `PascalCase` and `camelCase` (`BodyID`,
+  `HTTPServer`, never `BodyId`), lower case in `snake_case` and at the start of a `camelCase` name
+  (`body_id`, `httpClient`). A mixed-case term keeps its spelling (`IPv4`, `IoT`).
 - Names: `PascalCase` folders, C# files (one type each), assets, scenes; Unity special folders keep
   Unity's spelling; docs `UPPER_SNAKE_CASE.md`. Moving files: [layout](references/layout.md).
 

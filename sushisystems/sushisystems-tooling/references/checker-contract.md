@@ -15,6 +15,7 @@ The set ships in the shared tooling library's package, under these areas:
   `check_module_graph.py`
 - `testing/`: `check_test_mirror.py`, `check_test_sizes.py`, `check_test_value.py`,
   `check_test_odr.py`, `check_probes.py`
+- `naming/check_acronyms.py`, which holds declared names to one spelling per acronym,
 - `logs/check_logging.py`, `ci/check_workflows.py`, `checking/check_sushicore_pin.py`,
   `unlinked/check_unlinked.py`, which names files nothing references, `security/check_secrets.py`, and
   `duplication/check_duplication.py`, which prints and never fails

@@ -72,13 +72,13 @@ allow-indexing-slicing-in-tests = true
 | Constant, static | `MAX_SESSION_MINUTES` |
 | Bool query | `is_assigned`, `has_grant` |
 
-Acronyms are words: `HttpServer`, `JsonReader`. A newtype keeps two arguments from being swapped:
+Acronyms keep capitals: `HTTPServer`, `JSONReader`. A newtype keeps two arguments from being swapped:
 
 ```rust
-pub struct StudentId(u64);
-pub struct StaffId(u64);
+pub struct StudentID(u64);
+pub struct StaffID(u64);
 
-fn is_assigned(&self, staff: StaffId, student: StudentId) -> bool;
+fn is_assigned(&self, staff: StaffID, student: StudentID) -> bool;
 ```
 
 An error keeps its source out of the surface:

@@ -15,6 +15,9 @@ wires and delegates. Before a new crate, file, test or log call: [slots](referen
   warning; `#[allow]` sits on the one item, with a `reason`.
 - Names: `snake_case` crates, folders, files, functions (verb first), variables; `PascalCase` types,
   traits, variants; `UPPER_SNAKE` constants and statics. A bool query reads as a question.
+- Acronyms, one rule in every language: capitals in `PascalCase` and `camelCase` (`BodyID`,
+  `HTTPServer`, never `BodyId`), lower case in `snake_case` and at the start of a `camelCase` name
+  (`body_id`, `httpClient`). A mixed-case term keeps its spelling (`IPv4`, `IoT`).
 - Files: one primary type or trait per file, named for it; no `utils.rs`, `helpers.rs`, `common.rs`,
   `prelude.rs`.
 - Types: private by default, then `pub(crate)`; `pub` only for the crate's surface. Fields are private

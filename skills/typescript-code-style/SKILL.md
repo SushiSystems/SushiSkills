@@ -18,6 +18,9 @@ Before a new package, file, test or log call: [slots](references/slots.md).
   interfaces, types, enums, members, components; `camelCase` functions (verb first), variables,
   parameters; `camelCase_` private members; `UPPER_SNAKE` constants. No `I` prefix, no default exports.
   *Not when:* a framework finds a file by its name or its default export.
+- Acronyms, one rule in every language: capitals in `PascalCase` and `camelCase` (`BodyID`,
+  `HTTPServer`, never `BodyId`), lower case in `snake_case` and at the start of a `camelCase` name
+  (`body_id`, `httpClient`). A mixed-case term keeps its spelling (`IPv4`, `IoT`).
 - Class, in this order: fields, constructor, public methods in the order a caller uses them, private
   methods. Dependencies via the constructor, no module-level mutable state; every member states
   visibility; `readonly` unless reassigned. Interfaces hold no implementation, each implementation its
